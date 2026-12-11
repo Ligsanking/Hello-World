@@ -757,6 +757,40 @@ async function pushRecord(rec) {
   } catch (e) { return false; }
 }
 
+
+/* 全量快照：定期把最近 30 天记录打包上传，防止增量消息过期导致漏记 */
+function compactRec(r) { return [r.type, r.ts, r.startTs || 0, r.durationSec || 0, r.ml || 0, r.diaperType || '']; }
+function expandRec(a) {
+  const rec = { id: newId(), type: a[0], ts: a[1] };
+  if (a[2]) rec.startTs = a[2];
+  if (a[3]) rec.durationSec = a[3];
+  if (a[4]) rec.ml = a[4];
+  if (a[5]) rec.diaperType = a[5];
+  return rec;
+}
+async function pushSnapshot() {
+  const t = syncTopic();
+  if (!t) return 0;
+  const cutoff = Date.now() - 30 * 86400000;
+  const arr = state.records.filter(r => r.ts >= cutoff).map(compactRec);
+  if (!arr.length) return 0;
+  let chunk = [], len = 0, sent = 0;
+  const send = async (items) => {
+    try {
+      await fetch(`${SYNC_HOST}/${t}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ v: 2, snap: items }) });
+      return items.length;
+    } catch (e) { return 0; }
+  };
+  for (const a of arr) {
+    const l = JSON.stringify(a).length;
+    if (len + l > 2800 && chunk.length) { sent += await send(chunk); chunk = []; len = 0; }
+    chunk.push(a); len += l;
+  }
+  if (chunk.length) sent += await send(chunk);
+  return sent;
+}
+
 async function pullRemote() {
   const t = syncTopic();
   if (!t) return 0;
@@ -770,6 +804,16 @@ async function pullRemote() {
     let m; try { m = JSON.parse(line); } catch (e) { return; }
     if (!m.message) return;
     let body; try { body = JSON.parse(m.message); } catch (e) { return; }
+    if (body && Array.isArray(body.snap)) {          // 全量快照
+      body.snap.forEach(a => {
+        if (!a || !a[0] || !a[1]) return;
+        const rec = expandRec(a);
+        const key = recKey(rec);
+        if (exist.has(key)) return;
+        exist.add(key); state.records.push(rec); added++;
+      });
+      return;
+    }
     const r = body && body.rec;
     if (!r || !r.type || !r.ts) return;
     const rec = { id: newId(), type: r.type, ts: r.ts };
@@ -802,7 +846,12 @@ async function syncNow(silent) {
   try {
     const added = await pullRemote();
     const sent = await pushLocal();
-    state.settings.lastSyncAt = Date.now();
+    const now = Date.now();
+    if (!state.settings.lastSnapAt || now - state.settings.lastSnapAt > 2 * 3600 * 1000) {
+      await pushSnapshot();
+      state.settings.lastSnapAt = now;
+    }
+    state.settings.lastSyncAt = now;
     saveState();
     updateSyncStatus();
     if (st) st.textContent = `已同步：拉回 ${added} 条，上传 ${sent} 条`;
@@ -1030,7 +1079,7 @@ $('todayDate').textContent = new Date().toLocaleDateString('zh-CN', { month: 'lo
 updateSyncStatus();
 // 开启共享后：启动时先同步一次，之后每分钟自动拉取对方的新记录
 setTimeout(() => { if (syncTopic()) syncNow(true); }, 2500);
-setInterval(() => { if (syncTopic()) syncNow(true); }, 60000);
+setInterval(() => { if (syncTopic()) syncNow(true); }, 120000);
 applyTheme();
 renderAll();
 // 每秒刷新：顶部计时器 + 正在计时的按钮秒数
