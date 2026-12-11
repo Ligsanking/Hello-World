@@ -69,7 +69,6 @@ body {
 .brand { font-weight: 800; font-size: 18px; flex-wrap: wrap; row-gap: 2px; }
 .brand .sub { font-size: 12px; font-weight: 500; color: var(--text-dim); margin-left: 6px; }
 .clock { font-size: 13px; font-weight: 800; color: var(--accent); margin-left: 8px; font-variant-numeric: tabular-nums; letter-spacing: .3px; white-space: nowrap; }
-.clock .tz { font-size: 11px; font-weight: 600; opacity: .8; margin-left: 2px; }
 .top-actions { display: flex; gap: 8px; }
 .icon-btn {
   width: 42px; height: 42px; border: 0; border-radius: 12px;
@@ -1092,7 +1091,7 @@ function updateClock() {
   const el = $('clock');
   if (!el) return;
   const t = new Date().toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false });
-  el.innerHTML = t + '<span class="tz">北京</span>';
+  el.textContent = t;
 }
 updateClock();
 setInterval(() => { renderTimer(); renderButtons(); updateClock(); }, 1000);
