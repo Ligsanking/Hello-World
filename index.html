@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>婴儿喂养记录</title>
+
+<meta name="theme-color" content="#F7F4EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="喂养记录">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACiUlEQVR42u3dzU3EMBCAUfd/SQG0sCf6oQPEAQoYjnAIYbU/zsz4WV8F1pOV2JEzttcXabdhCgSH4BAcgkNwCA7BITgEh+CQ4BAcgkNwCA7BITgEh+AQHBIcu0WESYDjR8PxgAMLROC4ScayPgYZfMBxr4wFfQwy+IDjMTKW8gEHHMvjiEcPOOCAAw444IADDjjggAMOOOCAAw6bYHDAAYeDNzj4cGTPBxkL4YjnDziYWFHJIIOPVXDE2QMOOOCAAw4y+IADDjjggAMOOOCAAw44vMrCAQcccMDBh4M3PsjwsQ8TcPhMEA444PD1ORxwwAEHHHDAAQcccMABBxxwwAEHHHDYIYUj58EsHDSsZWVggUhbHJF7wEFGTx+DDD664YhqAw4yWvmAA45GOKLygAMOOOCAAw444ICjOI7fE/3+9XEcH4vi+FdGWh9wPBfHlTJy+oDDygGHZw44vKrAAQcccMABBxxwwAEHHHDAAYd9DjjskMLhbAUOKwccXZ45Pt8u04Ij+9vKTA03Q4FjNo4kLK4hAsdUHAllHPiAYx6OtDL+8gEHHHCcjSO5jF0fcMABh30OOOrukMLhbKWSDzisHHB45oAjJ44SrypwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccMABBxxwwAEHHHDAAQcccPDRWQYccMABBxxwwFH4Zh84LB4dlo0OOArdJggHH01kFMaxJb5ZsPov7Dvg2A5vu85zpXXd6a2NY0v/76bSc1seR2Yf1Se2A46ERHpMaR8c51ppOYdtcQgOwSE4BIfgEByCQ3BIcAgOwSE4BIfgEByCQ3AIDgkOwSE4BIfgEByCQ3CoS99gELZqJ6MrNAAAAABJRU5ErkJggg==">
+
+<style>
+/* ========== 主题变量：改配色只需动这里 ========== */
+:root {
+  --bg: #F7F4EE;
+  --surface: #FFFFFF;
+  --surface-2: #F0ECE4;
+  --text: #2E2A26;
+  --text-dim: #8C8378;
+  --line: #E7E1D7;
+  --accent: #6E9E86;
+  --btn-text: #332C26;
+  --left: #F0B7AE;
+  --right: #AFC9E4;
+  --formula: #F0D9A6;
+  --diaper: #C9BEE0;
+  --warn: #D98A2B;
+  --danger: #D4564F;
+}
+[data-theme="night"] {
+  --bg: #17191D;
+  --surface: #23262C;
+  --surface-2: #30343B;
+  --text: #EDE9E2;
+  --text-dim: #A29A8F;
+  --line: #3A3E46;
+  --accent: #4E7F69;
+  --btn-text: #F4EFE8;
+  --left: #7C5752;
+  --right: #4E647C;
+  --formula: #776643;
+  --diaper: #625878;
+  --warn: #E5A354;
+  --danger: #E1756E;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.app { max-width: 480px; margin: 0 auto; min-height: 100vh; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
+.hidden { display: none !important; }
+
+/* ========== 顶部固定区 ========== */
+.sticky-head {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 4px; }
+.brand { font-weight: 800; font-size: 18px; }
+.brand .sub { font-size: 12px; font-weight: 500; color: var(--text-dim); margin-left: 6px; }
+.top-actions { display: flex; gap: 8px; }
+.icon-btn {
+  width: 42px; height: 42px; border: 0; border-radius: 12px;
+  background: var(--surface); color: var(--text); font-size: 20px;
+}
+.timer-card {
+  margin: 6px 16px 10px; padding: 12px 16px;
+  background: var(--surface); border: 2px solid transparent; border-radius: 18px;
+  transition: border-color .2s;
+}
+.timer-card.warn { border-color: var(--warn); }
+.timer-card.danger { border-color: var(--danger); }
+.timer-label { font-size: 13px; color: var(--text-dim); }
+.timer-value { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
+.timer-card.warn .timer-value { color: var(--warn); }
+.timer-card.danger .timer-value { color: var(--danger); }
+.timer-hint { font-size: 12px; color: var(--text-dim); }
+.tabs { display: flex; gap: 8px; padding: 0 16px 10px; }
+.tab {
+  flex: 1; border: 0; border-radius: 12px; padding: 10px 0;
+  background: var(--surface-2); color: var(--text-dim); font-size: 15px; font-weight: 700;
+}
+.tab.active { background: var(--accent); color: #fff; }
+
+/* ========== 四个大按钮 ========== */
+.content { padding: 0 16px; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.big-btn {
+  position: relative; min-height: 106px; border: 0; border-radius: 20px;
+  color: var(--btn-text); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px;
+  font-size: 20px; font-weight: 800; cursor: pointer;
+  box-shadow: 0 3px 0 rgba(0,0,0,.08);
+  transition: transform .08s, opacity .2s;
+}
+.big-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.big-btn .ico { font-size: 27px; line-height: 1; }
+.ico svg { display: block; width: 30px; height: 30px; margin: 0 auto; } /* 换尿裤用内联 SVG 画尿裤，跟随主题颜色 */
+.big-btn .sub { font-size: 12px; font-weight: 600; opacity: .75; }
+.big-btn.left { background: var(--left); }
+.big-btn.right { background: var(--right); }
+.big-btn.formula { background: var(--formula); }
+.big-btn.diaper { background: var(--diaper); }
+.big-btn.disabled { opacity: .35; pointer-events: none; }
+.big-btn.timing { outline: 3px solid var(--accent); outline-offset: 2px; }
+.big-btn.timing .sub { opacity: 1; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; }
+@keyframes flash { 0% { filter: brightness(1); } 40% { filter: brightness(1.22); } 100% { filter: brightness(1); } }
+.big-btn.flash { animation: flash .45s ease; }
+
+/* ========== 记录列表 ========== */
+.section-head { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 2px 10px; font-weight: 800; font-size: 16px; }
+.section-head .hint { font-size: 12px; color: var(--text-dim); font-weight: 500; }
+.record-list { background: var(--surface); border-radius: 16px; overflow: hidden; }
+.empty { padding: 28px 12px; text-align: center; color: var(--text-dim); font-size: 14px; }
+.rec { display: flex; align-items: center; gap: 8px; padding: 12px 12px; border-bottom: 1px solid var(--line); }
+.rec:last-child { border-bottom: 0; }
+.rec-main { flex: 1; min-width: 0; }
+.rec-time { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.tag { display: inline-block; padding: 1px 8px; margin-left: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--btn-text); }
+.tag.left { background: var(--left); } .tag.right { background: var(--right); }
+.tag.formula { background: var(--formula); } .tag.diaper { background: var(--diaper); }
+.rec-meta { font-size: 12px; color: var(--text-dim); margin-left: 6px; }
+.rec-val { font-size: 16px; font-weight: 800; white-space: nowrap; }
+.rec-del { border: 0; background: var(--surface-2); color: var(--text-dim); width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
+
+/* ========== 汇总与柱状图 ========== */
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sum-card { background: var(--surface); border-radius: 14px; padding: 12px 6px; text-align: center; }
+.sum-card .v { font-size: 21px; font-weight: 800; line-height: 1.2; }
+.sum-card .k { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
+.chart { background: var(--surface); border-radius: 16px; padding: 14px 12px; margin-top: 12px; }
+.chart-legend { display: flex; gap: 18px; font-size: 12px; color: var(--text-dim); margin-bottom: 10px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.dot.count { background: var(--accent); } .dot.ml { background: var(--formula); }
+.chart-cols { display: flex; align-items: flex-end; justify-content: space-around; gap: 4px; height: 168px; }
+.chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
+.bars { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 112px; width: 100%; }
+.bar { width: 13px; min-height: 3px; border-radius: 5px 5px 0 0; transition: height .3s; }
+.bar.count { background: var(--accent); } .bar.ml { background: var(--formula); }
+.chart-label { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
+.chart-sub { font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+
+/* ========== 弹层 ========== */
+.modal-mask { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+.modal {
+  width: 100%; max-width: 480px; background: var(--surface);
+  border-radius: 22px 22px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+}
+.modal h3 { margin: 0 0 14px; font-size: 18px; }
+.modal-tip { font-size: 12px; color: var(--text-dim); text-align: center; margin-top: 8px; }
+.big-input {
+  width: 100%; font-size: 36px; font-weight: 800; text-align: center;
+  padding: 12px; border: 2px solid var(--line); border-radius: 14px;
+  background: var(--surface-2); color: var(--text);
+}
+.primary-btn { width: 100%; margin-top: 14px; border: 0; border-radius: 14px; padding: 15px; background: var(--accent); color: #fff; font-size: 18px; font-weight: 800; }
+.option-row { display: flex; gap: 10px; }
+.option { flex: 1; border: 0; border-radius: 14px; padding: 16px 0; background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 700; }
+.setting-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.small-btn { border: 0; border-radius: 10px; padding: 9px 16px; background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 700; }
+.small-btn.danger { color: var(--danger); }
+.switch { position: relative; width: 50px; height: 29px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; inset: 0; background: var(--line); border-radius: 15px; transition: .2s; }
+.slider::before { content: ''; position: absolute; width: 23px; height: 23px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+.switch input:checked + .slider { background: var(--accent); }
+.switch input:checked + .slider::before { transform: translateX(21px); }
+/* 新手帮助弹层 */
+.help-body { max-height: 62vh; overflow-y: auto; padding-right: 4px; }
+.help-body ol { margin: 6px 0 14px; padding-left: 22px; }
+.help-body li { margin: 8px 0; font-size: 14px; line-height: 1.55; }
+.help-lead { margin: 12px 0 4px; font-weight: 800; font-size: 15px; color: var(--accent); }
+.help-warn { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; font-size: 13px; color: var(--text-dim); margin: 4px 0 0; }
+/* 桌面安装引导条 */
+.install-tip { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 40; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 12px; line-height: 1.45; box-shadow: 0 6px 18px rgba(0,0,0,.14); }
+.install-tip span { flex: 1; }
+.install-tip button { flex: none; border: 0; border-radius: 10px; padding: 8px 10px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; }
+.toast {
+  position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%);
+  background: rgba(0,0,0,.78); color: #fff; padding: 10px 18px;
+  border-radius: 20px; font-size: 14px; z-index: 60; white-space: nowrap;
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- 顶部固定：实时计时器 -->
+  <div class="install-tip hidden" id="storageWarn" style="top:10px;bottom:auto;">
+    <span>当前浏览器无法保存数据（多半开了无痕模式），这次的记录不会被保存。</span>
+  </div>
+  <div class="sticky-head">
+    <div class="topbar">
+      <div class="brand">🍼 喂养记录 <span class="sub" id="todayDate"></span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="helpBtn" aria-label="使用帮助">❓</button>
+        <button class="icon-btn" id="themeBtn" aria-label="切换夜间模式">🌙</button>
+        <button class="icon-btn" id="settingsBtn" aria-label="设置">⚙️</button>
+      </div>
+    </div>
+    <div class="timer-card" id="timerCard">
+      <div class="timer-label">距上次喂养已过</div>
+      <div class="timer-value" id="timerValue">-- 小时 -- 分钟</div>
+      <div class="timer-hint" id="timerHint">暂无喂养记录</div>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-view="today">今日</button>
+      <button class="tab" data-view="yesterday">昨日</button>
+      <button class="tab" data-view="week">近7天</button>
+    </div>
+  </div>
+
+  <!-- 主体：四个大按钮 + 记录 + 汇总（两端滑动可切换视图） -->
+  <main class="content" id="swipeZone">
+    <div class="action-grid">
+      <button class="big-btn left" id="btnLeft"><span class="ico">🤱</span><span>左乳</span><span class="sub">点击开始 / 再点结束</span></button>
+      <button class="big-btn right" id="btnRight"><span class="ico">🤱</span><span>右乳</span><span class="sub">点击开始 / 再点结束</span></button>
+      <button class="big-btn formula" id="btnFormula"><span class="ico">🍼</span><span>配方奶</span><span class="sub">点击输入 ml</span></button>
+      <button class="big-btn diaper" id="btnDiaper"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".12"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/><circle cx="9" cy="22" r="2.4" fill="currentColor" stroke="none"/><circle cx="55" cy="22" r="2.4" fill="currentColor" stroke="none"/></svg></span><span>换尿裤</span><span class="sub">短按记时间 · 长按选类型</span></button>
+    </div>
+
+    <section>
+      <div class="section-head"><span id="listTitle">今日记录</span><span class="hint" id="listCount"></span></div>
+      <div class="record-list" id="recordList"></div>
+    </section>
+
+    <section>
+      <div class="section-head"><span id="summaryTitle">今日汇总</span><span class="hint">平均间隔按相邻喂养开始时间计算</span></div>
+      <div class="summary-grid" id="summary"></div>
+      <div class="chart hidden" id="chartWrap"></div>
+    </section>
+  </main>
+<div class="install-tip hidden" id="installTip">
+  <span id="installTipText">想当 App 用？点 Safari 底部「分享」→「添加到主屏幕」，桌面上就有图标了。</span>
+  <button id="installTipClose">知道了</button>
+</div>
+
+</div>
+
+<!-- 配方奶输入弹层 -->
+<div class="modal-mask hidden" id="formulaModal">
+  <div class="modal">
+    <h3>配方奶 · 输入奶量</h3>
+    <input class="big-input" id="formulaInput" type="number" inputmode="numeric" pattern="[0-9]*" min="1" step="10" placeholder="ml">
+    <div class="modal-tip">默认填充上一次的奶量</div>
+    <button class="primary-btn" id="formulaConfirm">确认记录</button>
+  </div>
+</div>
+
+<!-- 换尿裤长按类型选择 -->
+<div class="modal-mask hidden" id="diaperModal">
+  <div class="modal">
+    <h3>换尿裤 · 选择类型</h3>
+    <div class="option-row">
+      <button class="option" data-diaper="小便">小便</button>
+      <button class="option" data-diaper="大便">大便</button>
+      <button class="option" data-diaper="混合">混合</button>
+    </div>
+    <button class="primary-btn" id="diaperCancel">只记时间</button>
+  </div>
+</div>
+
+<!-- 设置 -->
+<div class="modal-mask hidden" id="settingsModal">
+  <div class="modal">
+    <h3>设置</h3>
+    <div class="setting-row"><span>夜间模式</span><label class="switch"><input type="checkbox" id="themeSwitch"><span class="slider"></span></label></div>
+    <div class="setting-row"><span>导出全部记录为 CSV</span><button class="small-btn" id="exportBtn">导出</button></div>
+    <div class="setting-row"><span>从 CSV 备份恢复</span><button class="small-btn" id="importBtn">导入</button></div>
+    <div class="setting-row"><span>当前浏览器 / 数据标识</span><span class="hint" id="storeInfo">—</span></div>
+    <input type="file" id="importFile" accept=".csv,text/csv" class="hidden">
+    <div class="setting-row"><span>清空全部数据</span><button class="small-btn danger" id="clearBtn">清空</button></div>
+    <button class="primary-btn" id="settingsClose">关闭</button>
+  </div>
+</div>
+
+<!-- 新手帮助：手机上直接点 ❓ 查看，不用记聊天里的步骤 -->
+<div class="modal-mask hidden" id="helpModal">
+  <div class="modal">
+    <h3>❓ 怎么用（照着做就行）</h3>
+    <div class="help-body">
+      <p class="help-lead">第一步：把这个网页弄到手机上</p>
+      <ol>
+        <li>电脑上打开这个网页文件，用微信发给「文件传输助手」。</li>
+        <li>手机上点开它 → 点右上角「…」→ 选「用浏览器打开」。</li>
+        <li>在浏览器里点「分享」或「⋮ 菜单」→ 选「添加到主屏幕」，以后点手机桌面图标就能打开。</li>
+      </ol>
+      <p class="help-lead">第二步：每天怎么记</p>
+      <ol>
+        <li><b>喂母乳</b>：开始喂时点一下「左乳」或「右乳」，按钮上会跳秒数；喂完再点<b>同一个按钮</b>，就记好了。</li>
+        <li><b>配方奶</b>：点黄色「配方奶」→ 输入数字（比如 120）→ 点「确认记录」。</li>
+        <li><b>换尿裤</b>：点一下紫色尿裤按钮＝只记时间；想记小便/大便，就<b>按住不放</b>，心里数「1、2」再松手，然后点小便/大便/混合。</li>
+        <li><b>记错了</b>：在下面那条记录右边点「删除」。</li>
+        <li><b>看昨天</b>：点上面的「昨日」；也可以用手指在页面上左右滑。</li>
+        <li><b>夜里怕亮</b>：点右上角 🌙 屏幕变暗，再点 ☀️ 变回来。</li>
+        <li><b>给医生看</b>：点 ⚙️ →「导出」，会存成一个表格文件；建议每周导出一次备份。</li>
+        <li><b>桌面图标不是奶瓶？</b>：说明 <b>icon-180.png</b> 没和网页放在同一个文件夹里，把这个图片文件也存到同一目录即可。</li>
+      </ol>
+      <p class="help-warn">注意：记录只存在「打开它的那个浏览器」里。别换浏览器打开、别清浏览器数据；换手机前先导出备份。</p>
+    </div>
+    <button class="primary-btn" id="helpClose">我知道了</button>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+/* =========================================================
+   配置区：想改提醒阈值 / 默认奶量 / 长按速度，只改这里
+   ========================================================= */
+const CONFIG = {
+  warnMinutes: 180,        // 超过 3 小时变橙色（单位：分钟）
+  dangerMinutes: 240,      // 超过 4 小时变红色（单位：分钟）
+  defaultFormulaMl: 120,   // 首次使用时的默认奶量（之后自动用上一次的值）
+  longPressMs: 600,        // 换尿裤长按弹出类型选择的毫秒数
+  vibrateMs: 25,           // 操作震动时长
+  chartDays: 7             // 柱状图统计天数
+};
+
+const STORAGE_KEY = 'babyFeedTracker.v1';
+const FEED_TYPES = ['left', 'right', 'formula']; // 只有这三类算“喂养”
+const TYPE_META = {
+  left:    { label: '左乳' },
+  right:   { label: '右乳' },
+  formula: { label: '配方奶' },
+  diaper:  { label: '换尿裤' }
+};
+const VIEWS = ['today', 'yesterday', 'week'];
+
+const $ = id => document.getElementById(id);
+const btnMap = { left: $('btnLeft'), right: $('btnRight') };
+let state = loadState();
+let activeTimer = state.activeTimer || null; // { side, startTs }
+let currentView = 'today';
+let toastTimer = null;
+
+/* ---------- 本地存储 ---------- */
+function loadState() {
+  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl }, activeTimer: null });
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fresh();
+    const data = JSON.parse(raw);
+    if (!data || !Array.isArray(data.records)) return fresh();
+    return {
+      records: data.records.filter(r => r && r.ts && TYPE_META[r.type]),
+      settings: Object.assign({ theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl }, data.settings || {}),
+      activeTimer: (data.activeTimer && (data.activeTimer.side === 'left' || data.activeTimer.side === 'right')) ? data.activeTimer : null
+    };
+  } catch (e) {
+    console.warn('读取本地数据失败，使用空数据', e);
+    return fresh();
+  }
+}
+function saveState() {
+  state.activeTimer = activeTimer;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { console.warn('写入本地数据失败', e); }
+}
+
+/* ---------- 小工具 ---------- */
+const pad = n => String(n).padStart(2, '0');
+function dateKey(ts) { const d = new Date(ts); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function dayOffsetKey(offset) { const d = new Date(); d.setDate(d.getDate() - offset); return dateKey(d.getTime()); }
+function fmtTime(ts) { const d = new Date(ts); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function fmtDateTime(ts) { return `${dateKey(ts)} ${fmtTime(ts)}`; }
+function fmtClock(ms) { // 按钮上的实时秒数 mm:ss
+  const s = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  return h ? `${h}:${pad(m)}:${pad(sec)}` : `${pad(m)}:${pad(sec)}`;
+}
+function fmtDur(ms) { // “X小时X分钟”
+  const m = Math.max(0, Math.round(ms / 60000));
+  const h = Math.floor(m / 60);
+  return h ? `${h}小时${m % 60}分` : `${m}分钟`;
+}
+function vibrate(ms = CONFIG.vibrateMs) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
+function flash(el) { el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 480); }
+function showToast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('hidden');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('hidden'), 1800);
+}
+function newId() { return `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`; }
+
+/* ---------- 记录操作 ---------- */
+function addRecord(rec) {
+  state.records.push(Object.assign({ id: newId() }, rec));
+  saveState(); renderAll();
+}
+function toggleTimer(side) {
+  if (activeTimer) { // 再点一次：结束计时并记录
+    if (activeTimer.side !== side) return;
+    const endTs = Date.now();
+    const startTs = activeTimer.startTs;
+    addRecord({ type: side, ts: endTs, startTs, durationSec: Math.max(1, Math.round((endTs - startTs) / 1000)) });
+    activeTimer = null;
+    saveState();
+    flash(btnMap[side]); vibrate();
+    renderAll();
+  } else { // 开始计时
+    activeTimer = { side, startTs: Date.now() };
+    saveState(); vibrate(35);
+    renderButtons();
+  }
+}
+function confirmFormula() {
+  const ml = parseInt($('formulaInput').value, 10);
+  if (!Number.isFinite(ml) || ml <= 0) { showToast('请输入有效的奶量'); $('formulaInput').focus(); return; }
+  state.settings.lastFormulaMl = ml;
+  addRecord({ type: 'formula', ts: Date.now(), ml });
+  $('formulaModal').classList.add('hidden');
+  flash($('btnFormula')); vibrate(); renderAll();
+}
+function addDiaper(subType) {
+  addRecord({ type: 'diaper', ts: Date.now(), diaperType: subType || '' });
+  $('diaperModal').classList.add('hidden');
+  flash($('btnDiaper')); vibrate(); renderAll();
+}
+
+/* ---------- 视图数据 ---------- */
+function recordsForView() {
+  const all = [...state.records].sort((a, b) => b.ts - a.ts);
+  if (currentView === 'today') return all.filter(r => dateKey(r.ts) === dateKey(Date.now()));
+  if (currentView === 'yesterday') return all.filter(r => dateKey(r.ts) === dayOffsetKey(1));
+  const start = dayOffsetKey(CONFIG.chartDays - 1), end = dateKey(Date.now());
+  return all.filter(r => { const k = dateKey(r.ts); return k >= start && k <= end; });
+}
+
+/* ---------- 渲染 ---------- */
+function renderAll() { renderTimer(); renderButtons(); renderList(); renderSummary(); updateStoreInfo(); }
+
+function renderTimer() {
+  const feeds = state.records.filter(r => FEED_TYPES.includes(r.type)).sort((a, b) => b.ts - a.ts);
+  const card = $('timerCard');
+  if (!feeds.length) {
+    $('timerValue').textContent = '-- 小时 -- 分钟';
+    $('timerHint').textContent = '暂无喂养记录';
+    card.classList.remove('warn', 'danger');
+    return;
+  }
+  const diff = Date.now() - feeds[0].ts; // 以最近一次喂养的结束时间为起点
+  $('timerValue').textContent = `${Math.floor(diff / 3600000)} 小时 ${Math.floor(diff % 3600000 / 60000)} 分钟`;
+  card.classList.toggle('warn', diff >= CONFIG.warnMinutes * 60000 && diff < CONFIG.dangerMinutes * 60000);
+  card.classList.toggle('danger', diff >= CONFIG.dangerMinutes * 60000);
+  $('timerHint').textContent = activeTimer ? `正在记录${TYPE_META[activeTimer.side].label}…` : `上次喂养：${fmtDateTime(feeds[0].ts)}`;
+}
+
+function renderButtons() {
+  for (const side of ['left', 'right']) {
+    const btn = btnMap[side], sub = btn.querySelector('.sub');
+    const isThis = activeTimer && activeTimer.side === side;
+    btn.classList.toggle('timing', !!isThis);
+    btn.classList.toggle('disabled', !!activeTimer && !isThis); // 另一侧置灰防误触
+    sub.textContent = isThis ? fmtClock(Date.now() - activeTimer.startTs) : '点击开始 / 再点结束';
+  }
+}
+
+function renderList() {
+  const recs = recordsForView();
+  const titleMap = { today: '今日记录', yesterday: '昨日记录', week: `近${CONFIG.chartDays}天记录` };
+  $('listTitle').textContent = titleMap[currentView];
+  $('listCount').textContent = `${recs.length} 条`;
+  const list = $('recordList');
+  list.innerHTML = '';
+  if (!recs.length) {
+    const e = document.createElement('div'); e.className = 'empty'; e.textContent = '暂无记录，点上方按钮开始吧'; list.appendChild(e); return;
+  }
+  recs.forEach(r => {
+    const row = document.createElement('div'); row.className = 'rec';
+    const main = document.createElement('div'); main.className = 'rec-main';
+    const time = document.createElement('span'); time.className = 'rec-time';
+    time.textContent = currentView === 'week' ? `${dateKey(r.ts).slice(5)} ${fmtTime(r.ts)}` : fmtTime(r.ts);
+    const tag = document.createElement('span'); tag.className = `tag ${r.type}`; tag.textContent = TYPE_META[r.type].label;
+    main.appendChild(time); main.appendChild(tag);
+    if (r.diaperType) { const meta = document.createElement('span'); meta.className = 'rec-meta'; meta.textContent = r.diaperType; main.appendChild(meta); }
+
+    const val = document.createElement('span'); val.className = 'rec-val';
+    if (r.type === 'formula') val.textContent = `${r.ml} ml`;
+    else if (r.durationSec) val.textContent = `${Math.max(1, Math.round(r.durationSec / 60))} 分钟`;
+    const del = document.createElement('button'); del.className = 'rec-del'; del.textContent = '删除'; del.dataset.del = r.id;
+
+    row.appendChild(main); row.appendChild(val); row.appendChild(del); list.appendChild(row);
+  });
+}
+
+function renderSummary() {
+  const recs = recordsForView();
+  const feeds = recs.filter(r => FEED_TYPES.includes(r.type));
+  const sumSec = type => recs.filter(r => r.type === type).reduce((s, r) => s + (r.durationSec || 0), 0);
+  const leftMin = Math.round(sumSec('left') / 60);
+  const rightMin = Math.round(sumSec('right') / 60);
+  const ml = recs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0);
+  const diapers = recs.filter(r => r.type === 'diaper').length;
+
+  // 平均间隔：相邻两次喂养“开始时间”之差的平均数
+  const starts = feeds.map(r => r.startTs || r.ts).sort((a, b) => a - b);
+  let avg = '—';
+  if (starts.length >= 2) {
+    let total = 0;
+    for (let i = 1; i < starts.length; i++) total += starts[i] - starts[i - 1];
+    avg = fmtDur(total / (starts.length - 1));
+  }
+  const cards = [
+    ['左乳时长', `${leftMin}分`], ['右乳时长', `${rightMin}分`], ['配方奶', `${ml}ml`],
+    ['喂养次数', `${feeds.length}次`], ['换尿裤', `${diapers}次`], ['平均间隔', avg]
+  ];
+  const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
+  $('summaryTitle').textContent = titleMap[currentView];
+  const box = $('summary'); box.innerHTML = '';
+  cards.forEach(([k, v]) => {
+    const c = document.createElement('div'); c.className = 'sum-card';
+    const vv = document.createElement('div'); vv.className = 'v'; vv.textContent = v;
+    const kk = document.createElement('div'); kk.className = 'k'; kk.textContent = k;
+    c.appendChild(vv); c.appendChild(kk); box.appendChild(c);
+  });
+  renderChart();
+}
+
+function renderChart() { // 纯 CSS 柱状图：每天“喂养次数”和“配方奶 ml”两根柱子，各自按最大值归一化
+  const wrap = $('chartWrap');
+  if (currentView !== 'week') { wrap.classList.add('hidden'); return; }
+  wrap.classList.remove('hidden');
+  const days = [];
+  for (let i = CONFIG.chartDays - 1; i >= 0; i--) {
+    const key = dayOffsetKey(i);
+    const rs = state.records.filter(r => dateKey(r.ts) === key);
+    days.push({ key, count: rs.filter(r => FEED_TYPES.includes(r.type)).length, ml: rs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0) });
+  }
+  const maxCount = Math.max(1, ...days.map(d => d.count));
+  const maxMl = Math.max(1, ...days.map(d => d.ml));
+  wrap.innerHTML = '<div class="chart-legend"><span><i class="dot count"></i>喂养次数</span><span><i class="dot ml"></i>配方奶 ml</span></div>';
+  const cols = document.createElement('div'); cols.className = 'chart-cols';
+  days.forEach(d => {
+    const col = document.createElement('div'); col.className = 'chart-col';
+    const bars = document.createElement('div'); bars.className = 'bars';
+    const b1 = document.createElement('div'); b1.className = 'bar count'; b1.style.height = `${Math.max(3, d.count / maxCount * 100)}%`;
+    const b2 = document.createElement('div'); b2.className = 'bar ml'; b2.style.height = `${Math.max(3, d.ml / maxMl * 100)}%`;
+    bars.appendChild(b1); bars.appendChild(b2);
+    const label = document.createElement('div'); label.className = 'chart-label'; label.textContent = d.key === dayOffsetKey(0) ? '今天' : d.key.slice(5).replace('-', '/');
+    const sub = document.createElement('div'); sub.className = 'chart-sub'; sub.textContent = `${d.count}次/${d.ml}ml`;
+    col.appendChild(bars); col.appendChild(label); col.appendChild(sub); cols.appendChild(col);
+  });
+  wrap.appendChild(cols);
+}
+
+/* ---------- 浏览器与存储标识：确认数据是不是存在同一个浏览器里 ---------- */
+function browserName() {
+  const ua = navigator.userAgent;
+  if (/MicroMessenger/i.test(ua)) return '微信内置浏览器';
+  if (/UCBrowser/i.test(ua)) return 'UC浏览器';
+  if (/Firefox/i.test(ua)) return 'Firefox';
+  if (/CriOS/i.test(ua)) return 'Chrome(iOS)';
+  if (/EdgiOS/i.test(ua)) return 'Edge(iOS)';
+  if (/Chrome/i.test(ua)) return 'Chrome';
+  if (/Safari/i.test(ua)) return 'Safari';
+  return '未知浏览器';
+}
+function storeId() {
+  try {
+    let id = localStorage.getItem('__deviceId');
+    if (!id) { id = Math.random().toString(36).slice(2, 10); localStorage.setItem('__deviceId', id); }
+    return id.slice(0, 8);
+  } catch (e) { return '不可写'; }
+}
+function updateStoreInfo() {
+  const el = $('storeInfo');
+  if (el) el.textContent = browserName() + ' · 标识 ' + storeId();
+}
+
+/* ---------- 主题与设置 ---------- */
+function applyTheme() {
+  const night = state.settings.theme === 'night';
+  document.documentElement.dataset.theme = night ? 'night' : 'day';
+  $('themeBtn').textContent = night ? '☀️' : '🌙';
+  $('themeSwitch').checked = night;
+}
+function toggleTheme() {
+  state.settings.theme = state.settings.theme === 'night' ? 'day' : 'night';
+  saveState(); applyTheme(); vibrate();
+}
+function exportCsv() {
+  if (!state.records.length) { showToast('暂无记录可导出'); return; }
+  const rows = [['时间', '类型', '时长(分钟)', '奶量(ml)', '尿裤类型', '开始时间']];
+  [...state.records].sort((a, b) => a.ts - b.ts).forEach(r => {
+    rows.push([
+      fmtDateTime(r.ts), TYPE_META[r.type].label,
+      r.durationSec ? Math.round(r.durationSec / 60) : '',
+      r.ml || '', r.diaperType || '', r.startTs ? fmtDateTime(r.startTs) : ''
+    ]);
+  });
+  // BOM 让 Excel 正确识别中文；双引号转义防止逗号破坏列
+  const csv = '\uFEFF' + rows.map(row => row.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = `喂养记录_${dateKey(Date.now())}_${storeId()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('CSV 已导出');
+}
+
+/* ---------- CSV 导入（换设备、换打开方式时把数据搬过来） ---------- */
+function parseCsv(text) {
+  const rows = []; let row = [], cur = '', inQuote = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (inQuote) {
+      if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQuote = false; }
+      else cur += c;
+    } else if (c === '"') inQuote = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+  return rows;
+}
+function parseTime(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(s.trim());
+  if (!m) return null;
+  return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
+}
+function importCsvText(text) {
+  const typeMap = { '左乳': 'left', '右乳': 'right', '配方奶': 'formula', '换尿裤': 'diaper' };
+  const rows = parseCsv(text).slice(1); // 去掉表头
+  const exist = new Set(state.records.map(r => r.type + '@' + (r.startTs || r.ts)));
+  let added = 0;
+  rows.forEach(cols => {
+    if (!cols || cols.length < 2) return;
+    const type = typeMap[(cols[1] || '').trim()];
+    const ts = parseTime(cols[0] || '');
+    if (!type || !ts) return;
+    const startTs = cols[5] ? parseTime(cols[5]) : ts;
+    const key = type + '@' + (startTs || ts);
+    if (exist.has(key)) return;           // 去重，重复导入不会产生重复记录
+    exist.add(key);
+    const rec = { id: newId(), type, ts };
+    if (startTs) rec.startTs = startTs;
+    if (cols[2]) rec.durationSec = Math.max(1, Math.round(parseFloat(cols[2]) * 60));
+    if (cols[3]) rec.ml = parseFloat(cols[3]) || 0;
+    if (cols[4]) rec.diaperType = cols[4];
+    state.records.push(rec); added++;
+  });
+  saveState(); renderAll();
+  showToast(`已导入 ${added} 条记录`);
+}
+
+/* ---------- 存储自检：某些浏览器（无痕模式）写不了 localStorage ---------- */
+function storageWorks() {
+  try { localStorage.setItem('__probe', '1'); localStorage.removeItem('__probe'); return true; }
+  catch (e) { return false; }
+}
+/* ---------- 事件绑定 ---------- */
+$('btnLeft').addEventListener('click', () => toggleTimer('left'));
+$('btnRight').addEventListener('click', () => toggleTimer('right'));
+
+$('btnFormula').addEventListener('click', () => {
+  $('formulaInput').value = state.settings.lastFormulaMl || CONFIG.defaultFormulaMl;
+  $('formulaModal').classList.remove('hidden');
+  setTimeout(() => $('formulaInput').focus(), 50);
+});
+$('formulaConfirm').addEventListener('click', confirmFormula);
+$('formulaInput').addEventListener('keydown', e => { if (e.key === 'Enter') confirmFormula(); });
+$('formulaModal').addEventListener('click', e => { if (e.target === $('formulaModal')) e.currentTarget.classList.add('hidden'); });
+
+// 换尿裤：短按只记时间，长按弹类型选择
+let diaperPressTimer = null, diaperLongPressed = false;
+$('btnDiaper').addEventListener('pointerdown', () => {
+  diaperLongPressed = false;
+  clearTimeout(diaperPressTimer);
+  diaperPressTimer = setTimeout(() => { diaperLongPressed = true; vibrate(40); $('diaperModal').classList.remove('hidden'); }, CONFIG.longPressMs);
+});
+['pointerup', 'pointerleave', 'pointercancel'].forEach(evt => $('btnDiaper').addEventListener(evt, () => clearTimeout(diaperPressTimer)));
+$('btnDiaper').addEventListener('contextmenu', e => e.preventDefault());
+$('btnDiaper').addEventListener('click', () => { if (diaperLongPressed) { diaperLongPressed = false; return; } addDiaper(''); });
+$('diaperModal').querySelectorAll('[data-diaper]').forEach(btn => btn.addEventListener('click', () => addDiaper(btn.dataset.diaper)));
+$('diaperCancel').addEventListener('click', () => addDiaper(''));
+$('diaperModal').addEventListener('click', e => { if (e.target === $('diaperModal')) e.currentTarget.classList.add('hidden'); });
+
+// 记录删除（事件委托）
+$('recordList').addEventListener('click', e => {
+  const btn = e.target.closest('[data-del]');
+  if (!btn) return;
+  state.records = state.records.filter(r => r.id !== btn.dataset.del);
+  saveState(); vibrate(); renderAll();
+});
+
+// Tab 点击 + 左右滑动切换（只认明显大于垂直位移的横向滑动）
+function setView(view) {
+  if (!VIEWS.includes(view)) return;
+  currentView = view;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+  renderList(); renderSummary(); vibrate(15);
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setView(t.dataset.view)));
+let touchX = 0, touchY = 0;
+$('swipeZone').addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; touchY = e.changedTouches[0].clientY; }, { passive: true });
+$('swipeZone').addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+  if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+  const next = VIEWS.indexOf(currentView) + (dx < 0 ? 1 : -1);
+  if (next >= 0 && next < VIEWS.length) setView(VIEWS[next]);
+}, { passive: true });
+
+$('helpBtn').addEventListener('click', () => $('helpModal').classList.remove('hidden'));
+$('helpClose').addEventListener('click', () => $('helpModal').classList.add('hidden'));
+$('helpModal').addEventListener('click', e => { if (e.target === $('helpModal')) e.currentTarget.classList.add('hidden'); });
+$('themeBtn').addEventListener('click', toggleTheme);
+$('themeSwitch').addEventListener('change', toggleTheme);
+$('settingsBtn').addEventListener('click', () => $('settingsModal').classList.remove('hidden'));
+$('settingsClose').addEventListener('click', () => $('settingsModal').classList.add('hidden'));
+$('settingsModal').addEventListener('click', e => { if (e.target === $('settingsModal')) e.currentTarget.classList.add('hidden'); });
+$('exportBtn').addEventListener('click', exportCsv);
+$('importBtn').addEventListener('click', () => $('importFile').click());
+$('importFile').addEventListener('change', e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { importCsvText(String(reader.result || '').replace(/^\uFEFF/, '')); e.target.value = ''; };
+  reader.readAsText(file);
+});
+
+$('clearBtn').addEventListener('click', () => {
+  if (!confirm('确定清空全部记录？此操作不可恢复。')) return;
+  state.records = []; activeTimer = null; saveState(); renderAll();
+  $('settingsModal').classList.add('hidden'); showToast('数据已清空');
+});
+
+// 桌面安装引导：不是独立 App 运行时，提示一次怎么装到主屏幕
+(function () {
+  var standalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+  if (standalone) return;
+  try { if (localStorage.getItem('tipDismissed')) return; } catch (e) {}
+  $('installTip').classList.remove('hidden');
+  // 按当前环境给出对应的下一步指引（微信内置浏览器 / iPhone Safari / 其它）
+  var tipText = $('installTipText');
+  if (tipText) {
+    const ua = navigator.userAgent;
+    if (/MicroMessenger/i.test(ua)) {
+      tipText.textContent = '这是微信里的临时预览，记录会被清掉。请把文件存到「文件」App，用 Safari 打开后「添加到主屏幕」。';
+    } else if (/UCBrowser/i.test(ua)) {
+      tipText.textContent = '这是浏览器的全屏预览，记录可能存不住。请在「文件」App 里用 Safari 打开，或用浏览器菜单「添加到桌面」，从桌面图标启动才稳定。';
+    } else if (/iPhone|iPad|iPod/i.test(ua)) {
+      tipText.textContent = '点 Safari 底部中间的「分享」按钮 → 往下滑选「添加到主屏幕」→ 右上角「添加」，桌面就有图标了。';
+    }
+  }
+  $('installTipClose').addEventListener('click', function () {
+    try { localStorage.setItem('tipDismissed', '1'); } catch (e) {}
+    $('installTip').classList.add('hidden');
+  });
+})();
+
+/* ---------- 启动 ---------- */
+// 存储不可用时给出警告（例如无痕模式）
+if (!storageWorks()) $('storageWarn').classList.remove('hidden');
+$('todayDate').textContent = new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' });
+applyTheme();
+renderAll();
+// 每秒刷新：顶部计时器 + 正在计时的按钮秒数
+setInterval(() => { renderTimer(); renderButtons(); }, 1000);
+</script>
+<script>
+// 注册 Service Worker：装到桌面后没网也能打开
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
