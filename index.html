@@ -558,7 +558,7 @@ function renderSummary() {
   }
   const DIAPER_MINI = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".2"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/></svg>';
   const cards = [
-    ['🍼', '左乳时长', `${leftMin}分`], ['🍼', '右乳时长', `${rightMin}分`], ['🥛', '配方奶', `${ml}ml`],
+    ['🤱', '左乳时长', `${leftMin}分`], ['🤱', '右乳时长', `${rightMin}分`], ['🍼', '配方奶', `${ml}ml`],
     ['🔁', '喂养次数', `${feeds.length}次`], [DIAPER_MINI, '换尿裤', `${diapers}次`], ['⏱', '平均间隔', avg]
   ];
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
