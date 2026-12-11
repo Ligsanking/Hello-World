@@ -68,6 +68,7 @@ body {
 .topbar { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px 4px; }
 .brand { font-weight: 800; font-size: 18px; }
 .brand .sub { font-size: 12px; font-weight: 500; color: var(--text-dim); margin-left: 6px; }
+.clock { font-size: 14px; font-weight: 800; color: var(--accent); margin-left: 8px; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
 .top-actions { display: flex; gap: 8px; }
 .icon-btn {
   width: 42px; height: 42px; border: 0; border-radius: 12px;
@@ -191,6 +192,7 @@ body {
 .sum-card { background: linear-gradient(160deg, var(--surface), var(--surface-2)); box-shadow: 0 2px 10px rgba(0,0,0,.05); border: 1px solid var(--line); }
 .sum-card .v { letter-spacing: .3px; }
 .sum-card .ico { font-size: 15px; margin-bottom: 2px; }
+.sum-card .ico svg.mini { width: 19px; height: 19px; display: block; margin: 0 auto; }
 .export-btn { width: 100%; margin-top: 12px; border: 1px dashed var(--line); background: var(--surface); color: var(--text); border-radius: 14px; padding: 13px; font-size: 15px; font-weight: 700; }
 .export-btn:active { background: var(--surface-2); }
 .record-list { box-shadow: 0 2px 12px rgba(0,0,0,.05); }
@@ -229,7 +231,7 @@ body {
   </div>
   <div class="sticky-head">
     <div class="topbar">
-      <div class="brand">🍼 喂养记录 <span class="sub" id="todayDate"></span></div>
+      <div class="brand">🍼 喂养记录 <span class="sub" id="todayDate"></span><span class="clock" id="clock"></span></div>
       <div class="top-actions">
         <button class="icon-btn" id="helpBtn" aria-label="使用帮助">❓</button>
         <button class="icon-btn" id="themeBtn" aria-label="切换夜间模式">🌙</button>
@@ -252,9 +254,9 @@ body {
   <!-- 主体：四个大按钮 + 记录 + 汇总（两端滑动可切换视图） -->
   <main class="content" id="swipeZone">
     <div class="action-grid">
-      <button class="big-btn left" id="btnLeft"><span class="ico svg-left-bottle"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 13a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5H26z"/><path d="M22 18h20v7H22z"/><path d="M26 25h12v7H26z"/><path d="M20 32h24a4 4 0 0 1 4 4v14a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V36a4 4 0 0 1 4-4z"/><path d="M20 32h6v24h-4a6 6 0 0 1-6-6V36a4 4 0 0 1 4-4z" fill="currentColor" fill-opacity=".33"/><path d="M36 38h6M36 44h6"/></svg></span><span>左乳</span><span class="sub">点击开始 / 再点结束</span></button>
-      <button class="big-btn right" id="btnRight"><span class="ico svg-right-bottle"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 13a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5H26z"/><path d="M22 18h20v7H22z"/><path d="M26 25h12v7H26z"/><path d="M20 32h24a4 4 0 0 1 4 4v14a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V36a4 4 0 0 1 4-4z"/><path d="M38 32h6a4 4 0 0 1 4 4v14a6 6 0 0 1-6 6h-4z" fill="currentColor" fill-opacity=".33"/><path d="M32 38h-6M32 44h-6"/></svg></span><span>右乳</span><span class="sub">点击开始 / 再点结束</span></button>
-      <button class="big-btn formula" id="btnFormula"><span class="ico svg-formula"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M26 13a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5H26z"/><path d="M22 18h20v7H22z"/><path d="M26 25h12v7H26z"/><path d="M20 32h24a4 4 0 0 1 4 4v14a6 6 0 0 1-6 6H22a6 6 0 0 1-6-6V36a4 4 0 0 1 4-4z"/><path d="M20 42h24v8a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="currentColor" fill-opacity=".28"/><path d="M36 34h6"/></svg></span><span>配方奶</span><span class="sub">点击输入 ml</span></button>
+      <button class="big-btn left" id="btnLeft"><span class="ico">🤱</span><span>左乳</span><span class="sub">点击开始 / 再点结束</span></button>
+      <button class="big-btn right" id="btnRight"><span class="ico">🤱</span><span>右乳</span><span class="sub">点击开始 / 再点结束</span></button>
+      <button class="big-btn formula" id="btnFormula"><span class="ico">🍼</span><span>配方奶</span><span class="sub">点击输入 ml</span></button>
       <button class="big-btn diaper" id="btnDiaper"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".12"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/><circle cx="9" cy="22" r="2.4" fill="currentColor" stroke="none"/><circle cx="55" cy="22" r="2.4" fill="currentColor" stroke="none"/></svg></span><span>换尿裤</span><span class="sub">短按记时间 · 长按选类型</span></button>
     </div>
 
@@ -553,16 +555,17 @@ function renderSummary() {
     for (let i = 1; i < starts.length; i++) total += starts[i] - starts[i - 1];
     avg = fmtDur(total / (starts.length - 1));
   }
+  const DIAPER_MINI = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".2"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/></svg>';
   const cards = [
     ['🍼', '左乳时长', `${leftMin}分`], ['🍼', '右乳时长', `${rightMin}分`], ['🥛', '配方奶', `${ml}ml`],
-    ['🔁', '喂养次数', `${feeds.length}次`], ['🧷', '换尿裤', `${diapers}次`], ['⏱', '平均间隔', avg]
+    ['🔁', '喂养次数', `${feeds.length}次`], [DIAPER_MINI, '换尿裤', `${diapers}次`], ['⏱', '平均间隔', avg]
   ];
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
   $('summaryTitle').textContent = titleMap[currentView];
   const box = $('summary'); box.innerHTML = '';
   cards.forEach(([ic, k, v]) => {
     const c = document.createElement('div'); c.className = 'sum-card';
-    const ii = document.createElement('div'); ii.className = 'ico'; ii.textContent = ic;
+    const ii = document.createElement('div'); ii.className = 'ico'; ii.innerHTML = ic;
     const vv = document.createElement('div'); vv.className = 'v'; vv.textContent = v;
     const kk = document.createElement('div'); kk.className = 'k'; kk.textContent = k;
     c.appendChild(ii); c.appendChild(vv); c.appendChild(kk); box.appendChild(c);
@@ -1083,7 +1086,15 @@ setInterval(() => { if (syncTopic()) syncNow(true); }, 120000);
 applyTheme();
 renderAll();
 // 每秒刷新：顶部计时器 + 正在计时的按钮秒数
-setInterval(() => { renderTimer(); renderButtons(); }, 1000);
+function updateClock() {
+  // 北京时间（无论手机时区怎么设，都显示 UTC+8）
+  const el = $('clock');
+  if (!el) return;
+  const t = new Date().toLocaleTimeString('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false });
+  el.textContent = t + ' 北京时间';
+}
+updateClock();
+setInterval(() => { renderTimer(); renderButtons(); updateClock(); }, 1000);
 </script>
 <script>
 // 注册 Service Worker：装到桌面后没网也能打开
