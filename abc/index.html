@@ -27,16 +27,17 @@ body{
 .screen{flex:1;display:flex;flex-direction:column;min-height:0}
 .hidden{display:none !important}
 
-/* ========== 首页 ========== */
-.home-head{text-align:center;padding:22px 16px 8px}
-.home-head h1{font-size:clamp(24px,4.4vw,40px);margin:0 0 6px;font-weight:900}
-.home-head p{margin:0;font-size:clamp(14px,2.2vw,18px);color:var(--ink-soft)}
-.cards{flex:1;display:flex;gap:clamp(12px,2.2vw,24px);padding:clamp(12px,2.6vw,28px);flex-wrap:wrap;justify-content:center;align-content:center}
+/* ========== 首页（可上下滑动） ========== */
+#home{overflow-y:auto;-webkit-overflow-scrolling:touch;display:block}
+.home-head{text-align:center;padding:20px 16px 6px}
+.home-head h1{font-size:clamp(22px,4vw,36px);margin:0 0 4px;font-weight:900}
+.home-head p{margin:0;font-size:clamp(13px,2vw,17px);color:var(--ink-soft)}
+.cards{display:flex;gap:clamp(10px,1.8vw,20px);padding:clamp(10px,2vw,22px);flex-wrap:wrap;justify-content:center}
 .card{
-  flex:1 1 210px;max-width:300px;min-height:clamp(180px,32vh,280px);
-  border:0;border-radius:34px;background:var(--card);cursor:pointer;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 16px;
-  box-shadow:0 12px 30px rgba(120,100,80,.13);transition:transform .18s ease;
+  flex:1 1 168px;max-width:260px;min-height:clamp(132px,21vh,190px);
+  border:0;border-radius:28px;background:var(--card);cursor:pointer;text-decoration:none;color:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 12px;
+  box-shadow:0 10px 24px rgba(120,100,80,.12);transition:transform .18s ease;
 }
 .card:active{transform:scale(.96)}
 .card.c1{background:linear-gradient(170deg,var(--cream),#FFFAF0)}
@@ -45,57 +46,71 @@ body{
 .card.c4{background:linear-gradient(170deg,var(--mint),#F4FAF6)}
 .card.c5{background:linear-gradient(170deg,var(--lilac),#F8F5FE)}
 .card.c6{background:linear-gradient(170deg,var(--butter),#FFFAEF)}
-.card-ico{font-size:clamp(48px,7.6vw,80px);line-height:1}
-.card-title{font-size:clamp(17px,2.5vw,24px);font-weight:900;text-align:center;line-height:1.25}
-.card-cn{font-size:clamp(12px,1.8vw,15px);color:var(--ink-soft);text-align:center}
+.card-ico{font-size:clamp(38px,6vw,62px);line-height:1}
+.card-title{font-size:clamp(15px,2.2vw,21px);font-weight:900;text-align:center;line-height:1.2}
+.card-cn{font-size:clamp(11px,1.6vw,14px);color:var(--ink-soft);text-align:center}
+.home-foot{text-align:center;padding:0 16px 22px;font-size:12px;color:#B3A99C}
 
 /* ========== 播放页 ========== */
-.topbar{display:flex;align-items:center;gap:10px;padding:12px 16px 4px;flex-wrap:wrap}
-.unit-name{font-size:clamp(15px,2.3vw,21px);font-weight:900;white-space:nowrap}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
-.dot{width:11px;height:11px;border-radius:50%;background:#E9E0D2;transition:transform .2s,background .2s}
-.dot.on{background:#8FBFA5;transform:scale(1.35)}
-.chip{border:0;border-radius:18px;padding:10px 16px;font-size:14px;font-weight:800;background:var(--card);
+.topbar{display:flex;align-items:center;gap:8px;padding:10px 14px 2px;flex-wrap:wrap}
+.unit-name{font-size:clamp(14px,2.1vw,20px);font-weight:900;white-space:nowrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:10px;height:10px;border-radius:50%;background:#E9E0D2;transition:transform .2s,background .2s}
+.dot.done{background:#F2B49A}
+.dot.now{background:#8FBFA5;transform:scale(1.4)}
+.chip{border:0;border-radius:18px;padding:10px 15px;font-size:14px;font-weight:800;background:var(--card);
   color:var(--ink-soft);box-shadow:0 4px 12px rgba(120,100,80,.10);cursor:pointer;white-space:nowrap}
 .chip.on{background:#8FBFA5;color:#fff}
 .stage{
-  flex:1;display:flex;align-items:center;justify-content:center;position:relative;margin:8px 16px 10px;
-  border-radius:40px;background:var(--card);box-shadow:0 12px 30px rgba(120,100,80,.10);overflow:hidden;
+  flex:1;display:flex;align-items:center;justify-content:center;position:relative;margin:6px 14px 8px;
+  border-radius:36px;background:var(--card);box-shadow:0 12px 30px rgba(120,100,80,.10);overflow:hidden;cursor:pointer;
 }
 .stage::after{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(255,226,170,.5),rgba(255,226,170,0) 70%);pointer-events:none}
-.bigwrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
-.bigletter{font-size:clamp(110px,30vh,250px);font-weight:900;line-height:1;letter-spacing:4px;
+  background:radial-gradient(circle,rgba(255,226,170,.45),rgba(255,226,170,0) 70%);pointer-events:none}
+.bigwrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px}
+.bigletter{font-size:clamp(96px,26vh,210px);font-weight:900;line-height:1;letter-spacing:4px;
   background:linear-gradient(160deg,#F2B49A,#EFC96B 45%,#8FBFA5);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bigemoji{font-size:clamp(120px,34vh,290px);line-height:1.05}
-.bigcolor{width:clamp(180px,42vh,340px);aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.13)}
-.bigcount{font-size:clamp(90px,22vh,180px);font-weight:900;line-height:1}
-.dotsrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:70vw}
-.dotsrow i{width:clamp(18px,3.4vh,30px);aspect-ratio:1;border-radius:50%;background:#F2B49A;display:block}
-.subtitle{margin-top:6px;font-size:clamp(16px,2.6vw,26px);font-weight:900;color:var(--ink);opacity:.9}
+.bigemoji{font-size:clamp(104px,30vh,250px);line-height:1.05}
+.bigcolor{width:clamp(150px,34vh,280px);aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.13)}
+.bigcount{font-size:clamp(80px,20vh,160px);font-weight:900;line-height:1}
+.dotsrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:70vw}
+.dotsrow i{width:clamp(16px,3vh,26px);aspect-ratio:1;border-radius:50%;background:#F2B49A;display:block}
+.words{display:flex;align-items:baseline;gap:10px;margin-top:4px;flex-wrap:wrap;justify-content:center}
+.words .cn{font-size:clamp(22px,4.4vh,42px);font-weight:900;color:var(--ink)}
+.words .en{font-size:clamp(15px,2.6vh,26px);font-weight:800;color:#B3A99C}
 .pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
 @keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
-.wiggle{animation:wiggle 1.6s ease-in-out infinite alternate}
+.wiggle{animation:wiggle 1.8s ease-in-out infinite alternate}
 @keyframes wiggle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px 16px}
-.ctrl{border:0;border-radius:22px;padding:16px 26px;font-size:clamp(16px,2.4vw,22px);font-weight:900;
-  background:var(--card);color:var(--ink);box-shadow:0 6px 16px rgba(120,100,80,.12);cursor:pointer;min-width:104px}
+/* 点击后的小奖励星星 */
+.flystar{position:absolute;z-index:5;font-size:40px;pointer-events:none;animation:fly .9s ease-out forwards}
+@keyframes fly{0%{transform:translate(0,0) scale(.4);opacity:0}
+  25%{opacity:1;transform:translate(0,-40px) scale(1.2)}
+  100%{transform:translate(120px,-160px) scale(.7);opacity:0}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 14px 14px}
+.ctrl{border:0;border-radius:22px;padding:15px 24px;font-size:clamp(15px,2.2vw,21px);font-weight:900;
+  background:var(--card);color:var(--ink);box-shadow:0 6px 16px rgba(120,100,80,.12);cursor:pointer;min-width:100px}
 .ctrl:active{transform:scale(.96)}
 .ctrl.primary{background:#8FBFA5;color:#fff}
 .ctrl.ghost{background:transparent;box-shadow:none;color:var(--ink-soft)}
-.hint{font-size:clamp(13px,1.9vw,17px);color:var(--ink-soft);font-weight:700;text-align:center}
+.hint{font-size:clamp(13px,1.9vw,17px);color:var(--ink-soft);font-weight:800;text-align:center;line-height:1.35}
 
-/* ========== 结束页 ========== */
-.end-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden}
+/* ========== 奖励页 ========== */
+.end-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative;overflow:hidden}
 .stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .star{position:absolute;bottom:-40px;font-size:34px;animation:rise 2.8s ease-in forwards;opacity:0}
 @keyframes rise{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}15%{opacity:1}
   100%{transform:translateY(-105vh) rotate(320deg) scale(1.1);opacity:0}}
-.end-title{font-size:clamp(30px,6vw,54px);margin:0;font-weight:900}
-.end-sub{font-size:clamp(15px,2.4vw,21px);color:var(--ink-soft);margin:0;text-align:center;padding:0 20px}
-.big-play{border:0;border-radius:30px;padding:20px 44px;font-size:clamp(18px,2.8vw,26px);font-weight:900;color:#fff;
+.medal{font-size:clamp(70px,13vw,140px);animation:cheer .9s cubic-bezier(.34,1.56,.64,1)}
+@keyframes cheer{0%{transform:scale(.3) rotate(-25deg)}60%{transform:scale(1.18) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+.end-title{font-size:clamp(28px,5.6vw,50px);margin:0;font-weight:900}
+.end-sub{font-size:clamp(15px,2.3vw,21px);color:var(--ink-soft);margin:0;text-align:center;padding:0 20px}
+.end-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.big-play{border:0;border-radius:30px;padding:18px 38px;font-size:clamp(17px,2.6vw,24px);font-weight:900;color:#fff;
   background:#8FBFA5;box-shadow:0 12px 26px rgba(110,158,134,.35);cursor:pointer}
 .big-play:active{transform:scale(.96)}
+.round-btn{border:0;border-radius:30px;padding:18px 34px;font-size:clamp(16px,2.4vw,22px);font-weight:900;
+  background:var(--card);color:var(--ink);box-shadow:0 8px 20px rgba(120,100,80,.12);cursor:pointer}
 
 .rotate{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;
   align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
@@ -111,11 +126,11 @@ body{
   <section class="screen" id="home">
     <div class="home-head">
       <h1>🌈 宝宝英语启蒙</h1>
-      <p>看一看、听一听，跟着宝宝一起说！</p>
+      <p>看一看、听一听，点一下学一个</p>
     </div>
     <div class="cards">
       <button class="card c1" data-unit="letters">
-        <div class="card-ico">🔤</div><div class="card-title">Letters</div><div class="card-cn">字母 A ~ F（配水果动物）</div>
+        <div class="card-ico">🔤</div><div class="card-title">Letters</div><div class="card-cn">字母 A ~ F</div>
       </button>
       <button class="card c2" data-unit="fruits">
         <div class="card-ico">🍎</div><div class="card-title">Fruits</div><div class="card-cn">水果单词</div>
@@ -130,9 +145,10 @@ body{
         <div class="card-ico">🐱</div><div class="card-title">Animals</div><div class="card-cn">动物单词</div>
       </button>
       <a class="card c6" href="../tpr/">
-        <div class="card-ico">🎵</div><div class="card-title">Classic Songs</div><div class="card-cn">经典 TPR 儿歌（大宝宝）</div>
+        <div class="card-ico">🎵</div><div class="card-title">Classic Songs</div><div class="card-cn">经典 TPR 儿歌</div>
       </a>
     </div>
+    <div class="home-foot">建议每天玩 1~2 个单元，每次 5 分钟就够</div>
   </section>
 
   <!-- ========== 播放页 ========== -->
@@ -140,28 +156,30 @@ body{
     <div class="topbar">
       <div class="unit-name" id="unitName"></div>
       <div class="dots" id="dots"></div>
-      <button class="chip" id="subBtn">字幕</button>
+      <button class="chip" id="textBtn">文字</button>
       <button class="chip" id="quitBtn">退出</button>
     </div>
     <div class="stage" id="stage">
       <div class="bigwrap" id="bigwrap"></div>
     </div>
     <div class="bar">
-      <button class="ctrl primary" id="pauseBtn">⏸ 暂停</button>
+      <button class="ctrl primary" id="replayBtn">🔊 再听一遍</button>
       <div class="hint" id="hintTxt">点一下大图 → 下一个</div>
-      <button class="ctrl" id="skipBtn">跳过 ⏭</button>
+      <button class="ctrl" id="nextBtn">下一个 ⏭</button>
     </div>
   </section>
 
-  <!-- ========== 结束页 ========== -->
+  <!-- ========== 奖励页 ========== -->
   <section class="screen hidden" id="end">
     <div class="end-wrap">
       <div class="stars" id="stars"></div>
-      <div style="font-size:clamp(60px,10vw,110px)">🌟</div>
-      <h2 class="end-title" id="endTitle">Good job!</h2>
+      <div class="medal">🏆</div>
+      <h2 class="end-title" id="endTitle">太棒了！</h2>
       <p class="end-sub" id="endSub"></p>
-      <button class="big-play" id="againBtn">再玩一次</button>
-      <button class="ctrl ghost" id="backBtn">回首页</button>
+      <div class="end-btns">
+        <button class="round-btn" id="backBtn">换一个单元</button>
+        <button class="big-play" id="againBtn">再玩一次</button>
+      </div>
     </div>
   </section>
 </div>
@@ -171,77 +189,65 @@ body{
 <script>
 /* =====================================================================
    宝宝英语启蒙（3 岁零基础）
-   - 每个单元：超大图形 + 超慢英文语音，零文字（字幕可由家长打开）
-   - 字母用 "A. A is for apple." 这种"字母 + 实物"的方式入门
+   规则：完全手动推进 —— 孩子点一下才进入下一个词，不自动播放
+        每个词配中文 + 英文；每完成一个单元给画面奖励
    ===================================================================== */
 
-/* ---------- 五个单元 ---------- */
+/* ---------- 五个单元（每项 = 图 + 中文 + 英文 + 英文句子） ---------- */
 const UNITS = {
   letters: {
-    name: 'Letters A-F', cn: '字母',
-    items: [
-      { big: 'A', ico: '🍎', say: 'A. A is for apple. Apple!' },
-      { big: 'B', ico: '🍌', say: 'B. B is for banana. Banana!' },
-      { big: 'C', ico: '🐱', say: 'C. C is for cat. Cat!' },
-      { big: 'D', ico: '🐶', say: 'D. D is for dog. Dog!' },
-      { big: 'E', ico: '🥚', say: 'E. E is for egg. Egg!' },
-      { big: 'F', ico: '🐟', say: 'F. F is for fish. Fish!' }
+    name: 'Letters A-F', cn: '字母', items: [
+      { big:'A', ico:'🍎', cn:'苹果', en:'Apple', say:'A. A is for apple. Apple!' },
+      { big:'B', ico:'🍌', cn:'香蕉', en:'Banana', say:'B. B is for banana. Banana!' },
+      { big:'C', ico:'🐱', cn:'小猫', en:'Cat', say:'C. C is for cat. Cat!' },
+      { big:'D', ico:'🐶', cn:'小狗', en:'Dog', say:'D. D is for dog. Dog!' },
+      { big:'E', ico:'🥚', cn:'鸡蛋', en:'Egg', say:'E. E is for egg. Egg!' },
+      { big:'F', ico:'🐟', cn:'小鱼', en:'Fish', say:'F. F is for fish. Fish!' }
     ]
   },
   fruits: {
-    name: 'Fruits', cn: '水果',
-    items: [
-      { ico: '🍎', say: 'Apple. Apple. I like apple.' },
-      { ico: '🍌', say: 'Banana. Banana. I like banana.' },
-      { ico: '🍊', say: 'Orange. Orange. I like orange.' },
-      { ico: '🍐', say: 'Pear. Pear. I like pear.' },
-      { ico: '🍇', say: 'Grapes. Grapes. I like grapes.' },
-      { ico: '🍉', say: 'Watermelon. Watermelon. I like watermelon.' }
+    name: 'Fruits', cn: '水果', items: [
+      { ico:'🍎', cn:'苹果', en:'Apple', say:'Apple. Apple. I like apple.' },
+      { ico:'🍌', cn:'香蕉', en:'Banana', say:'Banana. Banana. I like banana.' },
+      { ico:'🍊', cn:'橙子', en:'Orange', say:'Orange. Orange. I like orange.' },
+      { ico:'🍐', cn:'梨', en:'Pear', say:'Pear. Pear. I like pear.' },
+      { ico:'🍇', cn:'葡萄', en:'Grapes', say:'Grapes. Grapes. I like grapes.' },
+      { ico:'🍉', cn:'西瓜', en:'Watermelon', say:'Watermelon. Watermelon. I like watermelon.' }
     ]
   },
   colors: {
-    name: 'Colors', cn: '颜色',
-    items: [
-      { color: '#E86A5E', ico: '🍎', say: 'Red. Red apple. This is red.' },
-      { color: '#F2C14E', ico: '🍌', say: 'Yellow. Yellow banana. This is yellow.' },
-      { color: '#5D9BD1', ico: '🐟', say: 'Blue. Blue fish. This is blue.' },
-      { color: '#6FBF73', ico: '🥦', say: 'Green. Green. This is green.' },
-      { color: '#F08FB0', ico: '🌸', say: 'Pink. Pink flower. This is pink.' },
-      { color: '#9B87D4', ico: '🍇', say: 'Purple. Purple grapes. This is purple.' }
+    name: 'Colors', cn: '颜色', items: [
+      { color:'#E86A5E', ico:'🍎', cn:'红色', en:'Red', say:'Red. Red apple. This is red.' },
+      { color:'#F2C14E', ico:'🍌', cn:'黄色', en:'Yellow', say:'Yellow. Yellow banana. This is yellow.' },
+      { color:'#5D9BD1', ico:'🐟', cn:'蓝色', en:'Blue', say:'Blue. Blue fish. This is blue.' },
+      { color:'#6FBF73', ico:'🥦', cn:'绿色', en:'Green', say:'Green. Green. This is green.' },
+      { color:'#F08FB0', ico:'🌸', cn:'粉色', en:'Pink', say:'Pink. Pink flower. This is pink.' },
+      { color:'#9B87D4', ico:'🍇', cn:'紫色', en:'Purple', say:'Purple. Purple grapes. This is purple.' }
     ]
   },
   numbers: {
-    name: 'Numbers 1-5', cn: '数字',
-    items: [
-      { num: 1, say: 'One. One apple.', ico: '🍎' },
-      { num: 2, say: 'Two. Two apples.', ico: '🍎' },
-      { num: 3, say: 'Three. Three apples.', ico: '🍎' },
-      { num: 4, say: 'Four. Four apples.', ico: '🍎' },
-      { num: 5, say: 'Five. Five apples.', ico: '🍎' }
+    name: 'Numbers 1-5', cn: '数字', items: [
+      { num:1, ico:'🍎', cn:'一个', en:'One', say:'One. One apple.' },
+      { num:2, ico:'🍎', cn:'两个', en:'Two', say:'Two. Two apples.' },
+      { num:3, ico:'🍎', cn:'三个', en:'Three', say:'Three. Three apples.' },
+      { num:4, ico:'🍎', cn:'四个', en:'Four', say:'Four. Four apples.' },
+      { num:5, ico:'🍎', cn:'五个', en:'Five', say:'Five. Five apples.' }
     ]
   },
   animals: {
-    name: 'Animals', cn: '动物',
-    items: [
-      { ico: '🐱', say: 'Cat. Cat says meow.' },
-      { ico: '🐶', say: 'Dog. Dog says woof.' },
-      { ico: '🐦', say: 'Bird. Bird says tweet tweet.' },
-      { ico: '🐟', say: 'Fish. Fish says swish.' },
-      { ico: '🦆', say: 'Duck. Duck says quack.' },
-      { ico: '🐷', say: 'Pig. Pig says oink.' }
+    name: 'Animals', cn: '动物', items: [
+      { ico:'🐱', cn:'小猫', en:'Cat', say:'Cat. Cat says meow.' },
+      { ico:'🐶', cn:'小狗', en:'Dog', say:'Dog. Dog says woof.' },
+      { ico:'🐦', cn:'小鸟', en:'Bird', say:'Bird. Bird says tweet tweet.' },
+      { ico:'🐟', cn:'小鱼', en:'Fish', say:'Fish. Fish says swish.' },
+      { ico:'🦆', cn:'鸭子', en:'Duck', say:'Duck. Duck says quack.' },
+      { ico:'🐷', cn:'小猪', en:'Pig', say:'Pig. Pig says oink.' }
     ]
   }
 };
+const ORDER = ['letters','fruits','colors','numbers','animals'];
 
-/* 每个单元播 2 轮，配合幼儿的记忆节奏 */
-function buildSeq(unit){
-  const items = UNITS[unit].items;
-  const seq = [];
-  for (let r = 0; r < 2; r++) items.forEach(it => seq.push(it));
-  return seq;
-}
-
-/* ---------- 语音：超慢、清晰、偏亮 ---------- */
+/* ---------- 语音：很慢，适合幼儿跟读 ---------- */
 let voice = null;
 function pickVoice(){
   if (!('speechSynthesis' in window)) return;
@@ -257,24 +263,42 @@ function pickVoice(){
 if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 
 function speak(text, done){
-  if (!('speechSynthesis' in window)){ setTimeout(done, 2000); return; }
+  if (!('speechSynthesis' in window)){ if (done) setTimeout(done, 2000); return; }
   try{
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US'; u.rate = 0.62; u.pitch = 1.1; u.volume = 1;   // 慢速，适合幼儿跟读
+    u.lang = 'en-US'; u.rate = 0.48; u.pitch = 1.05; u.volume = 1;   // 很慢，给孩子留跟读时间
     if (voice) u.voice = voice;
-    let done_ = false;
-    const fin = () => { if (!done_){ done_ = true; done(); } };
+    let f = false;
+    const fin = () => { if (!f){ f = true; if (done) done(); } };
     u.onend = fin; u.onerror = fin;
     speechSynthesis.speak(u);
-    setTimeout(fin, Math.max(3200, text.length * 115));   // 兜底，避免不播完卡住
-  }catch(e){ setTimeout(done, 2000); }
+    setTimeout(fin, Math.max(4000, text.length * 135));
+  }catch(e){ if (done) setTimeout(done, 2000); }
 }
 function stopSpeak(){ if ('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} } }
 
-/* ---------- 播放控制 ---------- */
+/* ---------- 小奖励音效（柔和的叮声） ---------- */
+let actx = null;
+function ding(){
+  try{
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const t = actx.currentTime;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'sine';
+    o.frequency.setValueAtTime(784, t);
+    o.frequency.exponentialRampToValueAtTime(1175, t + 0.13);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.18, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + 0.42);
+  }catch(e){}
+}
+
+/* ---------- 播放控制（完全手动） ---------- */
 const $ = id => document.getElementById(id);
-let curUnit = null, seq = [], step = 0, playing = false, paused = false, timer = null, token = 0;
-let showSub = false;
+let curUnit = null, seq = [], step = 0, playing = false, showText = true, token = 0;
 
 function show(id){ ['home','play','end'].forEach(x => $(x).classList.toggle('hidden', x !== id)); }
 
@@ -282,12 +306,12 @@ function renderDots(){
   const box = $('dots'); box.innerHTML = '';
   seq.forEach((_, i) => {
     const d = document.createElement('div');
-    d.className = 'dot' + (i < step ? ' on' : '');
+    d.className = 'dot' + (i < step ? ' done' : (i === step ? ' now' : ''));
     box.appendChild(d);
   });
 }
 
-/* 把一个单词画成超大图形（字母 / emoji / 色块 / 数字+实物） */
+/* 画一个单词：超大字/emoji/色块 + 中文 + 英文 */
 function paint(item){
   const box = $('bigwrap');
   let html = '';
@@ -295,88 +319,83 @@ function paint(item){
   else if (item.color) html += `<div class="bigcolor pop" style="background:${item.color}"></div>`;
   else if (item.num) html += `<div class="bigcount pop">${item.num}</div>`;
   if (item.ico) html += `<div class="bigemoji wiggle">${item.ico}</div>`;
-  if (item.num){
-    let dots = '';
-    for (let i = 0; i < item.num; i++) dots += '<i></i>';
-    html += `<div class="dotsrow">${dots}</div>`;
-  }
-  if (showSub && item.say) html += `<div class="subtitle">${item.say}</div>`;
+  if (item.num){ let dots = ''; for (let i = 0; i < item.num; i++) dots += '<i></i>'; html += `<div class="dotsrow">${dots}</div>`; }
+  if (showText) html += `<div class="words"><span class="cn">${item.cn}</span><span class="en">${item.en}</span></div>`;
   box.innerHTML = html;
 }
 
-function stepNext(){ if (!playing || paused) return; stopSpeak(); goStep(step + 1); }
+/* 点一下 → 下一个词（手动推进，不自动播放） */
+function nextStep(){
+  if (!playing) return;
+  stopSpeak();
+  if (step + 1 >= seq.length){ finish(); return; }
+  step++;
+  renderDots(); paint(seq[step]);
+  speak(seq[step].say);
+  flyStar();
+  ding();
+}
 
-function goStep(i){
-  const my = ++token;
-  if (i >= seq.length){ finish(); return; }
-  step = i; renderDots(); paint(seq[i]);
-  speak(seq[i].say, () => {
-    if (my !== token || !playing || paused) return;
-    timer = setTimeout(() => { if (my === token && playing && !paused) goStep(step + 1); }, 700);  // 词与词之间留白，给孩子反应时间
-  });
+/* 小奖励：飞出的星星 */
+function flyStar(){
+  const st = document.createElement('div');
+  st.className = 'flystar';
+  st.textContent = '⭐';
+  st.style.left = '50%'; st.style.top = '46%';
+  $('stage').appendChild(st);
+  setTimeout(() => st.remove(), 950);
 }
 
 function startUnit(key){
-  curUnit = key; seq = buildSeq(key); step = 0; paused = false; playing = true;
-  $('unitName').textContent = UNITS[key].name;
+  curUnit = key;
+  seq = UNITS[key].items.slice();     // 一个系列 = 一组单词，顺序播放完
+  step = 0; playing = true;
+  $('unitName').textContent = UNITS[key].name + ' · ' + UNITS[key].cn;
   show('play'); renderDots(); paint(seq[0]);
-  speak(seq[0].say, () => {                      // 首句必须在用户手势里触发（iOS 要求）
-    if (!playing) return;
-    timer = setTimeout(() => { if (playing && !paused) goStep(1); }, 700);
-  });
+  speak(seq[0].say);                 // 首句在用户手势里触发（iOS 要求）
+  ding();
 }
 
 function finish(){
   playing = false; stopSpeak();
   speak('Good job! Well done!', () => {});
-  $('endSub').textContent = UNITS[curUnit].name + ' 玩完啦！';
+  ding(); setTimeout(ding, 180); setTimeout(ding, 360);
+  $('endSub').textContent = UNITS[curUnit].cn + '「' + UNITS[curUnit].name + '」全部学完啦！';
   show('end');
   const box = $('stars'); box.innerHTML = '';
-  for (let i = 0; i < 18; i++){
+  for (let i = 0; i < 22; i++){
     const st = document.createElement('div');
     st.className = 'star';
-    st.textContent = ['⭐','🌟','✨','💫'][i % 4];
-    st.style.left = (6 + Math.random() * 88) + '%';
-    st.style.fontSize = (22 + Math.random() * 26) + 'px';
-    st.style.animationDelay = (Math.random() * 1.6) + 's';
-    st.style.animationDuration = (2.2 + Math.random() * 1.4) + 's';
+    st.textContent = ['⭐','🌟','✨','💫','🎉'][i % 5];
+    st.style.left = (5 + Math.random() * 90) + '%';
+    st.style.fontSize = (24 + Math.random() * 30) + 'px';
+    st.style.animationDelay = (Math.random() * 1.8) + 's';
+    st.style.animationDuration = (2.2 + Math.random() * 1.5) + 's';
     box.appendChild(st);
   }
 }
 
-function togglePause(){
-  if (!playing) return;
-  paused = !paused;
-  const b = $('pauseBtn');
-  if (paused){ stopSpeak(); clearTimeout(timer); b.textContent = '▶ 继续'; $('hintTxt').textContent = '暂停中，点「继续」接着来'; }
-  else{
-    b.textContent = '⏸ 暂停'; $('hintTxt').textContent = '点一下大图 → 下一个';
-    const it = seq[step];
-    speak(it.say, () => { timer = setTimeout(() => { if (playing && !paused) goStep(step + 1); }, 700); });
-  }
-}
-
-function quit(){ playing = false; paused = false; token++; stopSpeak(); clearTimeout(timer); show('home'); }
+function quit(){ playing = false; token++; stopSpeak(); show('home'); }
 
 /* ---------- 事件 ---------- */
 document.querySelectorAll('.card[data-unit]').forEach(b => {
   b.addEventListener('click', () => startUnit(b.dataset.unit));
 });
-$('bigwrap').addEventListener('click', stepNext);
-$('stage').addEventListener('click', e => { if (e.target.id !== 'bigwrap') stepNext(); });
-$('pauseBtn').addEventListener('click', togglePause);
-$('skipBtn').addEventListener('click', () => { if (playing && !paused){ stopSpeak(); goStep(step + 1); } });
+$('stage').addEventListener('click', nextStep);         // 点大图 → 下一个
+$('nextBtn').addEventListener('click', nextStep);
+$('replayBtn').addEventListener('click', () => {        // 再听一遍当前词
+  if (!playing) return;
+  stopSpeak(); speak(seq[step].say);
+});
 $('quitBtn').addEventListener('click', quit);
 $('backBtn').addEventListener('click', quit);
 $('againBtn').addEventListener('click', () => startUnit(curUnit));
-$('subBtn').addEventListener('click', () => {
-  showSub = !showSub;
-  $('subBtn').classList.toggle('on', showSub);
+$('textBtn').addEventListener('click', () => {
+  showText = !showText;
+  $('textBtn').classList.toggle('on', showText);
   if (playing && seq[step]) paint(seq[step]);
 });
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden && playing){ stopSpeak(); clearTimeout(timer); paused = true; $('pauseBtn').textContent = '▶ 继续'; }
-});
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopSpeak(); });
 </script>
 </body>
 </html>
