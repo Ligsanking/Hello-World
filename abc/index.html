@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="宝宝英语启蒙">
+<meta name="theme-color" content="#FFF9F0">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<link rel="icon" href="./icon-192.png">
+<title>宝宝英语启蒙 · 字母 水果 颜色</title>
+<style>
+/* ========== 童趣柔和配色 ========== */
+:root{
+  --bg:#FFF9F0;
+  --cream:#FFF4DE; --blue:#E3F0FB; --mint:#E4F1E8; --peach:#FDE7DC; --lilac:#EDE7F8; --butter:#FFF0CF;
+  --ink:#4A4038; --ink-soft:#8A7D72; --card:#FFFFFF; --line:#EFE6D8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+body{
+  font-family:ui-rounded,-apple-system,"SF Pro Rounded","PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--ink);overflow:hidden;-webkit-user-select:none;user-select:none;
+}
+.app{max-width:1100px;margin:0 auto;height:100%;display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{flex:1;display:flex;flex-direction:column;min-height:0}
+.hidden{display:none !important}
+
+/* ========== 首页 ========== */
+.home-head{text-align:center;padding:22px 16px 8px}
+.home-head h1{font-size:clamp(24px,4.4vw,40px);margin:0 0 6px;font-weight:900}
+.home-head p{margin:0;font-size:clamp(14px,2.2vw,18px);color:var(--ink-soft)}
+.cards{flex:1;display:flex;gap:clamp(12px,2.2vw,24px);padding:clamp(12px,2.6vw,28px);flex-wrap:wrap;justify-content:center;align-content:center}
+.card{
+  flex:1 1 210px;max-width:300px;min-height:clamp(180px,32vh,280px);
+  border:0;border-radius:34px;background:var(--card);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 16px;
+  box-shadow:0 12px 30px rgba(120,100,80,.13);transition:transform .18s ease;
+}
+.card:active{transform:scale(.96)}
+.card.c1{background:linear-gradient(170deg,var(--cream),#FFFAF0)}
+.card.c2{background:linear-gradient(170deg,var(--peach),#FFF7F2)}
+.card.c3{background:linear-gradient(170deg,var(--blue),#F5FAFF)}
+.card.c4{background:linear-gradient(170deg,var(--mint),#F4FAF6)}
+.card.c5{background:linear-gradient(170deg,var(--lilac),#F8F5FE)}
+.card.c6{background:linear-gradient(170deg,var(--butter),#FFFAEF)}
+.card-ico{font-size:clamp(48px,7.6vw,80px);line-height:1}
+.card-title{font-size:clamp(17px,2.5vw,24px);font-weight:900;text-align:center;line-height:1.25}
+.card-cn{font-size:clamp(12px,1.8vw,15px);color:var(--ink-soft);text-align:center}
+
+/* ========== 播放页 ========== */
+.topbar{display:flex;align-items:center;gap:10px;padding:12px 16px 4px;flex-wrap:wrap}
+.unit-name{font-size:clamp(15px,2.3vw,21px);font-weight:900;white-space:nowrap}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:11px;height:11px;border-radius:50%;background:#E9E0D2;transition:transform .2s,background .2s}
+.dot.on{background:#8FBFA5;transform:scale(1.35)}
+.chip{border:0;border-radius:18px;padding:10px 16px;font-size:14px;font-weight:800;background:var(--card);
+  color:var(--ink-soft);box-shadow:0 4px 12px rgba(120,100,80,.10);cursor:pointer;white-space:nowrap}
+.chip.on{background:#8FBFA5;color:#fff}
+.stage{
+  flex:1;display:flex;align-items:center;justify-content:center;position:relative;margin:8px 16px 10px;
+  border-radius:40px;background:var(--card);box-shadow:0 12px 30px rgba(120,100,80,.10);overflow:hidden;
+}
+.stage::after{content:"";position:absolute;width:72%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,226,170,.5),rgba(255,226,170,0) 70%);pointer-events:none}
+.bigwrap{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px}
+.bigletter{font-size:clamp(110px,30vh,250px);font-weight:900;line-height:1;letter-spacing:4px;
+  background:linear-gradient(160deg,#F2B49A,#EFC96B 45%,#8FBFA5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bigemoji{font-size:clamp(120px,34vh,290px);line-height:1.05}
+.bigcolor{width:clamp(180px,42vh,340px);aspect-ratio:1;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.13)}
+.bigcount{font-size:clamp(90px,22vh,180px);font-weight:900;line-height:1}
+.dotsrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:70vw}
+.dotsrow i{width:clamp(18px,3.4vh,30px);aspect-ratio:1;border-radius:50%;background:#F2B49A;display:block}
+.subtitle{margin-top:6px;font-size:clamp(16px,2.6vw,26px);font-weight:900;color:var(--ink);opacity:.9}
+.pop{animation:pop .45s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.wiggle{animation:wiggle 1.6s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 16px 16px}
+.ctrl{border:0;border-radius:22px;padding:16px 26px;font-size:clamp(16px,2.4vw,22px);font-weight:900;
+  background:var(--card);color:var(--ink);box-shadow:0 6px 16px rgba(120,100,80,.12);cursor:pointer;min-width:104px}
+.ctrl:active{transform:scale(.96)}
+.ctrl.primary{background:#8FBFA5;color:#fff}
+.ctrl.ghost{background:transparent;box-shadow:none;color:var(--ink-soft)}
+.hint{font-size:clamp(13px,1.9vw,17px);color:var(--ink-soft);font-weight:700;text-align:center}
+
+/* ========== 结束页 ========== */
+.end-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.star{position:absolute;bottom:-40px;font-size:34px;animation:rise 2.8s ease-in forwards;opacity:0}
+@keyframes rise{0%{transform:translateY(0) rotate(0) scale(.6);opacity:0}15%{opacity:1}
+  100%{transform:translateY(-105vh) rotate(320deg) scale(1.1);opacity:0}}
+.end-title{font-size:clamp(30px,6vw,54px);margin:0;font-weight:900}
+.end-sub{font-size:clamp(15px,2.4vw,21px);color:var(--ink-soft);margin:0;text-align:center;padding:0 20px}
+.big-play{border:0;border-radius:30px;padding:20px 44px;font-size:clamp(18px,2.8vw,26px);font-weight:900;color:#fff;
+  background:#8FBFA5;box-shadow:0 12px 26px rgba(110,158,134,.35);cursor:pointer}
+.big-play:active{transform:scale(.96)}
+
+.rotate{position:fixed;inset:0;background:var(--bg);z-index:50;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:16px;text-align:center;padding:30px}
+.rotate .ph{font-size:64px;animation:rot 2.4s ease-in-out infinite}
+@keyframes rot{0%,45%{transform:rotate(0)}55%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){.rotate{display:flex}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ========== 首页 ========== -->
+  <section class="screen" id="home">
+    <div class="home-head">
+      <h1>🌈 宝宝英语启蒙</h1>
+      <p>看一看、听一听，跟着宝宝一起说！</p>
+    </div>
+    <div class="cards">
+      <button class="card c1" data-unit="letters">
+        <div class="card-ico">🔤</div><div class="card-title">Letters</div><div class="card-cn">字母 A ~ F（配水果动物）</div>
+      </button>
+      <button class="card c2" data-unit="fruits">
+        <div class="card-ico">🍎</div><div class="card-title">Fruits</div><div class="card-cn">水果单词</div>
+      </button>
+      <button class="card c3" data-unit="colors">
+        <div class="card-ico">🎨</div><div class="card-title">Colors</div><div class="card-cn">颜色单词</div>
+      </button>
+      <button class="card c4" data-unit="numbers">
+        <div class="card-ico">🔢</div><div class="card-title">Numbers</div><div class="card-cn">数字 1 ~ 5</div>
+      </button>
+      <button class="card c5" data-unit="animals">
+        <div class="card-ico">🐱</div><div class="card-title">Animals</div><div class="card-cn">动物单词</div>
+      </button>
+      <a class="card c6" href="../tpr/">
+        <div class="card-ico">🎵</div><div class="card-title">Classic Songs</div><div class="card-cn">经典 TPR 儿歌（大宝宝）</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== 播放页 ========== -->
+  <section class="screen hidden" id="play">
+    <div class="topbar">
+      <div class="unit-name" id="unitName"></div>
+      <div class="dots" id="dots"></div>
+      <button class="chip" id="subBtn">字幕</button>
+      <button class="chip" id="quitBtn">退出</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="bigwrap" id="bigwrap"></div>
+    </div>
+    <div class="bar">
+      <button class="ctrl primary" id="pauseBtn">⏸ 暂停</button>
+      <div class="hint" id="hintTxt">点一下大图 → 下一个</div>
+      <button class="ctrl" id="skipBtn">跳过 ⏭</button>
+    </div>
+  </section>
+
+  <!-- ========== 结束页 ========== -->
+  <section class="screen hidden" id="end">
+    <div class="end-wrap">
+      <div class="stars" id="stars"></div>
+      <div style="font-size:clamp(60px,10vw,110px)">🌟</div>
+      <h2 class="end-title" id="endTitle">Good job!</h2>
+      <p class="end-sub" id="endSub"></p>
+      <button class="big-play" id="againBtn">再玩一次</button>
+      <button class="ctrl ghost" id="backBtn">回首页</button>
+    </div>
+  </section>
+</div>
+
+<div class="rotate"><div class="ph">📱</div><div style="font-size:22px;font-weight:900">请把手机横过来</div><div style="color:var(--ink-soft)">横屏看更大更清楚</div></div>
+
+<script>
+/* =====================================================================
+   宝宝英语启蒙（3 岁零基础）
+   - 每个单元：超大图形 + 超慢英文语音，零文字（字幕可由家长打开）
+   - 字母用 "A. A is for apple." 这种"字母 + 实物"的方式入门
+   ===================================================================== */
+
+/* ---------- 五个单元 ---------- */
+const UNITS = {
+  letters: {
+    name: 'Letters A-F', cn: '字母',
+    items: [
+      { big: 'A', ico: '🍎', say: 'A. A is for apple. Apple!' },
+      { big: 'B', ico: '🍌', say: 'B. B is for banana. Banana!' },
+      { big: 'C', ico: '🐱', say: 'C. C is for cat. Cat!' },
+      { big: 'D', ico: '🐶', say: 'D. D is for dog. Dog!' },
+      { big: 'E', ico: '🥚', say: 'E. E is for egg. Egg!' },
+      { big: 'F', ico: '🐟', say: 'F. F is for fish. Fish!' }
+    ]
+  },
+  fruits: {
+    name: 'Fruits', cn: '水果',
+    items: [
+      { ico: '🍎', say: 'Apple. Apple. I like apple.' },
+      { ico: '🍌', say: 'Banana. Banana. I like banana.' },
+      { ico: '🍊', say: 'Orange. Orange. I like orange.' },
+      { ico: '🍐', say: 'Pear. Pear. I like pear.' },
+      { ico: '🍇', say: 'Grapes. Grapes. I like grapes.' },
+      { ico: '🍉', say: 'Watermelon. Watermelon. I like watermelon.' }
+    ]
+  },
+  colors: {
+    name: 'Colors', cn: '颜色',
+    items: [
+      { color: '#E86A5E', ico: '🍎', say: 'Red. Red apple. This is red.' },
+      { color: '#F2C14E', ico: '🍌', say: 'Yellow. Yellow banana. This is yellow.' },
+      { color: '#5D9BD1', ico: '🐟', say: 'Blue. Blue fish. This is blue.' },
+      { color: '#6FBF73', ico: '🥦', say: 'Green. Green. This is green.' },
+      { color: '#F08FB0', ico: '🌸', say: 'Pink. Pink flower. This is pink.' },
+      { color: '#9B87D4', ico: '🍇', say: 'Purple. Purple grapes. This is purple.' }
+    ]
+  },
+  numbers: {
+    name: 'Numbers 1-5', cn: '数字',
+    items: [
+      { num: 1, say: 'One. One apple.', ico: '🍎' },
+      { num: 2, say: 'Two. Two apples.', ico: '🍎' },
+      { num: 3, say: 'Three. Three apples.', ico: '🍎' },
+      { num: 4, say: 'Four. Four apples.', ico: '🍎' },
+      { num: 5, say: 'Five. Five apples.', ico: '🍎' }
+    ]
+  },
+  animals: {
+    name: 'Animals', cn: '动物',
+    items: [
+      { ico: '🐱', say: 'Cat. Cat says meow.' },
+      { ico: '🐶', say: 'Dog. Dog says woof.' },
+      { ico: '🐦', say: 'Bird. Bird says tweet tweet.' },
+      { ico: '🐟', say: 'Fish. Fish says swish.' },
+      { ico: '🦆', say: 'Duck. Duck says quack.' },
+      { ico: '🐷', say: 'Pig. Pig says oink.' }
+    ]
+  }
+};
+
+/* 每个单元播 2 轮，配合幼儿的记忆节奏 */
+function buildSeq(unit){
+  const items = UNITS[unit].items;
+  const seq = [];
+  for (let r = 0; r < 2; r++) items.forEach(it => seq.push(it));
+  return seq;
+}
+
+/* ---------- 语音：超慢、清晰、偏亮 ---------- */
+let voice = null;
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  if (!vs.length) return;
+  const prefer = ['Samantha','Karen','Moira','Google US English','Microsoft Aria','Microsoft Zira','Alex','Fiona'];
+  for (const n of prefer){
+    const v = vs.find(x => x.name && x.name.indexOf(n) === 0 && /en/i.test(x.lang));
+    if (v) { voice = v; return; }
+  }
+  voice = vs.find(v => /^en[-_]?US/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
+function speak(text, done){
+  if (!('speechSynthesis' in window)){ setTimeout(done, 2000); return; }
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.62; u.pitch = 1.1; u.volume = 1;   // 慢速，适合幼儿跟读
+    if (voice) u.voice = voice;
+    let done_ = false;
+    const fin = () => { if (!done_){ done_ = true; done(); } };
+    u.onend = fin; u.onerror = fin;
+    speechSynthesis.speak(u);
+    setTimeout(fin, Math.max(3200, text.length * 115));   // 兜底，避免不播完卡住
+  }catch(e){ setTimeout(done, 2000); }
+}
+function stopSpeak(){ if ('speechSynthesis' in window){ try{ speechSynthesis.cancel(); }catch(e){} } }
+
+/* ---------- 播放控制 ---------- */
+const $ = id => document.getElementById(id);
+let curUnit = null, seq = [], step = 0, playing = false, paused = false, timer = null, token = 0;
+let showSub = false;
+
+function show(id){ ['home','play','end'].forEach(x => $(x).classList.toggle('hidden', x !== id)); }
+
+function renderDots(){
+  const box = $('dots'); box.innerHTML = '';
+  seq.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < step ? ' on' : '');
+    box.appendChild(d);
+  });
+}
+
+/* 把一个单词画成超大图形（字母 / emoji / 色块 / 数字+实物） */
+function paint(item){
+  const box = $('bigwrap');
+  let html = '';
+  if (item.big) html += `<div class="bigletter pop">${item.big}</div>`;
+  else if (item.color) html += `<div class="bigcolor pop" style="background:${item.color}"></div>`;
+  else if (item.num) html += `<div class="bigcount pop">${item.num}</div>`;
+  if (item.ico) html += `<div class="bigemoji wiggle">${item.ico}</div>`;
+  if (item.num){
+    let dots = '';
+    for (let i = 0; i < item.num; i++) dots += '<i></i>';
+    html += `<div class="dotsrow">${dots}</div>`;
+  }
+  if (showSub && item.say) html += `<div class="subtitle">${item.say}</div>`;
+  box.innerHTML = html;
+}
+
+function stepNext(){ if (!playing || paused) return; stopSpeak(); goStep(step + 1); }
+
+function goStep(i){
+  const my = ++token;
+  if (i >= seq.length){ finish(); return; }
+  step = i; renderDots(); paint(seq[i]);
+  speak(seq[i].say, () => {
+    if (my !== token || !playing || paused) return;
+    timer = setTimeout(() => { if (my === token && playing && !paused) goStep(step + 1); }, 700);  // 词与词之间留白，给孩子反应时间
+  });
+}
+
+function startUnit(key){
+  curUnit = key; seq = buildSeq(key); step = 0; paused = false; playing = true;
+  $('unitName').textContent = UNITS[key].name;
+  show('play'); renderDots(); paint(seq[0]);
+  speak(seq[0].say, () => {                      // 首句必须在用户手势里触发（iOS 要求）
+    if (!playing) return;
+    timer = setTimeout(() => { if (playing && !paused) goStep(1); }, 700);
+  });
+}
+
+function finish(){
+  playing = false; stopSpeak();
+  speak('Good job! Well done!', () => {});
+  $('endSub').textContent = UNITS[curUnit].name + ' 玩完啦！';
+  show('end');
+  const box = $('stars'); box.innerHTML = '';
+  for (let i = 0; i < 18; i++){
+    const st = document.createElement('div');
+    st.className = 'star';
+    st.textContent = ['⭐','🌟','✨','💫'][i % 4];
+    st.style.left = (6 + Math.random() * 88) + '%';
+    st.style.fontSize = (22 + Math.random() * 26) + 'px';
+    st.style.animationDelay = (Math.random() * 1.6) + 's';
+    st.style.animationDuration = (2.2 + Math.random() * 1.4) + 's';
+    box.appendChild(st);
+  }
+}
+
+function togglePause(){
+  if (!playing) return;
+  paused = !paused;
+  const b = $('pauseBtn');
+  if (paused){ stopSpeak(); clearTimeout(timer); b.textContent = '▶ 继续'; $('hintTxt').textContent = '暂停中，点「继续」接着来'; }
+  else{
+    b.textContent = '⏸ 暂停'; $('hintTxt').textContent = '点一下大图 → 下一个';
+    const it = seq[step];
+    speak(it.say, () => { timer = setTimeout(() => { if (playing && !paused) goStep(step + 1); }, 700); });
+  }
+}
+
+function quit(){ playing = false; paused = false; token++; stopSpeak(); clearTimeout(timer); show('home'); }
+
+/* ---------- 事件 ---------- */
+document.querySelectorAll('.card[data-unit]').forEach(b => {
+  b.addEventListener('click', () => startUnit(b.dataset.unit));
+});
+$('bigwrap').addEventListener('click', stepNext);
+$('stage').addEventListener('click', e => { if (e.target.id !== 'bigwrap') stepNext(); });
+$('pauseBtn').addEventListener('click', togglePause);
+$('skipBtn').addEventListener('click', () => { if (playing && !paused){ stopSpeak(); goStep(step + 1); } });
+$('quitBtn').addEventListener('click', quit);
+$('backBtn').addEventListener('click', quit);
+$('againBtn').addEventListener('click', () => startUnit(curUnit));
+$('subBtn').addEventListener('click', () => {
+  showSub = !showSub;
+  $('subBtn').classList.toggle('on', showSub);
+  if (playing && seq[step]) paint(seq[step]);
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && playing){ stopSpeak(); clearTimeout(timer); paused = true; $('pauseBtn').textContent = '▶ 继续'; }
+});
+</script>
+</body>
+</html>
