@@ -26,6 +26,9 @@
   --left: #F0B7AE;
   --right: #AFC9E4;
   --formula: #F0D9A6;
+  --bottle: #A6D8C8;
+  --pee: #BBD8E8;
+  --poo: #E3C79B;
   --diaper: #C9BEE0;
   --warn: #D98A2B;
   --danger: #D4564F;
@@ -42,6 +45,9 @@
   --left: #7C5752;
   --right: #4E647C;
   --formula: #776643;
+  --bottle: #3E6357;
+  --pee: #466478;
+  --poo: #6D5B3F;
   --diaper: #625878;
   --warn: #E5A354;
   --danger: #E1756E;
@@ -93,9 +99,12 @@ body {
 }
 .tab.active { background: var(--accent); color: #fff; }
 
-/* ========== 四个大按钮 ========== */
+/* ========== 六个大按钮：三行两列 ========== */
 .content { padding: 0 16px; }
-.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); gap: 12px; }
+.mirror { display: inline-block; transform: scaleX(-1); }
+.sum-card.total-card { grid-column: span 2; background: linear-gradient(160deg, #E9F2EC, #DDEBE2); border-color: var(--accent); }
+[data-theme="night"] .sum-card.total-card { background: linear-gradient(160deg, #2A3B34, #25342E); }
 .big-btn {
   position: relative; min-height: 106px; border: 0; border-radius: 20px;
   color: var(--btn-text); display: flex; flex-direction: column;
@@ -111,7 +120,9 @@ body {
 .big-btn.left { background: var(--left); }
 .big-btn.right { background: var(--right); }
 .big-btn.formula { background: var(--formula); }
-.big-btn.diaper { background: var(--diaper); }
+.big-btn.bottle { background: var(--bottle); }
+.big-btn.pee { background: var(--pee); }
+.big-btn.poo { background: var(--poo); }
 .big-btn.disabled { opacity: .35; pointer-events: none; }
 .big-btn.timing { outline: 3px solid var(--accent); outline-offset: 2px; }
 .big-btn.timing .sub { opacity: 1; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; }
@@ -129,7 +140,7 @@ body {
 .rec-time { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .tag { display: inline-block; padding: 1px 8px; margin-left: 7px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--btn-text); }
 .tag.left { background: var(--left); } .tag.right { background: var(--right); }
-.tag.formula { background: var(--formula); } .tag.diaper { background: var(--diaper); }
+.tag.formula { background: var(--formula); } .tag.bottle { background: var(--bottle); } .tag.diaper { background: var(--diaper); }
 .rec-meta { font-size: 12px; color: var(--text-dim); margin-left: 6px; }
 .rec-val { font-size: 16px; font-weight: 800; white-space: nowrap; }
 .rec-del { border: 0; background: var(--surface-2); color: var(--text-dim); width: 36px; height: 36px; border-radius: 10px; font-size: 13px; }
@@ -169,6 +180,16 @@ body {
 .option { flex: 1; border: 0; border-radius: 14px; padding: 16px 0; background: var(--surface-2); color: var(--text); font-size: 16px; font-weight: 700; }
 .setting-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .small-btn { border: 0; border-radius: 10px; padding: 9px 16px; background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 700; }
+.makeup-entry { display: inline-flex; align-items: center; gap: 3px; border: 0; border-radius: 10px; padding: 5px 10px;
+  background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+.mk-types { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.mk-type { flex: none; padding: 9px 13px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--text); font-size: 14px; font-weight: 700; }
+.mk-type.sel { outline: 2px solid var(--accent); color: var(--accent); }
+.mk-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; }
+.mk-row label { flex: none; width: 62px; font-size: 14px; font-weight: 700; color: var(--text-dim); }
+.mk-row input[type="datetime-local"] { flex: 1; width: 100%; min-width: 0; font-size: 16px; font-weight: 700;
+  padding: 10px 8px; border: 2px solid var(--line); border-radius: 12px; background: var(--surface-2); color: var(--text); }
+.mk-dia.sel { outline: 2px solid var(--accent); color: var(--accent); }
 .small-btn.danger { color: var(--danger); }
 .switch { position: relative; width: 50px; height: 29px; }
 .switch input { opacity: 0; width: 0; height: 0; }
@@ -254,14 +275,16 @@ body {
   <!-- 主体：四个大按钮 + 记录 + 汇总（两端滑动可切换视图） -->
   <main class="content" id="swipeZone">
     <div class="action-grid">
-      <button class="big-btn left" id="btnLeft"><span class="ico">🤱</span><span>左乳</span><span class="sub">点击开始 / 再点结束</span></button>
-      <button class="big-btn right" id="btnRight"><span class="ico">🤱</span><span>右乳</span><span class="sub">点击开始 / 再点结束</span></button>
-      <button class="big-btn formula" id="btnFormula"><span class="ico">🍼</span><span>配方奶</span><span class="sub">点击输入 ml</span></button>
-      <button class="big-btn diaper" id="btnDiaper"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".12"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/><circle cx="9" cy="22" r="2.4" fill="currentColor" stroke="none"/><circle cx="55" cy="22" r="2.4" fill="currentColor" stroke="none"/></svg></span><span>换尿裤</span><span class="sub">短按记时间 · 长按选类型</span></button>
+      <button class="big-btn bottle" id="btnBottle"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M20.5 27H43.5V50A7 7 0 0 1 36.5 57H27.5A7 7 0 0 1 20.5 50Z" fill="#E8B84B" fill-opacity=".92" stroke="none"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg></span><span>母乳瓶喂</span><span class="sub">点击输入 ml</span></button>
+      <button class="big-btn formula" id="btnFormula"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg></span><span>配方奶</span><span class="sub">点击输入 ml</span></button>
+      <button class="big-btn pee" id="btnDiaperPee"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".12"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/><circle cx="9" cy="22" r="2.4" fill="currentColor" stroke="none"/><circle cx="55" cy="22" r="2.4" fill="currentColor" stroke="none"/></svg></span><span>小便换尿裤</span><span class="sub">短按记小便 · 长按混合</span></button>
+      <button class="big-btn poo" id="btnDiaperPoo"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".12"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/><circle cx="9" cy="22" r="2.4" fill="currentColor" stroke="none"/><circle cx="55" cy="22" r="2.4" fill="currentColor" stroke="none"/></svg></span><span>大便换尿裤</span><span class="sub">短按记大便 · 长按混合</span></button>
+      <button class="big-btn left" id="btnLeft"><span class="ico">🤱</span><span>左乳时长</span><span class="sub">点击开始 / 再点结束</span></button>
+      <button class="big-btn right" id="btnRight"><span class="ico mirror">🤱</span><span>右乳时长</span><span class="sub">点击开始 / 再点结束</span></button>
     </div>
 
     <section>
-      <div class="section-head"><span id="listTitle">今日记录</span><span class="hint" id="listCount"></span></div>
+      <div class="section-head"><span id="listTitle">今日记录</span><span style="display:flex;align-items:center;gap:10px"><span class="hint" id="listCount"></span><button class="makeup-entry" id="makeupBtn">＋ 补记</button></span></div>
       <div class="record-list" id="recordList"></div>
     </section>
 
@@ -289,16 +312,39 @@ body {
   </div>
 </div>
 
-<!-- 换尿裤长按类型选择 -->
-<div class="modal-mask hidden" id="diaperModal">
+<!-- 母乳瓶喂输入弹层 -->
+<div class="modal-mask hidden" id="bottleModal">
   <div class="modal">
-    <h3>换尿裤 · 选择类型</h3>
-    <div class="option-row">
-      <button class="option" data-diaper="小便">小便</button>
-      <button class="option" data-diaper="大便">大便</button>
-      <button class="option" data-diaper="混合">混合</button>
+    <h3>母乳瓶喂 · 输入奶量</h3>
+    <input class="big-input" id="bottleInput" type="number" inputmode="numeric" pattern="[0-9]*" min="1" step="10" placeholder="ml">
+    <div class="modal-tip">默认填充上一次的奶量</div>
+    <button class="primary-btn" id="bottleConfirm">确认记录</button>
+  </div>
+</div>
+
+<!-- 补记录弹层 -->
+<div class="modal-mask hidden" id="makeupModal">
+  <div class="modal">
+    <h3>补一条记录</h3>
+    <div class="modal-tip" style="text-align:left;margin:0 0 10px">忘记记的，在这里选类型和时间补上</div>
+    <div class="mk-types" id="mkTypes">
+      <button class="mk-type sel" data-mk="bottle">母乳瓶喂</button>
+      <button class="mk-type" data-mk="formula">配方奶</button>
+      <button class="mk-type" data-mk="left">左乳</button>
+      <button class="mk-type" data-mk="right">右乳</button>
+      <button class="mk-type" data-mk="diaper">换尿裤</button>
     </div>
-    <button class="primary-btn" id="diaperCancel">只记时间</button>
+    <div class="mk-row"><label>时间</label><input id="mkTime" type="datetime-local"></div>
+    <div class="mk-row" id="mkNumRow"><label id="mkNumLabel">奶量</label><input class="big-input" id="mkNum" type="number" inputmode="numeric" min="1" step="1" placeholder="ml" style="flex:1;font-size:28px;padding:10px"></div>
+    <div id="mkDiaperRow" class="hidden">
+      <div class="option-row">
+        <button class="option mk-dia sel" data-dia="小便">小便</button>
+        <button class="option mk-dia" data-dia="大便">大便</button>
+        <button class="option mk-dia" data-dia="混合">混合</button>
+        <button class="option mk-dia" data-dia="">只记时间</button>
+      </div>
+    </div>
+    <button class="primary-btn" id="mkConfirm">确认补记</button>
   </div>
 </div>
 
@@ -340,8 +386,10 @@ body {
       <ol>
         <li><b>喂母乳</b>：开始喂时点一下「左乳」或「右乳」，按钮上会跳秒数；喂完再点<b>同一个按钮</b>，就记好了。</li>
         <li><b>配方奶</b>：点黄色「配方奶」→ 输入数字（比如 120）→ 点「确认记录」。</li>
-        <li><b>换尿裤</b>：点一下紫色尿裤按钮＝只记时间；想记小便/大便，就<b>按住不放</b>，心里数「1、2」再松手，然后点小便/大便/混合。</li>
+        <li><b>母乳瓶喂</b>：点绿色「母乳瓶喂」→ 输入挤出来的奶量（比如 120）→ 点「确认记录」。</li>
+        <li><b>换尿裤</b>：点「小便换尿裤」＝记小便，点「大便换尿裤」＝记大便；<b>按住不放</b>约 1 秒再松手＝记「混合」。</li>
         <li><b>记错了</b>：在下面那条记录右边点「删除」。</li>
+        <li><b>忘记记了</b>：点「今日记录」右边的「＋补记」，选类型和时间补上，补完会自动跳到那天。</li>
         <li><b>看昨天</b>：点上面的「昨日」；也可以用手指在页面上左右滑。</li>
         <li><b>夜里怕亮</b>：点右上角 🌙 屏幕变暗，再点 ☀️ 变回来。</li>
         <li><b>给医生看</b>：点 ⚙️ →「导出」，会存成一个表格文件；建议每周导出一次备份。</li>
@@ -363,17 +411,19 @@ const CONFIG = {
   warnMinutes: 180,        // 超过 3 小时变橙色（单位：分钟）
   dangerMinutes: 240,      // 超过 4 小时变红色（单位：分钟）
   defaultFormulaMl: 120,   // 首次使用时的默认奶量（之后自动用上一次的值）
-  longPressMs: 600,        // 换尿裤长按弹出类型选择的毫秒数
+  defaultBottleMl: 120,    // 母乳瓶喂首次默认奶量
+  longPressMs: 600,        // 换尿裤长按记为“混合”的毫秒数
   vibrateMs: 25,           // 操作震动时长
   chartDays: 7             // 柱状图统计天数
 };
 
 const STORAGE_KEY = 'babyFeedTracker.v1';
-const FEED_TYPES = ['left', 'right', 'formula']; // 只有这三类算“喂养”
+const FEED_TYPES = ['left', 'right', 'formula', 'bottle']; // 这四类都算“喂养”
 const TYPE_META = {
   left:    { label: '左乳' },
   right:   { label: '右乳' },
   formula: { label: '配方奶' },
+  bottle:  { label: '母乳瓶喂' },
   diaper:  { label: '换尿裤' }
 };
 const VIEWS = ['today', 'yesterday', 'week'];
@@ -387,7 +437,7 @@ let toastTimer = null;
 
 /* ---------- 本地存储 ---------- */
 function loadState() {
-  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl }, activeTimer: null });
+  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl }, activeTimer: null });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return fresh();
@@ -395,7 +445,7 @@ function loadState() {
     if (!data || !Array.isArray(data.records)) return fresh();
     return {
       records: data.records.filter(r => r && r.ts && TYPE_META[r.type]),
-      settings: Object.assign({ theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl }, data.settings || {}),
+      settings: Object.assign({ theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl }, data.settings || {}),
       activeTimer: (data.activeTimer && (data.activeTimer.side === 'left' || data.activeTimer.side === 'right')) ? data.activeTimer : null
     };
   } catch (e) {
@@ -464,10 +514,70 @@ function confirmFormula() {
   $('formulaModal').classList.add('hidden');
   flash($('btnFormula')); vibrate(); renderAll();
 }
-function addDiaper(subType) {
+function confirmBottle() {
+  const ml = parseInt($('bottleInput').value, 10);
+  if (!Number.isFinite(ml) || ml <= 0) { showToast('请输入有效的奶量'); $('bottleInput').focus(); return; }
+  state.settings.lastBottleMl = ml;
+  addRecord({ type: 'bottle', ts: Date.now(), ml });
+  $('bottleModal').classList.add('hidden');
+  flash($('btnBottle')); vibrate(); renderAll();
+}
+/* ---------- 补记录 ---------- */
+let mkType = 'bottle', mkDia = '';
+function mkLocalInput(ts) {
+  const d = new Date(ts);
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+function setMkType(t) {
+  mkType = t;
+  document.querySelectorAll('#mkTypes .mk-type').forEach(b => b.classList.toggle('sel', b.dataset.mk === t));
+  const isMl = (t === 'bottle' || t === 'formula');
+  const isMin = (t === 'left' || t === 'right');
+  $('mkNumRow').classList.toggle('hidden', t === 'diaper');
+  $('mkDiaperRow').classList.toggle('hidden', t !== 'diaper');
+  if (isMl) { $('mkNumLabel').textContent = '奶量'; $('mkNum').placeholder = 'ml'; $('mkNum').value = ''; }
+  else if (isMin) { $('mkNumLabel').textContent = '时长'; $('mkNum').placeholder = '分钟'; $('mkNum').value = ''; }
+}
+function openMakeup() {
+  const d = currentView === 'yesterday' ? new Date(Date.now() - 86400000) : new Date();
+  $('mkTime').value = mkLocalInput(d.getTime());
+  mkDia = '';
+  document.querySelectorAll('.mk-dia').forEach(b => b.classList.toggle('sel', b.dataset.dia === ''));
+  setMkType('bottle');
+  $('makeupModal').classList.remove('hidden');
+}
+function confirmMakeup() {
+  const raw = $('mkTime').value;
+  if (!raw) { showToast('请选择时间'); return; }
+  const ts = new Date(raw).getTime();
+  if (!Number.isFinite(ts)) { showToast('时间格式不对'); return; }
+  if (ts > Date.now() + 60000) { showToast('不能补未来的记录'); return; }
+  const rec = { ts };
+  if (mkType === 'diaper') {
+    rec.type = 'diaper'; rec.diaperType = mkDia;
+  } else {
+    const n = parseInt($('mkNum').value, 10);
+    if (!Number.isFinite(n) || n <= 0) { showToast('请输入有效的数值'); return; }
+    rec.type = mkType;
+    if (mkType === 'bottle' || mkType === 'formula') {
+      rec.ml = n;
+      if (mkType === 'bottle') state.settings.lastBottleMl = n; else state.settings.lastFormulaMl = n;
+    } else {
+      rec.durationSec = n * 60;
+      rec.startTs = ts - n * 60000;
+    }
+  }
+  addRecord(rec);
+  $('makeupModal').classList.add('hidden');
+  vibrate(); showToast('已补记 · ' + TYPE_META[rec.type].label);
+  const key = dateKey(ts);
+  if (key === dateKey(Date.now())) setView('today');
+  else if (key === dayOffsetKey(1)) setView('yesterday');
+  else setView('week');
+}
+function addDiaper(subType, btn) {
   addRecord({ type: 'diaper', ts: Date.now(), diaperType: subType || '' });
-  $('diaperModal').classList.add('hidden');
-  flash($('btnDiaper')); vibrate(); renderAll();
+  flash(btn || $('btnDiaperPee')); vibrate(); renderAll();
 }
 
 /* ---------- 视图数据 ---------- */
@@ -530,7 +640,7 @@ function renderList() {
     if (r.diaperType) { const meta = document.createElement('span'); meta.className = 'rec-meta'; meta.textContent = r.diaperType; main.appendChild(meta); }
 
     const val = document.createElement('span'); val.className = 'rec-val';
-    if (r.type === 'formula') val.textContent = `${r.ml} ml`;
+    if (r.type === 'formula' || r.type === 'bottle') val.textContent = `${r.ml} ml`;
     else if (r.durationSec) val.textContent = `${Math.max(1, Math.round(r.durationSec / 60))} 分钟`;
     const del = document.createElement('button'); del.className = 'rec-del'; del.textContent = '删除'; del.dataset.del = r.id;
 
@@ -545,6 +655,8 @@ function renderSummary() {
   const leftMin = Math.round(sumSec('left') / 60);
   const rightMin = Math.round(sumSec('right') / 60);
   const ml = recs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0);
+  const bottleMl = recs.filter(r => r.type === 'bottle').reduce((s, r) => s + (r.ml || 0), 0);
+  const totalMl = ml + bottleMl + (leftMin + rightMin) * 8;  // 亲喂按 8ml/分钟折算
   const diapers = recs.filter(r => r.type === 'diaper').length;
 
   // 平均间隔：相邻两次喂养“开始时间”之差的平均数
@@ -556,15 +668,19 @@ function renderSummary() {
     avg = fmtDur(total / (starts.length - 1));
   }
   const DIAPER_MINI = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".2"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/></svg>';
+  const BOTTLE_B = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M20.5 27H43.5V50A7 7 0 0 1 36.5 57H27.5A7 7 0 0 1 20.5 50Z" fill="#E8B84B" fill-opacity=".92" stroke="none"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg>';
+  const BOTTLE_F = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg>';
+  const MIRROR = '<span class="mirror">🤱</span>';
   const cards = [
-    ['🤱', '左乳时长', `${leftMin}分`], ['🤱', '右乳时长', `${rightMin}分`], ['🍼', '配方奶', `${ml}ml`],
-    ['🔁', '喂养次数', `${feeds.length}次`], [DIAPER_MINI, '换尿裤', `${diapers}次`], ['⏱', '平均间隔', avg]
+    [BOTTLE_B, '母乳瓶喂', `${bottleMl}ml`], ['🤱', '左乳时长', `${leftMin}分`], [MIRROR, '右乳时长', `${rightMin}分`],
+    [BOTTLE_F, '配方奶', `${ml}ml`], ['🔁', '喂养次数', `${feeds.length}次`], [DIAPER_MINI, '换尿裤', `${diapers}次`], ['⏱', '平均间隔', avg],
+    ['📈', '预估总奶量', `${totalMl}ml`]
   ];
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
   $('summaryTitle').textContent = titleMap[currentView];
   const box = $('summary'); box.innerHTML = '';
-  cards.forEach(([ic, k, v]) => {
-    const c = document.createElement('div'); c.className = 'sum-card';
+  cards.forEach(([ic, k, v], idx) => {
+    const c = document.createElement('div'); c.className = 'sum-card' + (idx === cards.length - 1 ? ' total-card' : '');
     const ii = document.createElement('div'); ii.className = 'ico'; ii.innerHTML = ic;
     const vv = document.createElement('div'); vv.className = 'v'; vv.textContent = v;
     const kk = document.createElement('div'); kk.className = 'k'; kk.textContent = k;
@@ -581,11 +697,11 @@ function renderChart() { // 纯 CSS 柱状图：每天“喂养次数”和“�
   for (let i = CONFIG.chartDays - 1; i >= 0; i--) {
     const key = dayOffsetKey(i);
     const rs = state.records.filter(r => dateKey(r.ts) === key);
-    days.push({ key, count: rs.filter(r => FEED_TYPES.includes(r.type)).length, ml: rs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0) });
+    days.push({ key, count: rs.filter(r => FEED_TYPES.includes(r.type)).length, ml: rs.filter(r => (r.type === 'formula' || r.type === 'bottle')).reduce((s, r) => s + (r.ml || 0), 0) });
   }
   const maxCount = Math.max(1, ...days.map(d => d.count));
   const maxMl = Math.max(1, ...days.map(d => d.ml));
-  wrap.innerHTML = '<div class="chart-legend"><span><i class="dot count"></i>喂养次数</span><span><i class="dot ml"></i>配方奶 ml</span></div>';
+  wrap.innerHTML = '<div class="chart-legend"><span><i class="dot count"></i>喂养次数</span><span><i class="dot ml"></i>奶量 ml</span></div>';
   const cols = document.createElement('div'); cols.className = 'chart-cols';
   days.forEach(d => {
     const col = document.createElement('div'); col.className = 'chart-col';
@@ -641,6 +757,8 @@ function exportSummaryImage() {
   const sumSec = t => recs.filter(r => r.type === t).reduce((s, r) => s + (r.durationSec || 0), 0);
   const leftMin = Math.round(sumSec('left') / 60), rightMin = Math.round(sumSec('right') / 60);
   const ml = recs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0);
+  const bottleMl = recs.filter(r => r.type === 'bottle').reduce((s, r) => s + (r.ml || 0), 0);
+  const totalMl = ml + bottleMl + (leftMin + rightMin) * 8;  // 亲喂按 8ml/分钟折算
   const diapers = recs.filter(r => r.type === 'diaper').length;
   const starts = feeds.map(r => r.startTs || r.ts).sort((a, b) => a - b);
   let avg = '—';
@@ -650,7 +768,7 @@ function exportSummaryImage() {
     avg = fmtDur(total / (starts.length - 1));
   }
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
-  const W = 750, H = 980;
+  const W = 750, H = 1200;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -671,11 +789,11 @@ function exportSummaryImage() {
   g.fillStyle = '#8C8378'; g.font = '400 26px ' + FONT;
   g.fillText(new Date().toLocaleString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }), 48, 136);
 
-  // 六个指标卡
+  // 七个指标卡
   const items = [
-    ['左乳时长', leftMin + ' 分钟'], ['右乳时长', rightMin + ' 分钟'],
-    ['配方奶', ml + ' ml'], ['喂养次数', feeds.length + ' 次'],
-    ['换尿裤', diapers + ' 次'], ['平均间隔', avg]
+    ['母乳瓶喂', bottleMl + ' ml'], ['左乳时长', leftMin + ' 分钟'], ['右乳时长', rightMin + ' 分钟'],
+    ['配方奶', ml + ' ml'], ['喂养次数', feeds.length + ' 次'], ['换尿裤', diapers + ' 次'],
+    ['平均间隔', avg], ['预估总奶量', totalMl + ' ml']
   ];
   const cw = (W - 96 - 24) / 2, ch = 118, gap = 24;
   items.forEach((it, i) => {
@@ -688,16 +806,16 @@ function exportSummaryImage() {
   });
 
   // 近 7 天柱状图
-  const chartTop = 180 + 3 * (ch + gap) + 26;
+  const chartTop = 180 + 4 * (ch + gap) + 26;
   g.fillStyle = '#2E2A26'; g.font = '700 30px ' + FONT; g.fillText('近 7 天趋势', 48, chartTop);
   const days = [];
   for (let i = CONFIG.chartDays - 1; i >= 0; i--) {
     const key = dayOffsetKey(i);
     const rs = state.records.filter(r => dateKey(r.ts) === key);
-    days.push({ key, count: rs.filter(r => FEED_TYPES.includes(r.type)).length, ml: rs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0) });
+    days.push({ key, count: rs.filter(r => FEED_TYPES.includes(r.type)).length, ml: rs.filter(r => (r.type === 'formula' || r.type === 'bottle')).reduce((s, r) => s + (r.ml || 0), 0) });
   }
   const maxCount = Math.max(1, ...days.map(d => d.count)), maxMl = Math.max(1, ...days.map(d => d.ml));
-  const baseY = H - 120, barArea = 230, bw = 44;
+  const baseY = H - 140, barArea = 230, bw = 44;
   days.forEach((d, i) => {
     const cx = 70 + i * ((W - 140) / (CONFIG.chartDays - 1));
     const h1 = d.count / maxCount * barArea, h2 = d.ml / maxMl * barArea * 0.7;
@@ -714,7 +832,7 @@ function exportSummaryImage() {
   g.fillStyle = '#6E9E86'; g.fillRect(48, H - 46, 22, 12);
   g.fillStyle = '#8C8378'; g.font = '400 20px ' + FONT; g.fillText('喂养次数', 78, H - 34);
   g.fillStyle = '#E8C88B'; g.fillRect(190, H - 46, 22, 12);
-  g.fillText('配方奶 ml', 220, H - 34);
+  g.fillText('奶量 ml', 220, H - 34);
   g.textAlign = 'right'; g.fillStyle = '#A9A196'; g.font = '400 20px ' + FONT;
   g.fillText('数据保存在本机浏览器', W - 48, H - 34); g.textAlign = 'left';
 
@@ -930,7 +1048,7 @@ function parseTime(s) {
   return new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).getTime();
 }
 function importCsvText(text) {
-  const typeMap = { '左乳': 'left', '右乳': 'right', '配方奶': 'formula', '换尿裤': 'diaper' };
+  const typeMap = { '左乳': 'left', '右乳': 'right', '配方奶': 'formula', '母乳瓶喂': 'bottle', '换尿裤': 'diaper' };
   const rows = parseCsv(text).slice(1); // 去掉表头
   const exist = new Set(state.records.map(r => r.type + '@' + (r.startTs || r.ts)));
   let added = 0;
@@ -972,19 +1090,36 @@ $('formulaConfirm').addEventListener('click', confirmFormula);
 $('formulaInput').addEventListener('keydown', e => { if (e.key === 'Enter') confirmFormula(); });
 $('formulaModal').addEventListener('click', e => { if (e.target === $('formulaModal')) e.currentTarget.classList.add('hidden'); });
 
-// 换尿裤：短按只记时间，长按弹类型选择
-let diaperPressTimer = null, diaperLongPressed = false;
-$('btnDiaper').addEventListener('pointerdown', () => {
-  diaperLongPressed = false;
-  clearTimeout(diaperPressTimer);
-  diaperPressTimer = setTimeout(() => { diaperLongPressed = true; vibrate(40); $('diaperModal').classList.remove('hidden'); }, CONFIG.longPressMs);
+// 补记录
+$('makeupBtn').addEventListener('click', openMakeup);
+document.querySelectorAll('#mkTypes .mk-type').forEach(b => b.addEventListener('click', () => setMkType(b.dataset.mk)));
+document.querySelectorAll('.mk-dia').forEach(b => b.addEventListener('click', () => { mkDia = b.dataset.dia; document.querySelectorAll('.mk-dia').forEach(x => x.classList.toggle('sel', x === b)); }));
+$('mkConfirm').addEventListener('click', confirmMakeup);
+$('makeupModal').addEventListener('click', e => { if (e.target === $('makeupModal')) e.currentTarget.classList.add('hidden'); });
+$('btnBottle').addEventListener('click', () => {
+  $('bottleInput').value = state.settings.lastBottleMl || CONFIG.defaultBottleMl;
+  $('bottleModal').classList.remove('hidden');
+  setTimeout(() => $('bottleInput').focus(), 50);
 });
-['pointerup', 'pointerleave', 'pointercancel'].forEach(evt => $('btnDiaper').addEventListener(evt, () => clearTimeout(diaperPressTimer)));
-$('btnDiaper').addEventListener('contextmenu', e => e.preventDefault());
-$('btnDiaper').addEventListener('click', () => { if (diaperLongPressed) { diaperLongPressed = false; return; } addDiaper(''); });
-$('diaperModal').querySelectorAll('[data-diaper]').forEach(btn => btn.addEventListener('click', () => addDiaper(btn.dataset.diaper)));
-$('diaperCancel').addEventListener('click', () => addDiaper(''));
-$('diaperModal').addEventListener('click', e => { if (e.target === $('diaperModal')) e.currentTarget.classList.add('hidden'); });
+$('bottleConfirm').addEventListener('click', confirmBottle);
+$('bottleInput').addEventListener('keydown', e => { if (e.key === 'Enter') confirmBottle(); });
+$('bottleModal').addEventListener('click', e => { if (e.target === $('bottleModal')) e.currentTarget.classList.add('hidden'); });
+
+// 换尿裤：两个按钮，短按记各自类型，长按记为“混合”
+function bindDiaper(btnId, shortType) {
+  const btn = $(btnId);
+  let timer = null, longPressed = false;
+  btn.addEventListener('pointerdown', () => {
+    longPressed = false;
+    clearTimeout(timer);
+    timer = setTimeout(() => { longPressed = true; vibrate(40); addDiaper('混合', btn); }, CONFIG.longPressMs);
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(evt => btn.addEventListener(evt, () => clearTimeout(timer)));
+  btn.addEventListener('contextmenu', e => e.preventDefault());
+  btn.addEventListener('click', () => { if (longPressed) { longPressed = false; return; } addDiaper(shortType, btn); });
+}
+bindDiaper('btnDiaperPee', '小便');
+bindDiaper('btnDiaperPoo', '大便');
 
 // 记录删除（事件委托）
 $('recordList').addEventListener('click', e => {
