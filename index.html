@@ -437,7 +437,7 @@ let toastTimer = null;
 
 /* ---------- 本地存储 ---------- */
 function loadState() {
-  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl }, activeTimer: null });
+  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl, deletedKeys: {} }, activeTimer: null });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return fresh();
@@ -867,6 +867,11 @@ function syncTopic() {
 }
 function recKey(r) { return r.type + '@' + (r.startTs || r.ts); }
 
+/* 说明：ntfy 公共 topic 的消息只缓存约 12 小时，且手机锁屏/切后台时 JS 定时器会被冻结。
+   所以同步不再依赖“上次时间”这种时间戳（跨天会失效），而是：
+   - 平时用「ntfy 消息 ID」当游标拉增量（不受两台手机时钟偏差影响）
+   - 打开 App / 回到前台时，用 since=all 拉全部缓存 + 推一份全量快照做对账，
+     即使夜里错过的增量已过期，也能靠快照把记录补回来。 */
 async function pushRecord(rec) {
   const t = syncTopic();
   if (!t || !rec) return false;
@@ -878,8 +883,17 @@ async function pushRecord(rec) {
   } catch (e) { return false; }
 }
 
+/* 删除墓碑：记一条“这条记录被删了”，防止对方快照把删掉的记录又加回来 */
+async function pushDelete(key) {
+  const t = syncTopic();
+  if (!t || !key) return false;
+  try {
+    await fetch(`${SYNC_HOST}/${t}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ v: 3, del: key }) });
+    return true;
+  } catch (e) { return false; }
+}
 
-/* 全量快照：定期把最近 30 天记录打包上传，防止增量消息过期导致漏记 */
+/* 全量快照：把最近 30 天的记录打包上传（分块，每块 <=2800 字节） */
 function compactRec(r) { return [r.type, r.ts, r.startTs || 0, r.durationSec || 0, r.ml || 0, r.diaperType || '']; }
 function expandRec(a) {
   const rec = { id: newId(), type: a[0], ts: a[1] };
@@ -912,30 +926,46 @@ async function pushSnapshot() {
   return sent;
 }
 
-async function pullRemote() {
+async function pullRemote(full) {
   const t = syncTopic();
   if (!t) return 0;
-  const last = state.settings.lastSyncAt || 0;
-  const since = Math.floor((last ? last - 60000 : Date.now() - 86400000) / 1000); // 容忍时钟偏差
-  const res = await fetch(`${SYNC_HOST}/${t}/json?poll=1&since=${since}`, { cache: 'no-store' });
-  const text = await res.text();
+  const cursor = state.settings.lastMsgId || '';
+  // full=true → 拉缓存内全部消息做对账；否则用消息 ID 游标只拉新增（比时间戳可靠）
+  const since = (full || !cursor) ? 'all' : encodeURIComponent(cursor);
+  let text;
+  try {
+    const res = await fetch(`${SYNC_HOST}/${t}/json?poll=1&since=${since}`, { cache: 'no-store' });
+    if (!res.ok) return 0;
+    text = await res.text();
+  } catch (e) { return 0; }
   const exist = new Set(state.records.map(recKey));
-  let added = 0;
+  const tombs = state.settings.deletedKeys || (state.settings.deletedKeys = {});
+  let added = 0, removed = 0, lastId = cursor;
   text.split('\n').filter(Boolean).forEach(line => {
     let m; try { m = JSON.parse(line); } catch (e) { return; }
+    if (m.id) lastId = m.id;            // 推进游标：用 ntfy 自带消息 id，不受时钟影响
     if (!m.message) return;
     let body; try { body = JSON.parse(m.message); } catch (e) { return; }
+    // 删除墓碑
+    if (body && body.v === 3 && body.del) {
+      const k = body.del;
+      tombs[k] = Date.now();
+      const before = state.records.length;
+      state.records = state.records.filter(r => recKey(r) !== k);
+      exist.delete(k);
+      removed += before - state.records.length;
+      return;
+    }
     if (body && Array.isArray(body.snap)) {          // 全量快照
       body.snap.forEach(a => {
         if (!a || !a[0] || !a[1]) return;
-        const rec = expandRec(a);
-        const key = recKey(rec);
-        if (exist.has(key)) return;
+        const rec = expandRec(a), key = recKey(rec);
+        if (tombs[key] || exist.has(key)) return;
         exist.add(key); state.records.push(rec); added++;
       });
       return;
     }
-    const r = body && body.rec;
+    const r = body && body.rec;                       // 单条增量
     if (!r || !r.type || !r.ts) return;
     const rec = { id: newId(), type: r.type, ts: r.ts };
     if (r.startTs) rec.startTs = r.startTs;
@@ -943,32 +973,38 @@ async function pullRemote() {
     if (r.ml) rec.ml = r.ml;
     if (r.diaperType) rec.diaperType = r.diaperType;
     const key = recKey(rec);
-    if (exist.has(key)) return;            // 去重：同一台设备反复同步不会重复
-    exist.add(key);
-    state.records.push(rec);
-    added++;
+    if (tombs[key] || exist.has(key)) return;         // 去重 + 墓碑拦截
+    exist.add(key); state.records.push(rec); added++;
   });
-  if (added) { saveState(); renderAll(); }
+  if (lastId) state.settings.lastMsgId = lastId;
+  // 墓碑只保留 7 天，避免无限增长
+  const cut = Date.now() - 7 * 86400000;
+  Object.keys(tombs).forEach(k => { if (tombs[k] < cut) delete tombs[k]; });
+  if (added || removed) { saveState(); renderAll(); } else saveState();
   return added;
 }
 
 async function pushLocal() {
+  const t = syncTopic();
+  if (!t) return 0;
   const last = state.settings.lastSyncAt || 0;
   const pend = state.records.filter(r => (r.startTs || r.ts) > last).slice(-100);
   for (const r of pend) await pushRecord(r);
   return pend.length;
 }
 
-async function syncNow(silent) {
+async function syncNow(silent, opts) {
+  opts = opts || {};
   const t = syncTopic();
   const st = $('syncStatus');
   if (!t) { if (st) st.textContent = '未开启共享：数据只存在本机'; return; }
   if (st && !silent) st.textContent = '同步中…';
   try {
-    const added = await pullRemote();
+    const added = await pullRemote(!!opts.full);
     const sent = await pushLocal();
     const now = Date.now();
-    if (!state.settings.lastSnapAt || now - state.settings.lastSnapAt > 2 * 3600 * 1000) {
+    // 打开 App / 回到前台时强制推全量快照；平时最多每 2 小时推一次
+    if (opts.force || !state.settings.lastSnapAt || now - state.settings.lastSnapAt > 2 * 3600 * 1000) {
       await pushSnapshot();
       state.settings.lastSnapAt = now;
     }
@@ -986,13 +1022,11 @@ function updateSyncStatus() {
   const st = $('syncStatus');
   const t = syncTopic();
   if (st && !t) st.textContent = '未开启共享：数据只存在本机';
-  else if (st && t) st.textContent = `已开启共享：${t}（每分钟自动同步，共享码别外传）`;
+  else if (st && t) st.textContent = `已开启共享：${t}（回到页面自动全量对账，共享码别外传）`;
 }
-let pushTimer = null;
-function queuePush(rec) {          // 记完一条就顺手推给对方（防抖 800ms）
+function queuePush(rec) {          // 记完一条立刻推，不用延时（后台挂起时延时回调可能不执行）
   if (!syncTopic()) return;
-  clearTimeout(pushTimer);
-  pushTimer = setTimeout(() => { pushRecord(rec); }, 800);
+  pushRecord(rec);
 }
 
 /* ---------- 主题与设置 ---------- */
@@ -1125,7 +1159,14 @@ bindDiaper('btnDiaperPoo', '大便');
 $('recordList').addEventListener('click', e => {
   const btn = e.target.closest('[data-del]');
   if (!btn) return;
+  const target = state.records.find(r => r.id === btn.dataset.del);
   state.records = state.records.filter(r => r.id !== btn.dataset.del);
+  if (target) {
+    const key = recKey(target);
+    state.settings.deletedKeys = state.settings.deletedKeys || {};
+    state.settings.deletedKeys[key] = Date.now();
+    pushDelete(key);   // 同步删除给对方，防止被快照加回来
+  }
   saveState(); vibrate(); renderAll();
 });
 
@@ -1161,13 +1202,13 @@ $('exportPngBtn').addEventListener('click', exportSummaryImage);
 $('syncCode').value = state.settings.syncCode || '';
 $('syncCode').addEventListener('change', () => {
   state.settings.syncCode = $('syncCode').value.trim();
-  state.settings.lastSyncAt = 0;      // 换码后重新全量对一次
+  state.settings.lastSyncAt = 0; state.settings.lastMsgId = ''; state.settings.deletedKeys = {};  // 换码后重新全量对一次
   saveState(); updateSyncStatus();
 });
 $('syncRandBtn').addEventListener('click', () => {
   const code = 'baby-' + Math.random().toString(36).slice(2, 8);
   $('syncCode').value = code;
-  state.settings.syncCode = code; state.settings.lastSyncAt = 0; saveState();
+  state.settings.syncCode = code; state.settings.lastSyncAt = 0; state.settings.lastMsgId = ''; state.settings.deletedKeys = {}; saveState();
   updateSyncStatus(); showToast('共享码：' + code + '（复制给家人）');
 });
 $('syncNowBtn').addEventListener('click', () => syncNow(false));
@@ -1215,9 +1256,15 @@ $('clearBtn').addEventListener('click', () => {
 if (!storageWorks()) $('storageWarn').classList.remove('hidden');
 $('todayDate').textContent = new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' });
 updateSyncStatus();
-// 开启共享后：启动时先同步一次，之后每分钟自动拉取对方的新记录
-setTimeout(() => { if (syncTopic()) syncNow(true); }, 2500);
+// 开启共享后：启动时立即全量对账；回到前台也全量对账（解决锁屏/跨天后不同步）
+setTimeout(() => { if (syncTopic()) syncNow(true, { full: true, force: true }); }, 1500);
 setInterval(() => { if (syncTopic()) syncNow(true); }, 120000);
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && syncTopic()) syncNow(true, { full: true, force: true });
+});
+window.addEventListener('pageshow', () => {
+  if (syncTopic()) syncNow(true, { full: true, force: true });
+});
 applyTheme();
 renderAll();
 // 每秒刷新：顶部计时器 + 正在计时的按钮秒数
