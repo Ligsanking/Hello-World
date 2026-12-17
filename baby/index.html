@@ -8,17 +8,665 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="宝宝成长乐园">
-<link rel="apple-touch-icon" href="https://workbuddy-space-static.codebuddy.work/image/TYJ5G5RHf9fop5lhqQrAku.png">
-<link rel="icon" type="image/png" href="https://workbuddy-space-static.codebuddy.work/image/TYJ5G5RHf9fop5lhqQrAku.png">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <title>宝宝成长乐园 · 4岁启蒙工作台</title>
 <style>
-PLACEHOLDER_STYLE
+:root{
+  --bg:#FFF7F0; --surface:#FFFFFF; --surface2:#FFF0E6;
+  --text:#3A3230; --dim:#9A8B84; --line:#F0E2D6;
+  --pink:#FF8FA8; --pink-l:#FFE0E8; --blue:#7EC8E3; --blue-l:#DDF3FB;
+  --yellow:#FFC94D; --yellow-l:#FFF2CC; --green:#8FD694; --green-l:#E3F6E4;
+  --purple:#B79BE8; --purple-l:#EDE4FA; --orange:#FFA96B;
+  --star:#FFB400; --shadow:0 6px 18px rgba(180,130,100,.13);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg);color:var(--text);font-size:16px;line-height:1.45;
+  -webkit-text-size-adjust:100%}
+button{font-family:inherit}
+.app{display:flex;min-height:100vh}
+.hidden{display:none!important}
+
+/* ---------- PC 侧边栏 ---------- */
+.sidebar{width:210px;flex:0 0 210px;background:var(--surface);border-right:1px solid var(--line);
+  padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px}
+.logo .mark{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(135deg,var(--pink),var(--purple));box-shadow:var(--shadow)}
+.logo b{font-size:17px;letter-spacing:.5px}
+.logo small{display:block;color:var(--dim);font-size:11px;font-weight:500}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;
+  padding:13px 14px;border-radius:14px;font-size:15px;font-weight:700;color:var(--dim);
+  cursor:pointer;margin-bottom:4px;text-align:left}
+.nav-item .ic{font-size:20px;width:24px;text-align:center}
+.nav-item.active{background:var(--surface2);color:var(--text)}
+.nav-item:hover{background:var(--surface2)}
+.side-foot{margin-top:18px;padding:12px;border-radius:14px;background:linear-gradient(135deg,var(--yellow-l),var(--pink-l));
+  font-size:12px;color:#8a6a4a;text-align:center;line-height:1.6}
+
+/* ---------- 主区 ---------- */
+.main{flex:1;min-width:0;padding:22px 26px 40px;max-width:1100px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.greet{font-size:22px;font-weight:800}
+.greet small{display:block;font-size:13px;color:var(--dim);font-weight:500;margin-top:2px}
+.star-pill{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+  border-radius:999px;padding:8px 16px;font-weight:800;box-shadow:var(--shadow)}
+.star-pill .s{color:var(--star);font-size:20px}
+.baby-name{color:var(--pink)}
+
+/* ---------- 通用卡片 / 网格 ---------- */
+.page-title{font-size:19px;font-weight:800;margin:6px 0 14px;display:flex;align-items:center;gap:8px}
+.grid{display:grid;gap:14px}
+.grid.g3{grid-template-columns:repeat(3,1fr)}
+.grid.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--surface);border-radius:20px;padding:18px;box-shadow:var(--shadow);
+  border:1px solid var(--line);cursor:pointer;transition:transform .12s,box-shadow .12s;
+  user-select:none;min-height:120px;display:flex;flex-direction:column;gap:8px}
+.card:active{transform:scale(.97)}
+.card .cico{font-size:34px;line-height:1}
+.card .cname{font-size:17px;font-weight:800}
+.card .cdesc{font-size:12px;color:var(--dim);line-height:1.5}
+.card.tint-pink{background:linear-gradient(135deg,#fff,var(--pink-l))}
+.card.tint-blue{background:linear-gradient(135deg,#fff,var(--blue-l))}
+.card.tint-yellow{background:linear-gradient(135deg,#fff,var(--yellow-l))}
+.card.tint-green{background:linear-gradient(135deg,#fff,var(--green-l))}
+.card.tint-purple{background:linear-gradient(135deg,#fff,var(--purple-l))}
+
+/* 首页统计 */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{background:var(--surface);border-radius:18px;padding:16px;text-align:center;border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat .num{font-size:28px;font-weight:800;line-height:1.1}
+.stat .lbl{font-size:12px;color:var(--dim);margin-top:4px}
+.tip-banner{background:linear-gradient(120deg,var(--purple-l),var(--blue-l));border-radius:20px;
+  padding:18px 20px;margin-bottom:20px;display:flex;gap:14px;align-items:center;border:1px solid #ece4f7}
+.tip-banner .bulb{font-size:30px}
+.tip-banner b{font-size:14px}
+.tip-banner p{margin:4px 0 0;font-size:13px;color:#6a5f7a;line-height:1.55}
+
+/* ---------- 模块全屏页 ---------- */
+.mod{background:var(--surface);border-radius:24px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.mod-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back{border:0;background:var(--surface2);border-radius:12px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:14px}
+.mod-head h2{margin:0;font-size:20px}
+.mod-head .sp{flex:1}
+.badge{background:var(--yellow-l);color:#a9761b;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800}
+.q-title{font-size:22px;font-weight:800;text-align:center;margin:16px 0 6px}
+.q-sub{text-align:center;color:var(--dim);font-size:13px;margin-bottom:18px}
+.opts{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.opt{border:2px solid var(--line);background:var(--surface);border-radius:16px;padding:16px;
+  font-size:18px;font-weight:700;cursor:pointer;min-height:60px;transition:.12s}
+.opt:active{transform:scale(.96)}
+.opt.right{background:var(--green-l);border-color:var(--green)}
+.opt.wrong{background:var(--pink-l);border-color:var(--pink)}
+.feedback{text-align:center;font-size:16px;font-weight:800;margin-top:14px;min-height:24px}
+.progress-line{height:10px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:12px 0}
+.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));width:0;transition:width .3s}
+
+/* 字母 / 数字 卡片 */
+.tile-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.tile{border:0;border-radius:16px;min-height:74px;font-size:22px;font-weight:800;cursor:pointer;
+  box-shadow:var(--shadow);color:#5a4a42;transition:transform .1s}
+.tile:active{transform:scale(.92)}
+.tile small{display:block;font-size:10px;font-weight:600;opacity:.7}
+.tile.pink{background:var(--pink-l)} .tile.blue{background:var(--blue-l)}
+.tile.yellow{background:var(--yellow-l)} .tile.green{background:var(--green-l)}
+.tile.purple{background:var(--purple-l)}
+.colorful:nth-child(6n+1){background:var(--pink-l)}
+.colorful:nth-child(6n+2){background:var(--blue-l)}
+.colorful:nth-child(6n+3){background:var(--yellow-l)}
+.colorful:nth-child(6n+4){background:var(--green-l)}
+.colorful:nth-child(6n+5){background:var(--purple-l)}
+.colorful:nth-child(6n+6){background:var(--orange);color:#fff}
+
+/* 古诗 */
+.poem{background:linear-gradient(135deg,var(--yellow-l),#fff);border-radius:18px;padding:18px;margin-bottom:12px;border:1px solid var(--line)}
+.poem h3{margin:0 0 4px;font-size:18px}
+.poem .author{font-size:12px;color:var(--dim);margin-bottom:10px}
+.poem .line{display:flex;justify-content:center;flex-wrap:wrap;gap:0 1px;margin:6px 0}
+.poem .zi{display:inline-flex;flex-direction:column;align-items:center;line-height:1.15;padding:0 1px}
+.poem .zi .py{font-size:10px;color:var(--dim);height:14px;white-space:nowrap}
+.poem .zi .hz{font-size:20px;font-weight:600;color:var(--text)}
+.poem .read{margin-top:10px;border:0;background:var(--yellow);color:#7a5600;font-weight:800;
+  border-radius:12px;padding:8px 16px;cursor:pointer}
+
+/* 配对游戏 */
+.match-wrap{display:flex;gap:10px;justify-content:center}
+.match-col{display:flex;flex-direction:column;gap:10px;flex:1;max-width:160px}
+.match-btn{border:2px solid var(--line);background:var(--surface);border-radius:14px;padding:14px;
+  font-size:22px;font-weight:800;cursor:pointer;min-height:56px}
+.match-btn.sel{border-color:var(--purple);background:var(--purple-l)}
+.match-btn.done{opacity:.35;pointer-events:none}
+
+/* 翻牌记忆游戏 */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mem{border:0;border-radius:14px;min-height:70px;font-size:26px;cursor:pointer;background:var(--purple-l);transition:.15s}
+.mem.flip{background:var(--surface);border:2px solid var(--purple)}
+.mem.matched{background:var(--green-l);border:2px solid var(--green);opacity:.6}
+
+/* 单词卡 */
+.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.word{background:var(--surface2);border-radius:16px;padding:14px;text-align:center;cursor:pointer;border:1px solid var(--line)}
+.word:active{transform:scale(.95)}
+.word .em{font-size:34px}
+.word .en{font-weight:800;font-size:16px;margin-top:4px}
+.word .cn{font-size:12px;color:var(--dim)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:0;background:var(--surface2);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.chip.active{background:var(--purple);color:#fff}
+
+/* 徽章 / 宝藏 */
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.medal{background:var(--surface2);border-radius:18px;padding:16px;text-align:center;border:1px solid var(--line)}
+.medal .mico{font-size:38px;filter:grayscale(1);opacity:.4}
+.medal.got .mico{filter:none;opacity:1}
+.medal .mn{font-size:13px;font-weight:800;margin-top:6px}
+.medal .mc{font-size:11px;color:var(--dim)}
+.treas-item{display:flex;gap:12px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:12px;margin-bottom:10px}
+.treas-item .ti{font-size:26px}
+.treas-item .tb b{font-size:14px}
+.treas-item .tb p{margin:2px 0 0;font-size:12px;color:var(--dim)}
+
+/* 设置 / 表单 */
+.row{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.row label{font-size:13px;font-weight:700;color:var(--dim);min-width:70px}
+input,select{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px;background:var(--surface);color:var(--text)}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:800;cursor:pointer;min-height:44px}
+.btn.primary{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.btn.danger{background:var(--pink-l);color:#c0392b}
+
+/* 底部 Tab（手机） */
+.tabbar{display:none}
+
+/* ---------- 响应式 ---------- */
+@media(max-width:820px){
+  .sidebar{display:none}
+  .app{display:block}
+  .main{padding:16px 14px 100px;max-width:100%}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);
+    border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));
+    justify-content:space-around;box-shadow:0 -4px 16px rgba(0,0,0,.06)}
+  .tab{border:0;background:transparent;color:var(--dim);font-size:11px;font-weight:700;
+    display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;min-width:56px}
+  .tab .ti{font-size:22px}
+  .tab.active{color:var(--pink)}
+  .greet{font-size:19px}
+  .grid.g3{grid-template-columns:repeat(2,1fr)}
+  .tile-grid{grid-template-columns:repeat(4,1fr)}
+  .word-grid{grid-template-columns:repeat(2,1fr)}
+  .stat .num{font-size:23px}
+  .topbar{padding-top:4px}
+}
+@media(max-width:420px){
+  .grid.g3{grid-template-columns:repeat(2,1fr)}
+  .opts{grid-template-columns:1fr}
+}
+.toast{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:100;
+  background:rgba(58,50,48,.92);color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;
+  font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s;box-shadow:var(--shadow)}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
-PLACEHOLDER_BODY
+<div class="app">
+  <!-- PC 侧边栏 -->
+  <aside class="sidebar">
+    <div class="logo"><div class="mark">🌈</div><div><b>宝宝成长乐园</b><small>4岁启蒙工作台</small></div></div>
+    <div id="sideNav"></div>
+    <div class="side-foot">每天陪宝宝<br>玩中学 · 学中长 🌱</div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main">
+    <div class="topbar">
+      <div class="greet">嗨，<span class="baby-name" id="babyNameTop">宝宝</span> 👋<small id="dateLine"></small></div>
+      <div class="star-pill"><span class="s">⭐</span><span id="starTop">0</span><span style="font-size:12px;color:var(--dim)">颗星星</span></div>
+    </div>
+
+    <!-- 各页面容器 -->
+    <section id="page-home" class="page"></section>
+    <section id="page-learn" class="page hidden"></section>
+    <section id="page-game" class="page hidden"></section>
+    <section id="page-treasure" class="page hidden"></section>
+    <section id="page-me" class="page hidden"></section>
+    <section id="moduleView" class="page hidden"></section>
+  </main>
+</div>
+
+<!-- 手机底部 Tab -->
+<nav class="tabbar" id="tabbar"></nav>
+<div class="toast" id="toast"></div>
+
 <script>
-PLACEHOLDER_SCRIPT
+/* ==================== 状态 & 工具 ==================== */
+var KEY='baby_park_v1';
+var DEFAULT={
+  babyName:'宝宝', star:0,
+  lettersDone:[], poemsRead:[], numbersDone:[],
+  mathRight:0, logicRight:0, engRight:0,
+  levels:[], // 闯关已通关卡号
+  memBest:0,
+  treasures:[], favoriteTips:[],
+  days:{} // 日期 -> 学习次数统计
+};
+var S=load();
+function load(){try{var r=localStorage.getItem(KEY);return r?Object.assign({},DEFAULT,JSON.parse(r)):JSON.parse(JSON.stringify(DEFAULT));}catch(e){return JSON.parse(JSON.stringify(DEFAULT));}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('保存失败，可能是存储空间已满');}}
+function today(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function markLearn(){var t=today();S.days[t]=(S.days[t]||0)+1;save();}
+function addStar(n){S.star+=n;save();renderStars();toast('⭐ +'+n+' 颗星星！');}
+function renderStars(){var e=document.getElementById('starTop');if(e)e.textContent=S.star;var b=document.getElementById('babyNameTop');if(b)b.textContent=S.babyName;}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show');},1600);}
+function speak(text,lang,rate){try{if(!window.speechSynthesis){toast('此设备不支持朗读');return;}window.speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=lang||'zh-CN';u.rate=rate||0.85;u.pitch=1.1;window.speechSynthesis.speak(u);}catch(e){toast('朗读暂不可用');}}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function rand(n){return Math.floor(Math.random()*n);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function numOpts(ans,min,max){var pool=[];for(var i=min;i<=max;i++)pool.push(i);pool=shuffle(pool);var o=[ans];for(var j=0;j<pool.length&&o.length<4;j++){if(pool[j]!==ans)o.push(pool[j]);}return shuffle(o);}
+
+/* ==================== 导航 ==================== */
+var NAV=[
+  {id:'home',ic:'🏠',name:'首页'},
+  {id:'learn',ic:'📚',name:'乐园'},
+  {id:'game',ic:'🎮',name:'游戏'},
+  {id:'treasure',ic:'💎',name:'宝藏'},
+  {id:'me',ic:'⚙️',name:'我的'}
+];
+var cur='home';
+function renderNav(){
+  document.getElementById('sideNav').innerHTML=NAV.map(function(n){
+    return '<button class="nav-item '+(cur===n.id?'active':'')+'" onclick="go(\''+n.id+'\')"><span class="ic">'+n.ic+'</span>'+n.name+'</button>';
+  }).join('');
+  document.getElementById('tabbar').innerHTML=NAV.map(function(n){
+    return '<button class="tab '+(cur===n.id?'active':'')+'" onclick="go(\''+n.id+'\')"><span class="ti">'+n.ic+'</span>'+n.name+'</button>';
+  }).join('');
+}
+function go(id){
+  cur=id;
+  ['home','learn','game','treasure','me'].forEach(function(p){
+    document.getElementById('page-'+p).classList.toggle('hidden',p!==id);
+  });
+  document.getElementById('moduleView').classList.add('hidden');
+  renderNav();
+  renderPage(id);
+  window.scrollTo(0,0);
+}
+function renderPage(id){
+  if(id==='home')renderHome();
+  else if(id==='learn')renderLearn();
+  else if(id==='game')renderGame();
+  else if(id==='treasure')renderTreasure();
+  else if(id==='me')renderMe();
+}
+
+/* ==================== 模块跳转 ==================== */
+function openModule(name){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.add('hidden');});
+  var v=document.getElementById('moduleView');v.classList.remove('hidden');
+  window.scrollTo(0,0);
+  var fn=window['mod_'+name];
+  if(fn)fn();
+}
+function modHead(title,star){
+  return '<div class="mod-head"><button class="back" onclick="go(\''+cur+'\')">← 返回</button><h2>'+title+'</h2><span class="sp"></span>'+(star||'')+'</div>';
+}
+
+/* ==================== 首页 ==================== */
+function renderHome(){
+  var days=Object.keys(S.days).length;
+  var todayCnt=S.days[today()]||0;
+  var tips=HOME_TIPS;
+  var tip=tips[rand(tips.length)];
+  var html=''
+   +'<div class="stat-row">'
+   +'<div class="stat"><div class="num" style="color:var(--star)">'+S.star+'</div><div class="lbl">⭐ 总星星</div></div>'
+   +'<div class="stat"><div class="num" style="color:var(--green)">'+todayCnt+'</div><div class="lbl">今天学了几次</div></div>'
+   +'<div class="stat"><div class="num" style="color:var(--purple)">'+days+'</div><div class="lbl">累计学习天数</div></div>'
+   +'</div>'
+   +'<div class="tip-banner"><div class="bulb">💡</div><div><b>今日育儿小提示</b><p>'+tip+'</p></div></div>'
+   +'<div class="page-title">🚀 快捷开始</div>'
+   +'<div class="grid g3">'
+   +card('字母乐园',' 🔤','点一点，听发音','tint-pink','letters')
+   +card('古诗花园','📖','跟着朗读古诗','tint-yellow','poems')
+   +card('数字王国','🔢','认数字、学加减','tint-blue','numbers')
+   +card('英文启蒙','🔠','常见单词发音','tint-purple','english')
+   +card('早教游戏','🧩','翻牌配对找不同','tint-green','memory')
+   +card('闯关冒险','🏆','综合闯关拿徽章','tint-yellow','adventure')
+   +'</div>';
+  document.getElementById('page-home').innerHTML=html;
+}
+var HOME_TIPS=[
+  '每天固定 10 分钟亲子共读，比一次读很久更有效。',
+  '4 岁孩子注意力约 10-15 分钟，学习以短时、游戏化为主。',
+  '多给孩子"你刚才很专心"这类具体表扬，少用笼统的"真棒"。',
+  '发音类活动鼓励孩子先听、再模仿，不必急于纠正。',
+  '把学习放进生活：数水果、认路牌，效果比坐桌前更好。'
+];
+function card(name,ico,desc,tint,mod){
+  return '<div class="card '+tint+'" onclick="openModule(\''+mod+'\')"><div class="cico">'+ico+'</div><div class="cname">'+name+'</div><div class="cdesc">'+desc+'</div></div>';
+}
+
+/* ==================== 乐园页 ==================== */
+function renderLearn(){
+  var html='<div class="page-title">📚 学习乐园</div><div class="grid g3">'
+   +card('字母乐园','🔤','26个字母发音 + 大小写配对','tint-pink','letters')
+   +card('古诗花园','📖','8首经典古诗带拼音朗读','tint-yellow','poems')
+   +card('数字王国','🔢','0-20 认知 + 10以内加减','tint-blue','numbers')
+   +card('逻辑挑战','🧠','找规律、配对、排序','tint-green','logic')
+   +card('英文启蒙','🔠','分类单词卡 + 简单对话','tint-purple','english')
+   +card('闯关冒险','🏆','综合闯关 + 星星徽章','tint-yellow','adventure')
+   +'</div>';
+  document.getElementById('page-learn').innerHTML=html;
+}
+/* ==================== 游戏页 ==================== */
+function renderGame(){
+  var html='<div class="page-title">🎮 早教游戏</div><div class="grid g2">'
+   +card('记忆翻牌','🃏','翻开配对，锻炼记忆力','tint-purple','memory')
+   +card('找不同','🔍','两组里找不一样的','tint-blue','finddiff')
+   +card('颜色配对','🎨','把颜色送回家','tint-pink','color')
+   +card('闯关冒险','🏆','综合题闯关拿徽章','tint-yellow','adventure')
+   +'</div>';
+  document.getElementById('page-game').innerHTML=html;
+}
+/* ==================== 宝藏页 ==================== */
+function renderTreasure(){
+  var html='<div class="page-title">💎 我的小宝藏库</div>';
+  html+='<div class="badge-grid">'+badgesHTML()+'</div>';
+  html+='<div class="page-title" style="margin-top:24px">🎁 收藏的成就</div>';
+  html+='<div id="treasureList">'+treasureListHTML()+'</div>';
+  html+='<div class="page-title" style="margin-top:24px">💡 教育小贴士</div>';
+  html+='<div id="tipsList">'+tipsListHTML()+'</div>';
+  document.getElementById('page-treasure').innerHTML=html;
+}
+function badgesHTML(){
+  var got={letters:S.lettersDone.length>=26,poems:S.poemsRead.length>=8,numbers:S.numbersDone.length>=21,
+    math:S.mathRight>=20,eng:S.engRight>=20,level:S.levels.length>=5};
+  var defs=[['🔤','字母达人','集齐26字母'],['📖','小诗人','读遍8首诗'],['🔢','数字小能手','认全0-20'],
+    ['➕','算术小高手','答对20题'],['🔠','英文小新星','答对20词'],['🏆','闯关勇士','通过5关']];
+  return defs.map(function(d,i){
+    var k=['letters','poems','numbers','math','eng','level'][i];
+    return '<div class="medal '+(got[k]?'got':'')+'"><div class="mico">'+d[0]+'</div><div class="mn">'+d[1]+'</div><div class="mc">'+(got[k]?'已获得':d[2])+'</div></div>';
+  }).join('');
+}
+function treasureListHTML(){
+  if(!S.treasures.length)return '<div class="card"><div class="cdesc">还没有收藏。去闯关、学习获得星星和成就吧！</div></div>';
+  return S.treasures.slice().reverse().map(function(t){
+    return '<div class="treas-item"><div class="ti">'+t.ic+'</div><div class="tb"><b>'+esc(t.title)+'</b><p>'+esc(t.desc)+' · '+t.time+'</p></div></div>';
+  }).join('');
+}
+function addTreasure(ic,title,desc){
+  S.treasures.push({ic:ic,title:title,desc:desc,time:today()});save();
+}
+function tipsListHTML(){
+  return EDU_TIPS.map(function(t,i){
+    var fav=S.favoriteTips.indexOf(i)>=0;
+    return '<div class="poem" style="background:linear-gradient(135deg,var(--green-l),#fff)">'
+      +'<h3>'+t.ic+' '+esc(t.title)+'</h3><p style="font-size:13px;line-height:1.6;margin:6px 0;color:#5a6b58">'+esc(t.body)+'</p>'
+      +'<button class="read" style="background:'+(fav?'var(--pink-l)':'var(--green-l)')+';color:'+(fav?'#c0392b':'#2f6b33')+'" onclick="toggleTip('+i+')">'+(fav?'❤️ 已收藏':'🤍 收藏')+'</button></div>';
+  }).join('');
+}
+function toggleTip(i){var k=S.favoriteTips.indexOf(i);if(k>=0)S.favoriteTips.splice(k,1);else S.favoriteTips.push(i);save();renderTreasure();}
+var EDU_TIPS=[
+  {ic:'🗣️',title:'多听多说',body:'这个阶段是语言爆发期。多描述日常动作（"我们在洗苹果"），宝宝听得越多，开口越顺。'},
+  {ic:'🎨',title:'别嫌弄脏',body:'涂鸦、玩水、玩沙子都是重要的感官学习。准备可清洗的衣物，让宝宝尽情探索。'},
+  {ic:'📖',title:'重复阅读',body:'孩子爱反复读同一本书，这是在建立安全感和语言模式，顺着他来就好。'},
+  {ic:'🧸',title:'假装游戏',body:'过家家、扮医生能培养想象力和社交能力，可以加入他的游戏，当"配角"。'},
+  {ic:'😠',title:'接纳情绪',body:'孩子发脾气时先共情（"你很想要那个"），再讲道理。情绪被看见，才会慢慢学会管理。'},
+  {ic:'🥗',title:'自主进食',body:'允许孩子自己拿勺子、抓食物吃，弄脏没关系，这是手眼协调和独立的练习。'},
+  {ic:'😴',title:'规律作息',body:'固定午睡和 bedtime 流程（洗澡-讲故事-关灯），可预期的节奏让孩子更安心。'},
+  {ic:'🙌',title:'具体表扬',body:'说"你自己把积木搭好了，真专注"比"真棒"更有用，让孩子知道哪里做得好。'}
+];
+
+/* ==================== 我的页 ==================== */
+function renderMe(){
+  var html='<div class="page-title">⚙️ 我的设置</div><div class="mod">'
+   +'<div class="row"><label>宝宝昵称</label><input id="inName" value="'+esc(S.babyName)+'" maxlength="10"><button class="btn primary" onclick="saveName()">保存</button></div>'
+   +'<div class="row"><label>学习数据</label><span>已学习 '+Object.keys(S.days).length+' 天 · 共 '+S.star+' 颗星星</span></div>'
+   +'<div class="page-title" style="margin-top:18px">💾 备份与恢复</div>'
+   +'<div class="row"><label>学习数据</label><span>数据保存在本机浏览器中</span></div>'
+   +'</div>';
+  document.getElementById('page-me').innerHTML=html;
+}
+function saveName(){var v=document.getElementById('inName').value.trim();if(!v){toast('请输入昵称');return;}S.babyName=v;save();renderStars();toast('已保存昵称');}
+
+/* ==================== 1. 字母乐园 ==================== */
+var LETTERS='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+var LEX={A:'Apple',B:'Ball',C:'Cat',D:'Dog',E:'Egg',F:'Fish',G:'Goat',H:'Hat',I:'Ice',J:'Juice',K:'Kite',L:'Lion',M:'Moon',N:'Nose',O:'Orange',P:'Pig',Q:'Queen',R:'Rabbit',S:'Sun',T:'Tiger',U:'Umbrella',V:'Van',W:'Water',X:'Box',Y:'Yoyo',Z:'Zebra'};
+function mod_letters(){
+  var tiles=LETTERS.map(function(l){return '<button class="tile colorful" onclick="sayLetter(\''+l+'\')">'+l+'<small>'+LEX[l]+'</small></button>';}).join('');
+  document.getElementById('moduleView').innerHTML=modHead('🔤 字母乐园','<span class="badge">已认识 '+S.lettersDone.length+'/26</span>')
+   +'<div class="q-sub">点一点字母，听听它怎么读，还会说一个单词哦</div>'
+   +'<div class="tile-grid">'+tiles+'</div>'
+   +'<div class="page-title" style="margin-top:24px">🧩 大小写配对</div>'
+   +'<div class="mod"><div class="q-sub" style="margin-bottom:6px">先点大写，再点对应的小写</div><div id="matchArea"></div><button class="btn ghost" style="margin-top:12px" onclick="newMatch()">🔄 换一组</button></div>';
+  newMatch();
+}
+function sayLetter(l){speak(l+', '+LEX[l],'en-US',0.75);if(S.lettersDone.indexOf(l)<0){S.lettersDone.push(l);save();var b=document.querySelector('.mod .badge');if(b)b.textContent='已认识 '+S.lettersDone.length+'/26';}}
+var matchState={sel:null,pairs:[]};
+function newMatch(){
+  var pick=shuffle(LETTERS).slice(0,5);matchState={sel:null,pairs:pick,done:[]};
+  var up=shuffle(pick).map(function(l){return '<button class="match-btn" data-c="'+l+'" onclick="pickUp(this,\''+l+'\')">'+l+'</button>';}).join('');
+  var low=shuffle(pick).map(function(l){return '<button class="match-btn" data-c="'+l+'" onclick="pickLow(this,\''+l+'\')">'+l.toLowerCase()+'</button>';}).join('');
+  document.getElementById('matchArea').innerHTML='<div class="match-wrap"><div class="match-col">'+up+'</div><div class="match-col">'+low+'</div></div><div class="feedback" id="matchFb"></div>';
+}
+function pickUp(el,l){document.querySelectorAll('.match-col:first-child .match-btn').forEach(function(b){b.classList.remove('sel');});el.classList.add('sel');matchState.sel=l;speak(l,'en-US',0.8);}
+function pickLow(el,l){
+  var fb=document.getElementById('matchFb');
+  if(matchState.sel===null){fb.textContent='先点左边的大写字母哦';return;}
+  if(matchState.sel===l){el.classList.add('done');var up=document.querySelector('.match-col:first-child [data-c="'+l+'"]');if(up)up.classList.add('done');matchState.done.push(l);matchState.sel=null;fb.style.color='var(--green)';fb.textContent='✅ 配对成功！';if(matchState.done.length===5){addStar(2);markLearn();fb.textContent='🎉 全部配对完成！+2 星星';}}
+  else{fb.style.color='var(--pink)';fb.textContent='❌ 不是这个，再试试';speak('no','en-US');}
+}
+
+/* ==================== 2. 古诗花园 ==================== */
+var POEMS=[
+ {t:'静夜思',a:'唐·李白',l:[['床前明月光','chuáng qián míng yuè guāng'],['疑是地上霜','yí shì dì shàng shuāng'],['举头望明月','jǔ tóu wàng míng yuè'],['低头思故乡','dī tóu sī gù xiāng']]},
+ {t:'春晓',a:'唐·孟浩然',l:[['春眠不觉晓','chūn mián bù jué xiǎo'],['处处闻啼鸟','chù chù wén tí niǎo'],['夜来风雨声','yè lái fēng yǔ shēng'],['花落知多少','huā luò zhī duō shǎo']]},
+ {t:'咏鹅',a:'唐·骆宾王',l:[['鹅鹅鹅','é é é'],['曲项向天歌','qū xiàng xiàng tiān gē'],['白毛浮绿水','bái máo fú lǜ shuǐ'],['红掌拨清波','hóng zhǎng bō qīng bō']]},
+ {t:'登鹳雀楼',a:'唐·王之涣',l:[['白日依山尽','bái rì yī shān jìn'],['黄河入海流','huáng hé rù hǎi liú'],['欲穷千里目','yù qióng qiān lǐ mù'],['更上一层楼','gèng shàng yī céng lóu']]},
+ {t:'悯农',a:'唐·李绅',l:[['锄禾日当午','chú hé rì dāng wǔ'],['汗滴禾下土','hàn dī hé xià tǔ'],['谁知盘中餐','shéi zhī pán zhōng cān'],['粒粒皆辛苦','lì lì jiē xīn kǔ']]},
+ {t:'古朗月行',a:'唐·李白',l:[['小时不识月','xiǎo shí bù shí yuè'],['呼作白玉盘','hū zuò bái yù pán'],['又疑瑶台镜','yòu yí yáo tái jìng'],['飞在青云端','fēi zài qīng yún duān']]},
+ {t:'小池',a:'宋·杨万里',l:[['泉眼无声惜细流','quán yǎn wú shēng xī xì liú'],['树阴照水爱晴柔','shù yīn zhào shuǐ ài qíng róu'],['小荷才露尖尖角','xiǎo hé cái lù jiān jiān jiǎo'],['早有蜻蜓立上头','zǎo yǒu qīng tíng lì shàng tóu']]},
+ {t:'村居',a:'清·高鼎',l:[['草长莺飞二月天','cǎo zhǎng yīng fēi èr yuè tiān'],['拂堤杨柳醉春烟','fú dī yáng liǔ zuì chūn yān'],['儿童散学归来早','ér tóng sàn xué guī lái zǎo'],['忙趁东风放纸鸢','máng chèn dōng fēng fàng zhǐ yuān']]}
+];
+function mod_poems(){
+  var html=modHead('📖 古诗花园','<span class="badge">已读 '+S.poemsRead.length+'/8</span>')+'<div class="q-sub">点"朗读"，跟着一起念一念</div>';
+  html+=POEMS.map(function(p,i){
+    var lines=p.l.map(function(x){
+      var zs=x[0].split(''), ps=x[1].trim().split(/\s+/);
+      return '<div class="line">'+zs.map(function(z,i){
+        return '<span class="zi"><span class="py">'+(ps[i]||'')+'</span><span class="hz">'+z+'</span></span>';
+      }).join('')+'</div>';
+    }).join('');
+    return '<div class="poem"><h3>'+(i+1)+'. '+p.t+'</h3><div class="author">'+p.a+'</div>'+lines
+      +'<button class="read" onclick="readPoem('+i+')">🔊 朗读古诗</button></div>';
+  }).join('');
+  document.getElementById('moduleView').innerHTML=html;
+}
+function readPoem(i){
+  var p=POEMS[i];speak(p.t+'，'+p.a+'。'+p.l.map(function(x){return x[0];}).join('，'),'zh-CN',0.8);
+  if(S.poemsRead.indexOf(i)<0){S.poemsRead.push(i);save();addStar(1);markLearn();var b=document.querySelector('.mod .badge');if(b)b.textContent='已读 '+S.poemsRead.length+'/8';}
+}
+
+/* ==================== 3. 数字王国 ==================== */
+function mod_numbers(){
+  var tiles=[];for(var i=0;i<=20;i++)tiles.push('<button class="tile colorful" onclick="sayNum('+i+')">'+i+'</button>');
+  document.getElementById('moduleView').innerHTML=modHead('🔢 数字王国','<span class="badge">答对 '+S.mathRight+' 题</span>')
+   +'<div class="q-sub">点数字听读音</div><div class="tile-grid">'+tiles.join('')+'</div>'
+   +'<div class="page-title" style="margin-top:24px">➕ 10以内加减法</div>'
+   +'<div class="mod"><div id="mathArea"></div></div>'
+   +'<div class="page-title" style="margin-top:24px">🔟 数数小游戏</div>'
+   +'<div class="mod"><div id="countArea"></div></div>';
+  newMath();newCount();
+}
+function sayNum(n){speak(String(n),'zh-CN',0.85);}
+var mathQ=null;
+function newMath(){
+  var isAdd=Math.random()<0.5,a,b,ans;
+  if(isAdd){a=rand(8)+1;b=rand(10-a)+1;ans=a+b;}
+  else{a=rand(9)+1;b=rand(a)+1;ans=a-b;}
+  var opts=numOpts(ans,0,20);mathQ=ans;
+  document.getElementById('mathArea').innerHTML='<div class="q-title">'+a+(isAdd?' + ':' − ')+b+' = ?</div><div class="q-sub">选出正确答案</div>'
+   +'<div class="opts">'+opts.map(function(o){return '<button class="opt" onclick="ansMath(this,'+o+')">'+o+'</button>';}).join('')+'</div><div class="feedback" id="mathFb"></div>';
+}
+function ansMath(el,v){var fb=document.getElementById('mathFb');if(v===mathQ){el.classList.add('right');fb.style.color='var(--green)';fb.textContent='✅ 答对啦！';S.mathRight++;save();addStar(1);markLearn();var b=document.querySelector('.mod .badge');if(b)b.textContent='答对 '+S.mathRight+' 题';setTimeout(newMath,900);}else{el.classList.add('wrong');fb.style.color='var(--pink)';fb.textContent='再想想～';}}
+var countAns=0;
+function newCount(){
+  var n=rand(9)+2,emojis=['🍎','🍓','🐟','⭐','🌸','🐤'];var e=emojis[rand(emojis.length)];var arr=[];for(var i=0;i<n;i++)arr.push(e);countAns=n;
+  var opts=numOpts(n,1,12);
+  document.getElementById('countArea').innerHTML='<div class="q-title" style="font-size:28px;letter-spacing:6px">'+arr.join('')+'</div><div class="q-sub">一共有几个？</div>'
+   +'<div class="opts">'+opts.map(function(o){return '<button class="opt" onclick="ansCount(this,'+o+')">'+o+'</button>';}).join('')+'</div><div class="feedback" id="countFb"></div>';
+}
+function ansCount(el,v){var fb=document.getElementById('countFb');if(v===countAns){el.classList.add('right');fb.style.color='var(--green)';fb.textContent='✅ 数对啦！';addStar(1);markLearn();setTimeout(newCount,900);}else{el.classList.add('wrong');fb.style.color='var(--pink)';fb.textContent='再数数看～';}}
+
+/* ==================== 4. 逻辑挑战 ==================== */
+var SHAPES=['🔴','🔵','🟡','🟢','🟣','🟠'];
+function mod_logic(){
+  document.getElementById('moduleView').innerHTML=modHead('🧠 逻辑挑战','<span class="badge">答对 '+S.logicRight+' 题</span>')
+   +'<div class="q-sub">找规律、配对、排序，动动小脑筋</div><div class="mod"><div id="logicArea"></div></div>';
+  newLogic();
+}
+function newLogic(){
+  var type=rand(3),html='',ans,opts;
+  if(type===0){ // 找规律
+    var a=SHAPES[rand(SHAPES.length)],b=SHAPES[rand(SHAPES.length)];while(b===a)b=SHAPES[rand(SHAPES.length)];
+    var seq=[a,b,a,b,a];ans=b;
+    html='<div class="q-title" style="letter-spacing:8px">'+seq.join(' ')+' ?</div><div class="q-sub">接下来是什么？</div>';
+    opts=shuffle([ans,a,SHAPES[rand(SHAPES.length)],SHAPES[rand(SHAPES.length)]].filter(function(v,i,arr){return arr.indexOf(v)===i;}));
+  }else if(type===1){ // 找不同
+    var a=SHAPES[rand(SHAPES.length)],b=SHAPES[rand(SHAPES.length)];while(b===a)b=SHAPES[rand(SHAPES.length)];
+    var arr=[a,a,a,b,a,a];ans=b;
+    html='<div class="q-title" style="letter-spacing:6px">'+arr.join(' ')+'</div><div class="q-sub">哪个和别的不一样？</div>';
+    opts=shuffle([a,b]);
+  }else{ // 排序（谁最大/最小）
+    var nums=[rand(9)+1,rand(9)+1,rand(9)+1];nums=shuffle(nums);var big=Math.random()<0.5;ans=big?Math.max.apply(null,nums):Math.min.apply(null,nums);
+    html='<div class="q-title" style="letter-spacing:8px">'+nums.join('  ')+'</div><div class="q-sub">哪个数字'+(big?'最大':'最小')+'？</div>';
+    opts=shuffle(nums.slice());
+  }
+  document.getElementById('logicArea').innerHTML=html+'<div class="opts">'+opts.map(function(o){return '<button class="opt" onclick="ansLogic(this,\''+o+'\','+JSON.stringify(ans)+')">'+o+'</button>';}).join('')+'</div><div class="feedback" id="logicFb"></div>';
+  window._logicAns=ans;
+}
+function ansLogic(el,v){var fb=document.getElementById('logicFb');if(String(v)===String(window._logicAns)){el.classList.add('right');fb.style.color='var(--green)';fb.textContent='✅ 太聪明啦！';S.logicRight++;save();addStar(1);markLearn();var b=document.querySelector('.mod .badge');if(b)b.textContent='答对 '+S.logicRight+' 题';setTimeout(newLogic,900);}else{el.classList.add('wrong');fb.style.color='var(--pink)';fb.textContent='再看看～';}}
+
+/* ==================== 5. 英文启蒙 ==================== */
+var WORDS={
+ '动物':[['🐶','dog','狗'],['🐱','cat','猫'],['🐰','rabbit','兔子'],['🐯','tiger','老虎'],['🐷','pig','猪'],['🐴','horse','马'],['🐸','frog','青蛙'],['🐻','bear','熊'],['🦁','lion','狮子'],['🐼','panda','熊猫']],
+ '水果':[['🍎','apple','苹果'],['🍌','banana','香蕉'],['🍇','grape','葡萄'],['🍊','orange','橙子'],['🍓','strawberry','草莓'],['🍉','watermelon','西瓜'],['🍐','pear','梨'],['🍑','peach','桃子'],['🥝','kiwi','猕猴桃'],['🍋','lemon','柠檬']],
+ '颜色':[['🔴','red','红色'],['🔵','blue','蓝色'],['🟡','yellow','黄色'],['🟢','green','绿色'],['🟣','purple','紫色'],['🟠','orange','橙色'],['⚫','black','黑色'],['⚪','white','白色']],
+ '日常':[['🚪','door','门'],['🪑','chair','椅子'],['📚','book','书'],['✏️','pen','笔'],['☀️','sun','太阳'],['🌙','moon','月亮'],['☂️','umbrella','雨伞'],['🎒','bag','书包'],['🥛','milk','牛奶'],['🍞','bread','面包']]
+};
+var curCat='动物';
+function mod_english(){
+  var chips=Object.keys(WORDS).map(function(k){return '<button class="chip '+(k===curCat?'active':'')+'" onclick="setCat(\''+k+'\')">'+k+'</button>';}).join('');
+  document.getElementById('moduleView').innerHTML=modHead('🔠 英文启蒙','<span class="badge">答对 '+S.engRight+' 词</span>')
+   +'<div class="q-sub">点单词卡听发音，先听后说</div><div class="chips">'+chips+'</div>'
+   +'<div class="word-grid" id="wordGrid"></div>'
+   +'<div class="page-title" style="margin-top:24px">🎯 听音选词</div><div class="mod"><div id="engQuiz"></div></div>';
+  renderWords();newEngQuiz();
+}
+function setCat(k){curCat=k;mod_english();}
+function renderWords(){
+  document.getElementById('wordGrid').innerHTML=WORDS[curCat].map(function(w){
+    return '<div class="word" onclick="speak(\''+w[1]+'\',\'en-US\',0.75)"><div class="em">'+w[0]+'</div><div class="en">'+w[1]+'</div><div class="cn">'+w[2]+'</div></div>';
+  }).join('');
+}
+var engAns=0;
+function newEngQuiz(){
+  var pool=[];Object.keys(WORDS).forEach(function(k){pool=pool.concat(WORDS[k]);});
+  var q=pool[rand(pool.length)];engAns=q[1];
+  var opts=[q];while(opts.length<4){var o=pool[rand(pool.length)];if(opts.indexOf(o)<0&&o[2]!==q[2])opts.push(o);}opts=shuffle(opts);
+  document.getElementById('engQuiz').innerHTML='<div class="q-title">🔊 听一听，是哪个？</div><div class="q-sub">点喇叭听单词，选出中文意思</div>'
+   +'<button class="read" style="display:block;margin:0 auto 14px;background:var(--purple-l);color:#6b4a9e" onclick="speak(\''+q[1]+'\',\'en-US\',0.7)">🔊 再听一次 '+q[1]+'</button>'
+   +'<div class="opts">'+opts.map(function(o){return '<button class="opt" style="font-size:16px" onclick="ansEng(this,\''+o[1]+'\',\''+q[2]+'\')">'+o[2]+'</button>';}).join('')+'</div><div class="feedback" id="engFb"></div>';
+}
+function ansEng(el,v,cn){var fb=document.getElementById('engFb');if(v===engAns){el.classList.add('right');fb.style.color='var(--green)';fb.textContent='✅ 答对啦！';S.engRight++;save();addStar(1);markLearn();var b=document.querySelector('.mod .badge');if(b)b.textContent='答对 '+S.engRight+' 词';setTimeout(newEngQuiz,900);}else{el.classList.add('wrong');fb.style.color='var(--pink)';fb.textContent='再听听～';}}
+
+/* ==================== 6. 记忆翻牌 ==================== */
+var memEmojis=['🍎','🐱','⭐','🌸','🐤','🍇','🌈','🚗'];
+function mod_memory(){
+  var cards=memEmojis.concat(memEmojis);cards=shuffle(cards);
+  document.getElementById('moduleView').innerHTML=modHead('🃏 记忆翻牌','<span class="badge">最佳 '+S.memBest+' 步</span>')
+   +'<div class="q-sub">翻开两张，找到一样的配对</div><div class="mod"><div class="mem-grid" id="memGrid">'
+   +cards.map(function(c,i){return '<button class="mem" data-v="'+c+'" data-i="'+i+'" onclick="flip(this)">?</button>';}).join('')
+   +'</div><div class="feedback" id="memFb"></div><button class="btn ghost" style="margin-top:12px" onclick="mod_memory()">🔄 重新开始</button></div>';
+  window._mem={open:[],matched:0,steps:0,lock:false};
+}
+function flip(el){
+  var m=window._mem;if(m.lock||el.classList.contains('flip')||el.classList.contains('matched'))return;
+  el.classList.add('flip');el.textContent=el.dataset.v;m.open.push(el);
+  if(m.open.length===2){
+    m.steps++;var a=m.open[0],b=m.open[1];
+    if(a.dataset.v===b.dataset.v){a.classList.add('matched');b.classList.add('matched');m.matched++;m.open=[];
+      if(m.matched===memEmojis.length){var fb=document.getElementById('memFb');fb.style.color='var(--green)';fb.textContent='🎉 全部配对！用了 '+m.steps+' 步';addStar(3);markLearn();if(S.memBest===0||m.steps<S.memBest){S.memBest=m.steps;save();var bg=document.querySelector('.mod .badge');if(bg)bg.textContent='最佳 '+S.memBest+' 步';}}
+    }else{m.lock=true;setTimeout(function(){a.classList.remove('flip');b.classList.remove('flip');a.textContent='?';b.textContent='?';m.open=[];m.lock=false;},700);}
+  }
+}
+
+/* ==================== 7. 找不同 ==================== */
+function mod_finddiff(){
+  var base=['🍎','🐱','⭐','🌸','🐤','🍇'];var odd=base[rand(base.length)];var diff=base[rand(base.length)];while(diff===odd)diff=base[rand(base.length)];
+  var grid=[];for(var i=0;i<12;i++)grid.push(base[rand(base.length)]);
+  var pos=rand(12);grid[pos]=diff;window._oddPos=pos;
+  document.getElementById('moduleView').innerHTML=modHead('🔍 找不同','')
+   +'<div class="q-sub">12 个图案里有 1 个和大家不一样，把它找出来</div><div class="mod"><div class="tile-grid" id="fdGrid">'
+   +grid.map(function(g,i){return '<button class="tile colorful" onclick="pickDiff(this,'+i+')" style="font-size:26px">'+g+'</button>';}).join('')
+   +'</div><div class="feedback" id="fdFb"></div><button class="btn ghost" style="margin-top:12px" onclick="mod_finddiff()">🔄 换一题</button></div>';
+}
+function pickDiff(el,i){var fb=document.getElementById('fdFb');if(i===window._oddPos){el.style.outline='3px solid var(--green)';fb.style.color='var(--green)';fb.textContent='✅ 找到啦，好眼力！';addStar(2);markLearn();}else{el.style.opacity='.4';fb.style.color='var(--pink)';fb.textContent='不是这个，再找找～';}}
+
+/* ==================== 8. 颜色配对 ==================== */
+var COLORS=[['红色','🔴','var(--pink-l)'],['蓝色','🔵','var(--blue-l)'],['黄色','🟡','var(--yellow-l)'],['绿色','🟢','var(--green-l)'],['紫色','🟣','var(--purple-l)'],['橙色','🟠','#FFE0CC']];
+function mod_color(){
+  var items=shuffle(COLORS.slice(0,4));
+  document.getElementById('moduleView').innerHTML=modHead('🎨 颜色配对','')
+   +'<div class="q-sub">先点左边的颜色名，再点右边对应的圆点</div><div class="mod"><div class="match-wrap">'
+   +'<div class="match-col">'+items.map(function(c){return '<button class="match-btn" style="font-size:16px;background:'+c[2]+'" data-c="'+c[0]+'" onclick="pickColorName(this,\''+c[0]+'\')">'+c[0]+'</button>';}).join('')+'</div>'
+   +'<div class="match-col">'+shuffle(items).map(function(c){return '<button class="match-btn" data-c="'+c[0]+'" style="font-size:26px;background:'+c[2]+'" onclick="pickColorDot(this,\''+c[0]+'\')">'+c[1]+'</button>';}).join('')+'</div>'
+   +'</div><div class="feedback" id="colFb"></div></div>';
+  window._colSel=null;window._colDone=[];
+}
+function pickColorName(el,c){document.querySelectorAll('.match-col:first-child .match-btn').forEach(function(b){b.classList.remove('sel');});el.classList.add('sel');window._colSel=c;speak(c,'zh-CN');}
+function pickColorDot(el,c){var fb=document.getElementById('colFb');if(window._colSel===c){el.classList.add('done');var n=document.querySelector('.match-col:first-child [data-c="'+c+'"]');if(n)n.classList.add('done');window._colDone.push(c);fb.style.color='var(--green)';fb.textContent='✅ 配对成功！';if(window._colDone.length===4){addStar(2);markLearn();fb.textContent='🎉 全部完成！+2 星星';}}else{fb.style.color='var(--pink)';fb.textContent='不是这个哦～';}}
+
+/* ==================== 9. 闯关冒险 ==================== */
+function mod_adventure(){
+  var total=10,done=S.levels.length;
+  var lv=[];for(var i=1;i<=total;i++){var got=S.levels.indexOf(i)>=0;lv.push('<button class="tile '+(got?'green':'colorful')+'" style="font-size:22px" onclick="startLevel('+i+')">'+(got?'✅':'')+i+'<small>'+(got?'已通过':'第'+i+'关')+'</small></button>');}
+  document.getElementById('moduleView').innerHTML=modHead('🏆 闯关冒险','<span class="badge">通过 '+done+'/'+total+' 关</span>')
+   +'<div class="q-sub">每关 5 道题，答对拿星星、解锁徽章</div><div class="tile-grid" style="margin-bottom:20px">'+lv.join('')+'</div>'
+   +'<div class="page-title">🎖️ 成就徽章墙</div><div class="mod"><div class="badge-grid" id="badgeWall">'+badgesHTML()+'</div></div>';
+}
+function makeQuestion(){
+  var t=rand(4),q={};
+  if(t===0){var l=LETTERS[rand(26)];q.title='字母 '+l+' 的英文单词是？';var right=LEX[l].split(' ')[0];var opts=[right];while(opts.length<4){var o=LEX[LETTERS[rand(26)]].split(' ')[0];if(opts.indexOf(o)<0)opts.push(o);}q.opts=shuffle(opts);q.ans=right;q.speak=[l,'en-US'];}
+  else if(t===1){var a=rand(8)+1,b=rand(10-a)+1;q.title=a+' + '+b+' = ?';var an=a+b;var opts=numOpts(an,0,20);q.opts=opts;q.ans=an;}
+  else if(t===2){var pool=[];Object.keys(WORDS).forEach(function(k){pool=pool.concat(WORDS[k]);});var w=pool[rand(pool.length)];q.title='单词 '+w[1]+' 的意思是？';var opts=[w[2]];var tmp=shuffle(pool);for(var i=0;i<tmp.length&&opts.length<4;i++){if(tmp[i][2]!==w[2]&&opts.indexOf(tmp[i][2])<0)opts.push(tmp[i][2]);}q.opts=shuffle(opts);q.ans=w[2];q.speak=[w[1],'en-US'];}
+  else{var a=SHAPES[rand(6)],b=SHAPES[rand(6)];while(b===a)b=SHAPES[rand(6)];q.title='找规律：'+a+b+a+b+a+' 接下来是？';q.opts=shuffle([b,a]);q.ans=b;}
+  return q;
+}
+var lvState=null;
+function startLevel(n){
+  lvState={lv:n,idx:0,right:0,qs:[makeQuestion(),makeQuestion(),makeQuestion(),makeQuestion(),makeQuestion()]};
+  showLvQ();
+}
+function showLvQ(){
+  var st=lvState,q=st.qs[st.idx];
+  document.getElementById('moduleView').innerHTML=modHead('🏆 第 '+st.lv+' 关','<span class="badge">第 '+(st.idx+1)+'/5 题</span>')
+   +'<div class="progress-line"><i style="width:'+(st.idx/5*100)+'%"></i></div>'
+   +'<div class="q-title">'+q.title+'</div>'+(q.speak?'<div style="text-align:center"><button class="read" onclick="speak(\''+q.speak[0]+'\',\''+q.speak[1]+'\',0.7)">🔊 听一听</button></div>':'')
+   +'<div class="opts" style="margin-top:16px">'+q.opts.map(function(o){return '<button class="opt" style="font-size:16px" onclick="ansLv(this,\''+String(o).replace(/'/g,"\\'")+'\')">'+o+'</button>';}).join('')+'</div><div class="feedback" id="lvFb"></div>';
+}
+function ansLv(el,v){var st=lvState,q=st.qs[st.idx],fb=document.getElementById('lvFb');if(String(v)===String(q.ans)){el.classList.add('right');fb.style.color='var(--green)';fb.textContent='✅ 答对啦！';st.right++;setTimeout(function(){st.idx++;if(st.idx>=5){finishLevel();}else showLvQ();},800);}else{el.classList.add('wrong');fb.style.color='var(--pink)';fb.textContent='再试试～';}}
+function finishLevel(){
+  var st=lvState;if(S.levels.indexOf(st.lv)<0){S.levels.push(st.lv);save();}
+  var gain=st.right;addStar(gain);markLearn();
+  if(st.right===5)addTreasure('🏆','通过第 '+st.lv+' 关','五题全对，太厉害了！');
+  document.getElementById('moduleView').innerHTML=modHead('🎉 闯关完成','')
+   +'<div style="text-align:center;padding:30px 10px"><div style="font-size:70px">'+(st.right>=4?'🏆':'👍')+'</div>'
+   +'<div class="q-title">第 '+st.lv+' 关完成！</div><div class="q-sub">答对 '+st.right+'/5 题 · 获得 '+gain+' 颗星星</div>'
+   +'<div class="row" style="justify-content:center;margin-top:18px"><button class="btn primary" onclick="startLevel('+(st.lv<10?st.lv+1:1)+')">'+(st.lv<10?'下一关 →':'再玩一次')+'</button><button class="btn ghost" onclick="mod_adventure()">返回关卡</button></div></div>';
+}
+
 </script>
 </body>
 </html>
