@@ -390,6 +390,7 @@ body {
         <li><b>换尿裤</b>：点「小便换尿裤」＝记小便，点「大便换尿裤」＝记大便；<b>按住不放</b>约 1 秒再松手＝记「混合」。</li>
         <li><b>记错了</b>：在下面那条记录右边点「删除」。</li>
         <li><b>忘记记了</b>：点「今日记录」右边的「＋补记」，选类型和时间补上，补完会自动跳到那天。</li>
+        <li><b>两台手机同步</b>：两边填同一个共享码；换手机或隔了很久没同步，点一下 ⚙️ 里的「同步」就能把本机记录全部传上去。</li>
         <li><b>看昨天</b>：点上面的「昨日」；也可以用手指在页面上左右滑。</li>
         <li><b>夜里怕亮</b>：点右上角 🌙 屏幕变暗，再点 ☀️ 变回来。</li>
         <li><b>给医生看</b>：点 ⚙️ →「导出」，会存成一个表格文件；建议每周导出一次备份。</li>
@@ -984,11 +985,17 @@ async function pullRemote(full) {
   return added;
 }
 
-async function pushLocal() {
+async function pushLocal(full) {
   const t = syncTopic();
   if (!t) return 0;
-  const last = state.settings.lastSyncAt || 0;
-  const pend = state.records.filter(r => (r.startTs || r.ts) > last).slice(-100);
+  let pend;
+  if (full) {
+    const cutoff = Date.now() - 3 * 86400000;   // 全量模式：推最近3天，旧记录不会被漏掉
+    pend = state.records.filter(r => (r.startTs || r.ts) >= cutoff).slice(-100);
+  } else {
+    const last = state.settings.lastSyncAt || 0;
+    pend = state.records.filter(r => (r.startTs || r.ts) > last).slice(-100);
+  }
   for (const r of pend) await pushRecord(r);
   return pend.length;
 }
@@ -1001,7 +1008,7 @@ async function syncNow(silent, opts) {
   if (st && !silent) st.textContent = '同步中…';
   try {
     const added = await pullRemote(!!opts.full);
-    const sent = await pushLocal();
+    const sent = await pushLocal(!!opts.full);
     const now = Date.now();
     // 打开 App / 回到前台时强制推全量快照；平时最多每 2 小时推一次
     if (opts.force || !state.settings.lastSnapAt || now - state.settings.lastSnapAt > 2 * 3600 * 1000) {
@@ -1211,7 +1218,7 @@ $('syncRandBtn').addEventListener('click', () => {
   state.settings.syncCode = code; state.settings.lastSyncAt = 0; state.settings.lastMsgId = ''; state.settings.deletedKeys = {}; saveState();
   updateSyncStatus(); showToast('共享码：' + code + '（复制给家人）');
 });
-$('syncNowBtn').addEventListener('click', () => syncNow(false));
+$('syncNowBtn').addEventListener('click', () => syncNow(false, { full: true, force: true }));
 $('importBtn').addEventListener('click', () => $('importFile').click());
 $('importFile').addEventListener('change', e => {
   const file = e.target.files && e.target.files[0];
