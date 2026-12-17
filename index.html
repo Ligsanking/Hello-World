@@ -357,13 +357,16 @@ body {
     <div class="setting-row"><span>从 CSV 备份恢复</span><button class="small-btn" id="importBtn">导入</button></div>
     <div class="setting-row"><span>当前浏览器 / 数据标识</span><span class="hint" id="storeInfo">—</span></div>
     <div class="sync-block">
-      <span>共享码（两台手机填<b>同一个码</b>，记录自动互通）</span>
-      <div class="sync-row">
-        <input id="syncCode" class="sync-input" placeholder="例如 baby-7f3a92" maxlength="24" autocapitalize="off" autocorrect="off" spellcheck="false">
-        <button class="small-btn" id="syncRandBtn">随机码</button>
+      <span>自动同步（两台手机填<b>同一个令牌</b>，记录自动互通）</span>
+      <div class="sync-row" style="margin-top:6px">
+        <input id="syncToken" class="sync-input" placeholder="粘贴 GitHub 令牌 ghp_..." autocapitalize="off" autocorrect="off" spellcheck="false">
+      </div>
+      <div class="sync-row" style="margin-top:6px">
+        <input id="syncRepo" class="sync-input" placeholder="仓库名 例如 Ligsanking/babyfeed-sync" autocapitalize="off" autocorrect="off" spellcheck="false">
         <button class="small-btn" id="syncNowBtn">同步</button>
       </div>
-      <span class="sync-hint" id="syncStatus">未开启共享：数据只存在本机</span>
+      <span class="sync-hint" id="syncStatus">未开启同步：数据只存在本机</span>
+      <span class="sync-hint" style="display:block;margin-top:4px">令牌只保存在本机浏览器，不会写进网页；记录加密后上传</span>
     </div>
     <input type="file" id="importFile" accept=".csv,text/csv" class="hidden">
     <div class="setting-row"><span>清空全部数据</span><button class="small-btn danger" id="clearBtn">清空</button></div>
@@ -438,7 +441,7 @@ let toastTimer = null;
 
 /* ---------- 本地存储 ---------- */
 function loadState() {
-  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl, deletedKeys: {} }, activeTimer: null });
+  const fresh = () => ({ records: [], settings: { theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl, deletedKeys: {}, syncRepo: 'Ligsanking/babyfeed-sync-lns' }, activeTimer: null });
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return fresh();
@@ -446,7 +449,7 @@ function loadState() {
     if (!data || !Array.isArray(data.records)) return fresh();
     return {
       records: data.records.filter(r => r && r.ts && TYPE_META[r.type]),
-      settings: Object.assign({ theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl }, data.settings || {}),
+      settings: Object.assign({ theme: 'day', lastFormulaMl: CONFIG.defaultFormulaMl, lastBottleMl: CONFIG.defaultBottleMl, syncRepo: 'Ligsanking/babyfeed-sync-lns' }, data.settings || {}),
       activeTimer: (data.activeTimer && (data.activeTimer.side === 'left' || data.activeTimer.side === 'right')) ? data.activeTimer : null
     };
   } catch (e) {
@@ -858,183 +861,106 @@ function roundRect(g, x, y, w, h, r) {
 
 
 /* =========================================================
-   共享码同步：两台手机填同一个码，记录通过公共消息通道自动互通
-   通道：ntfy.sh 公共 topic（匿名可读写，消息保留约 12 小时）
+   GitHub 仓库同步：记录加密后存到指定仓库，两台手机填同一个令牌即可互通
    ========================================================= */
-const SYNC_HOST = 'https://ntfy.sh';
-function syncTopic() {
-  const code = (state.settings.syncCode || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
-  return code ? 'babyfeed-' + code.toLowerCase() : '';
-}
+/* =========================================================
+   自动同步：GitHub 仓库 + AES-GCM 加密
+   - 令牌/仓库名只存本机 localStorage，不写进网页
+   - 记录加密后写入仓库 sync.json；两台手机填同一个令牌+仓库即可互通
+   ========================================================= */
+const SYNC_API = 'https://api.github.com';
+function syncRepo() { return (state.settings.syncRepo || '').trim(); }
+function syncToken() { return (state.settings.syncToken || '').trim(); }
+function syncEnabled() { return !!(syncRepo() && syncToken()); }
 function recKey(r) { return r.type + '@' + (r.startTs || r.ts); }
 
-/* 说明：ntfy 公共 topic 的消息只缓存约 12 小时，且手机锁屏/切后台时 JS 定时器会被冻结。
-   所以同步不再依赖“上次时间”这种时间戳（跨天会失效），而是：
-   - 平时用「ntfy 消息 ID」当游标拉增量（不受两台手机时钟偏差影响）
-   - 打开 App / 回到前台时，用 since=all 拉全部缓存 + 推一份全量快照做对账，
-     即使夜里错过的增量已过期，也能靠快照把记录补回来。 */
-async function pushRecord(rec) {
-  const t = syncTopic();
-  if (!t || !rec) return false;
-  try {
-    const body = { v: 1, rec: { type: rec.type, ts: rec.ts, startTs: rec.startTs || null,
-      durationSec: rec.durationSec || null, ml: rec.ml || null, diaperType: rec.diaperType || '' } };
-    await fetch(`${SYNC_HOST}/${t}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    return true;
-  } catch (e) { return false; }
+function _b64u(bytes){let x='';for(const b of bytes)x+=String.fromCharCode(b);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function _unb64u(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const x=atob(str);const o=new Uint8Array(x.length);for(let i=0;i<x.length;i++)o[i]=x.charCodeAt(i);return o}
+async function _deriveKey(pass){
+  const enc=new TextEncoder();
+  const base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:enc.encode('babyfeed-sync-v1'),iterations:100000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
 }
-
-/* 删除墓碑：记一条“这条记录被删了”，防止对方快照把删掉的记录又加回来 */
-async function pushDelete(key) {
-  const t = syncTopic();
-  if (!t || !key) return false;
-  try {
-    await fetch(`${SYNC_HOST}/${t}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ v: 3, del: key }) });
-    return true;
-  } catch (e) { return false; }
+async function _encrypt(obj,pass){
+  const key=await _deriveKey(pass), iv=crypto.getRandomValues(new Uint8Array(12));
+  const data=new TextEncoder().encode(JSON.stringify(obj));
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,data);
+  return {v:1,iv:_b64u(iv),ct:_b64u(new Uint8Array(ct))};
 }
-
-/* 全量快照：把最近 30 天的记录打包上传（分块，每块 <=2800 字节） */
-function compactRec(r) { return [r.type, r.ts, r.startTs || 0, r.durationSec || 0, r.ml || 0, r.diaperType || '']; }
-function expandRec(a) {
-  const rec = { id: newId(), type: a[0], ts: a[1] };
-  if (a[2]) rec.startTs = a[2];
-  if (a[3]) rec.durationSec = a[3];
-  if (a[4]) rec.ml = a[4];
-  if (a[5]) rec.diaperType = a[5];
-  return rec;
+async function _decrypt(p,pass){
+  const key=await _deriveKey(pass);
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:_unb64u(p.iv)},key,_unb64u(p.ct));
+  return JSON.parse(new TextDecoder().decode(data));
 }
-async function pushSnapshot() {
-  const t = syncTopic();
-  if (!t) return 0;
-  const cutoff = Date.now() - 30 * 86400000;
-  const arr = state.records.filter(r => r.ts >= cutoff).map(compactRec);
-  if (!arr.length) return 0;
-  let chunk = [], len = 0, sent = 0;
-  const send = async (items) => {
-    try {
-      await fetch(`${SYNC_HOST}/${t}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ v: 2, snap: items }) });
-      return items.length;
-    } catch (e) { return 0; }
-  };
-  for (const a of arr) {
-    const l = JSON.stringify(a).length;
-    if (len + l > 2800 && chunk.length) { sent += await send(chunk); chunk = []; len = 0; }
-    chunk.push(a); len += l;
+async function _gh(path,method,bodyObj){
+  const headers={'Authorization':'Bearer '+syncToken(),'Accept':'application/vnd.github+json'};
+  const init={method:method||'GET',headers};
+  if(bodyObj!==undefined){headers['Content-Type']='application/json';init.body=JSON.stringify(bodyObj)}
+  const res=await fetch(SYNC_API+'/repos/'+syncRepo()+'/contents/'+path,init);
+  let data={}; try{data=await res.json()}catch(e){}
+  return {status:res.status,data};
+}
+async function _pull(){
+  const r=await _gh('sync.json','GET');
+  if(r.status===404)return {records:[],tombstones:{},sha:null};
+  if(r.status!==200)throw new Error('拉取失败('+r.status+')');
+  const raw=JSON.parse(atob((r.data.content||'').replace(/\n/g,'')));
+  const st=await _decrypt(raw,syncToken());
+  return {records:st.records||[],tombstones:st.tombstones||{},sha:r.data.sha};
+}
+function _merge(localRecords,localTombstones,remote){
+  const all=new Map();
+  for(const r of remote.records)all.set(recKey(r),r);
+  for(const r of localRecords)if(!all.has(recKey(r)))all.set(recKey(r),r);
+  const tombs=Object.assign({},remote.tombstones,localTombstones);
+  for(const k of Object.keys(tombs))all.delete(k);
+  return {records:[...all.values()],tombstones:tombs};
+}
+async function _push(records,tombstones){
+  for(let attempt=0;attempt<3;attempt++){
+    const remote=await _pull();
+    const merged=_merge(records,tombstones,remote);
+    const enc=await _encrypt({records:merged.records,tombstones:merged.tombstones,updatedAt:Date.now()},syncToken());
+    let bin='';const jb=new TextEncoder().encode(JSON.stringify(enc));for(const b of jb)bin+=String.fromCharCode(b);
+    const body={message:'sync '+Date.now(),content:btoa(bin)};
+    if(remote.sha)body.sha=remote.sha;
+    const r=await _gh('sync.json','PUT',body);
+    if(r.status===200||r.status===201)return {ok:true,count:merged.records.length,merged};
+    if(r.status===409)continue;
+    throw new Error('上传失败('+r.status+')');
   }
-  if (chunk.length) sent += await send(chunk);
-  return sent;
+  return {ok:false};
 }
-
-async function pullRemote(full) {
-  const t = syncTopic();
-  if (!t) return 0;
-  const cursor = state.settings.lastMsgId || '';
-  // full=true → 拉缓存内全部消息做对账；否则用消息 ID 游标只拉新增（比时间戳可靠）
-  const since = (full || !cursor) ? 'all' : encodeURIComponent(cursor);
-  let text;
-  try {
-    const res = await fetch(`${SYNC_HOST}/${t}/json?poll=1&since=${since}`, { cache: 'no-store' });
-    if (!res.ok) return 0;
-    text = await res.text();
-  } catch (e) { return 0; }
-  const exist = new Set(state.records.map(recKey));
-  const tombs = state.settings.deletedKeys || (state.settings.deletedKeys = {});
-  let added = 0, removed = 0, lastId = cursor;
-  text.split('\n').filter(Boolean).forEach(line => {
-    let m; try { m = JSON.parse(line); } catch (e) { return; }
-    if (m.id) lastId = m.id;            // 推进游标：用 ntfy 自带消息 id，不受时钟影响
-    if (!m.message) return;
-    let body; try { body = JSON.parse(m.message); } catch (e) { return; }
-    // 删除墓碑
-    if (body && body.v === 3 && body.del) {
-      const k = body.del;
-      tombs[k] = Date.now();
-      const before = state.records.length;
-      state.records = state.records.filter(r => recKey(r) !== k);
-      exist.delete(k);
-      removed += before - state.records.length;
-      return;
+async function syncNow(silent,opts){
+  opts=opts||{};
+  const st=$('syncStatus');
+  if(!syncEnabled()){if(st)st.textContent='未开启同步：数据只存在本机';return;}
+  if(st&&!silent)st.textContent='同步中…';
+  try{
+    const remote=await _pull();
+    const merged=_merge(state.records,state.settings.deletedKeys||{},remote);
+    const pushed=await _push(merged.records,merged.tombstones);
+    if(pushed.ok){
+      state.records=merged.records;
+      state.settings.deletedKeys=merged.tombstones;
+      state.settings.lastSyncAt=Date.now();
+      saveState();renderAll();
+      if(st)st.textContent=`已同步：本机 ${state.records.length} 条，云端已更新`;
+      if(!silent)showToast('同步完成 · '+state.records.length+' 条记录');
+    }else{
+      if(st)st.textContent='同步冲突，请重试';
     }
-    if (body && Array.isArray(body.snap)) {          // 全量快照
-      body.snap.forEach(a => {
-        if (!a || !a[0] || !a[1]) return;
-        const rec = expandRec(a), key = recKey(rec);
-        if (tombs[key] || exist.has(key)) return;
-        exist.add(key); state.records.push(rec); added++;
-      });
-      return;
-    }
-    const r = body && body.rec;                       // 单条增量
-    if (!r || !r.type || !r.ts) return;
-    const rec = { id: newId(), type: r.type, ts: r.ts };
-    if (r.startTs) rec.startTs = r.startTs;
-    if (r.durationSec) rec.durationSec = r.durationSec;
-    if (r.ml) rec.ml = r.ml;
-    if (r.diaperType) rec.diaperType = r.diaperType;
-    const key = recKey(rec);
-    if (tombs[key] || exist.has(key)) return;         // 去重 + 墓碑拦截
-    exist.add(key); state.records.push(rec); added++;
-  });
-  if (lastId) state.settings.lastMsgId = lastId;
-  // 墓碑只保留 7 天，避免无限增长
-  const cut = Date.now() - 7 * 86400000;
-  Object.keys(tombs).forEach(k => { if (tombs[k] < cut) delete tombs[k]; });
-  if (added || removed) { saveState(); renderAll(); } else saveState();
-  return added;
-}
-
-async function pushLocal(full) {
-  const t = syncTopic();
-  if (!t) return 0;
-  let pend;
-  if (full) {
-    const cutoff = Date.now() - 3 * 86400000;   // 全量模式：推最近3天，旧记录不会被漏掉
-    pend = state.records.filter(r => (r.startTs || r.ts) >= cutoff).slice(-100);
-  } else {
-    const last = state.settings.lastSyncAt || 0;
-    pend = state.records.filter(r => (r.startTs || r.ts) > last).slice(-100);
-  }
-  for (const r of pend) await pushRecord(r);
-  return pend.length;
-}
-
-async function syncNow(silent, opts) {
-  opts = opts || {};
-  const t = syncTopic();
-  const st = $('syncStatus');
-  if (!t) { if (st) st.textContent = '未开启共享：数据只存在本机'; return; }
-  if (st && !silent) st.textContent = '同步中…';
-  try {
-    const added = await pullRemote(!!opts.full);
-    const sent = await pushLocal(!!opts.full);
-    const now = Date.now();
-    // 打开 App / 回到前台时强制推全量快照；平时最多每 2 小时推一次
-    if (opts.force || !state.settings.lastSnapAt || now - state.settings.lastSnapAt > 2 * 3600 * 1000) {
-      await pushSnapshot();
-      state.settings.lastSnapAt = now;
-    }
-    state.settings.lastSyncAt = now;
-    saveState();
-    updateSyncStatus();
-    if (st) st.textContent = `已同步：拉回 ${added} 条，上传 ${sent} 条`;
-    if (added && !silent) showToast(`同步到 ${added} 条新记录`);
-  } catch (e) {
-    if (st) st.textContent = '同步失败：请检查网络后重试';
+  }catch(e){
+    if(st)st.textContent='同步失败：'+e.message;
   }
 }
-
-function updateSyncStatus() {
-  const st = $('syncStatus');
-  const t = syncTopic();
-  if (st && !t) st.textContent = '未开启共享：数据只存在本机';
-  else if (st && t) st.textContent = `已开启共享：${t}（回到页面自动全量对账，共享码别外传）`;
+function updateSyncStatus(){
+  const st=$('syncStatus');
+  if(!st)return;
+  if(!syncEnabled())st.textContent='未开启同步：数据只存在本机';
+  else st.textContent='已开启同步：'+syncRepo()+'（回到页面自动同步）';
 }
-function queuePush(rec) {          // 记完一条立刻推，不用延时（后台挂起时延时回调可能不执行）
-  if (!syncTopic()) return;
-  pushRecord(rec);
-}
+function queuePush(){ /* 由定时/回前台的 syncNow 兜底，这里不再逐条推送 */ }
 
 /* ---------- 主题与设置 ---------- */
 function applyTheme() {
@@ -1172,7 +1098,6 @@ $('recordList').addEventListener('click', e => {
     const key = recKey(target);
     state.settings.deletedKeys = state.settings.deletedKeys || {};
     state.settings.deletedKeys[key] = Date.now();
-    pushDelete(key);   // 同步删除给对方，防止被快照加回来
   }
   saveState(); vibrate(); renderAll();
 });
@@ -1206,18 +1131,11 @@ $('exportBtn').addEventListener('click', exportCsv);
 $('exportPngBtn').addEventListener('click', exportSummaryImage);
 
 // 共享码设置
-$('syncCode').value = state.settings.syncCode || '';
-$('syncCode').addEventListener('change', () => {
-  state.settings.syncCode = $('syncCode').value.trim();
-  state.settings.lastSyncAt = 0; state.settings.lastMsgId = ''; state.settings.deletedKeys = {};  // 换码后重新全量对一次
-  saveState(); updateSyncStatus();
-});
-$('syncRandBtn').addEventListener('click', () => {
-  const code = 'baby-' + Math.random().toString(36).slice(2, 8);
-  $('syncCode').value = code;
-  state.settings.syncCode = code; state.settings.lastSyncAt = 0; state.settings.lastMsgId = ''; state.settings.deletedKeys = {}; saveState();
-  updateSyncStatus(); showToast('共享码：' + code + '（复制给家人）');
-});
+if(!state.settings.syncRepo) state.settings.syncRepo='Ligsanking/babyfeed-sync-lns';
+$('syncToken').value = state.settings.syncToken || '';
+$('syncRepo').value = state.settings.syncRepo || '';
+$('syncToken').addEventListener('change', () => { state.settings.syncToken = $('syncToken').value.trim(); saveState(); updateSyncStatus(); if(syncEnabled()) setTimeout(()=>syncNow(false,{full:true,force:true}),100); });
+$('syncRepo').addEventListener('change', () => { state.settings.syncRepo = $('syncRepo').value.trim(); saveState(); updateSyncStatus(); if(syncEnabled()) syncNow(false, { full: true, force: true }); });
 $('syncNowBtn').addEventListener('click', () => syncNow(false, { full: true, force: true }));
 $('importBtn').addEventListener('click', () => $('importFile').click());
 $('importFile').addEventListener('change', e => {
@@ -1264,13 +1182,13 @@ if (!storageWorks()) $('storageWarn').classList.remove('hidden');
 $('todayDate').textContent = new Date().toLocaleDateString('zh-CN', { month: 'long', day: 'numeric', weekday: 'short' });
 updateSyncStatus();
 // 开启共享后：启动时立即全量对账；回到前台也全量对账（解决锁屏/跨天后不同步）
-setTimeout(() => { if (syncTopic()) syncNow(true, { full: true, force: true }); }, 1500);
-setInterval(() => { if (syncTopic()) syncNow(true); }, 120000);
+setTimeout(() => { if (syncEnabled()) syncNow(true, { full: true, force: true }); }, 1500);
+setInterval(() => { if (syncEnabled()) syncNow(true); }, 120000);
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && syncTopic()) syncNow(true, { full: true, force: true });
+  if (document.visibilityState === 'visible' && syncEnabled()) syncNow(true, { full: true, force: true });
 });
 window.addEventListener('pageshow', () => {
-  if (syncTopic()) syncNow(true, { full: true, force: true });
+  if (syncEnabled()) syncNow(true, { full: true, force: true });
 });
 applyTheme();
 renderAll();
