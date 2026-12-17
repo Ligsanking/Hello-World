@@ -503,7 +503,7 @@ function mod_poems(){
   document.getElementById('moduleView').innerHTML=html;
 }
 function readPoem(i){
-  var p=POEMS[i];speak(p.t+'，'+p.a+'。'+p.l.map(function(x){return x[0];}).join('，'),'zh-CN',0.8);
+  var p=POEMS[i];speak(p.t+'，'+p.a+'。'+p.l.map(function(x){return x[0];}).join('，'),'zh-CN',0.72);
   if(S.poemsRead.indexOf(i)<0){S.poemsRead.push(i);save();addStar(1);markLearn();var b=document.querySelector('.mod .badge');if(b)b.textContent='已读 '+S.poemsRead.length+'/8';}
 }
 
