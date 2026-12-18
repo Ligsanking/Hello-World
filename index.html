@@ -748,6 +748,19 @@ function renderList() {
   });
 }
 
+// 大便次数：混合后 15 分钟内再有大便/混合，合并算 1 次
+function countPoo(diaperRecs) {
+  const poos = diaperRecs.filter(r => r.diaperType === '大便' || r.diaperType === '混合')
+                         .sort((a, b) => a.ts - b.ts);
+  let n = 0;
+  for (let i = 0; i < poos.length; i++) {
+    if (poos[i].diaperType === '混合' && i + 1 < poos.length && poos[i + 1].ts - poos[i].ts <= 15 * 60000) {
+      continue; // 这条混合与紧随的大便/混合合并，不单独计数
+    }
+    n++;
+  }
+  return n;
+}
 function renderSummary() {
   const recs = recordsForView();
   const feeds = recs.filter(r => FEED_TYPES.includes(r.type));
@@ -759,7 +772,7 @@ function renderSummary() {
   const totalMl = ml + bottleMl + (leftMin + rightMin) * 8;  // 亲喂按 8ml/分钟折算
   const allDiapers = recs.filter(r => r.type === 'diaper');
   const peeCount = allDiapers.filter(r => r.diaperType === '小便' || r.diaperType === '混合').length;
-  const pooCount = allDiapers.filter(r => r.diaperType === '大便' || r.diaperType === '混合').length;
+  const pooCount = countPoo(allDiapers);
 
   // 平均间隔：相邻两次喂养“开始时间”之差的平均数
   const ordered = feeds.map(r => {
@@ -881,7 +894,7 @@ function exportSummaryImage() {
   const totalMl = ml + bottleMl + (leftMin + rightMin) * 8;  // 亲喂按 8ml/分钟折算
   const allDiapers = recs.filter(r => r.type === 'diaper');
   const peeCount = allDiapers.filter(r => r.diaperType === '小便' || r.diaperType === '混合').length;
-  const pooCount = allDiapers.filter(r => r.diaperType === '大便' || r.diaperType === '混合').length;
+  const pooCount = countPoo(allDiapers);
   const ordered = feeds.map(r => {
     // 瓶喂/配方奶按 8ml/分钟反推开始时间（记录时刻视为结束）；亲喂用真实 startTs
     const start = r.startTs || (r.ts - (r.ml || 0) / 8 * 60000);
