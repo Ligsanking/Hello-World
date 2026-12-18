@@ -171,7 +171,7 @@ body {
 .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .sum-card { background: var(--surface); border-radius: 14px; padding: 12px 6px; text-align: center; display: flex; flex-direction: column; justify-content: center; }
 .sum-card .v { font-size: 21px; font-weight: 800; line-height: 1.2; }
-.sum-card .v.v-avg { font-size: 15px; white-space: nowrap; }
+.sum-card .v.v-avg { font-size: 18px; white-space: nowrap; }
 .sum-card .k { font-size: 11px; color: var(--text-dim); margin-top: 4px; }
 .poo-row { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .poo-row .v { font-size: 21px; }
@@ -792,11 +792,8 @@ function renderList() {
 function pooDist(diaperRecs) {
   const c = { 少: 0, 中: 0, 多: 0 };
   for (const r of diaperRecs) if (r.pooAmount && c[r.pooAmount] !== undefined) c[r.pooAmount]++;
-  const out = [];
-  if (c.少) out.push('少' + c.少 + '次');
-  if (c.中) out.push('中' + c.中 + '次');
-  if (c.多) out.push('多' + c.多 + '次');
-  return out;
+  // 长期显示三行：次数为0时留空白（如「少　 次」）
+  return ['少', '中', '多'].map(k => k + ' ' + (c[k] ? c[k] : '　') + '次');
 }
 function pooSummary(diaperRecs) {
   const c = { 少: 0, 中: 0, 多: 0 };
