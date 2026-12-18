@@ -748,14 +748,14 @@ function renderList() {
   });
 }
 
-// 大便次数：混合后 15 分钟内再有大便/混合，合并算 1 次
+// 大便次数：15 分钟内连续的大便/混合合并算 1 次
 function countPoo(diaperRecs) {
   const poos = diaperRecs.filter(r => r.diaperType === '大便' || r.diaperType === '混合')
                          .sort((a, b) => a.ts - b.ts);
   let n = 0;
   for (let i = 0; i < poos.length; i++) {
-    if (poos[i].diaperType === '混合' && i + 1 < poos.length && poos[i + 1].ts - poos[i].ts <= 15 * 60000) {
-      continue; // 这条混合与紧随的大便/混合合并，不单独计数
+    if (i + 1 < poos.length && poos[i + 1].ts - poos[i].ts <= 15 * 60000) {
+      continue; // 与紧随的大便/混合（15分钟内）合并，不单独计数
     }
     n++;
   }
