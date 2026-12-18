@@ -131,7 +131,7 @@ body {
 .big-btn.bottle { background: var(--bottle); }
 .big-btn.pee { background: var(--pee); }
 .big-btn.poo { background: var(--poo); }
-.daily-strip { display: flex; gap: 8px; margin: 0 16px 6px; }
+.daily-strip { display: flex; gap: 8px; margin: 0 16px 8px; }
 .daily-chip { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
   min-height: 40px; border: 0; border-radius: 12px; padding: 6px 8px;
   font-size: 14px; font-weight: 700; color: var(--btn-text); cursor: pointer;
@@ -295,10 +295,6 @@ body {
       </div>
       <div class="timer-bar"><i id="timerBar"></i></div>
     </div>
-    <div class="daily-strip">
-      <button class="daily-chip vit" id="btnVitamin"><span class="d-ico">💊</span><span class="d-label">维生素AD</span><span class="d-state">已喂</span></button>
-      <button class="daily-chip pro" id="btnProbiotic"><span class="d-ico">🦠</span><span class="d-label">益生菌</span><span class="d-state">已喂</span></button>
-    </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-view="today">今日</button>
       <button class="tab" data-view="yesterday">昨日</button>
@@ -308,6 +304,10 @@ body {
 
   <!-- 主体：四个大按钮 + 记录 + 汇总（两端滑动可切换视图） -->
   <main class="content" id="swipeZone">
+    <div class="daily-strip">
+      <button class="daily-chip vit" id="btnVitamin"><span class="d-ico">💊</span><span class="d-label">维生素AD</span><span class="d-state">已喂</span></button>
+      <button class="daily-chip pro" id="btnProbiotic"><span class="d-ico">🦠</span><span class="d-label">益生菌</span><span class="d-state">已喂</span></button>
+    </div>
     <div class="action-grid">
       <button class="big-btn bottle" id="btnBottle"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M20.5 27H43.5V50A7 7 0 0 1 36.5 57H27.5A7 7 0 0 1 20.5 50Z" fill="#E8B84B" fill-opacity=".92" stroke="none"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg></span><span>母乳瓶喂</span><span class="sub">点击输入 ml</span></button>
       <button class="big-btn formula" id="btnFormula"><span class="ico"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg></span><span>配方奶</span><span class="sub">点击输入 ml</span></button>
@@ -771,7 +771,7 @@ function renderSummary() {
   const cards = [
     [BOTTLE_B, '母乳瓶喂', `${bottleMl}ml`], ['🤱', '左乳时长', `${leftMin}分`], [MIRROR, '右乳时长', `${rightMin}分`],
     [BOTTLE_F, '配方奶', `${ml}ml`], ['🔁', '喂养次数', `${groups.length}次`], ['⏱', '平均间隔', avg],
-    ['💧', '小便次数', `${peeCount}次`], ['💩', '大便次数', `${pooCount}次`], ['📈', '预估总奶量', `${totalMl}ml`]
+    [DIAPER_MINI, '换尿裤', `${allDiapers.length}次`], ['💩', '大便次数', `${pooCount}次`], ['📈', '预估总奶量', `${totalMl}ml`]
   ];
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
   $('summaryTitle').textContent = titleMap[currentView];
@@ -903,7 +903,7 @@ function exportSummaryImage() {
   const items = [
     ['母乳瓶喂', bottleMl + ' ml'], ['左乳时长', leftMin + ' 分钟'], ['右乳时长', rightMin + ' 分钟'],
     ['配方奶', ml + ' ml'], ['喂养次数', groups.length + ' 次'], ['平均间隔', avg],
-    ['小便次数', peeCount + ' 次'], ['大便次数', pooCount + ' 次'], ['预估总奶量', totalMl + ' ml']
+    ['换尿裤', allDiapers.length + ' 次'], ['大便次数', pooCount + ' 次'], ['预估总奶量', totalMl + ' ml']
   ];
   const cw = (W - 96 - 24) / 2, ch = 118, gap = 24;
   items.forEach((it, i) => {
