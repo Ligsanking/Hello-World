@@ -131,15 +131,15 @@ body {
 .big-btn.bottle { background: var(--bottle); }
 .big-btn.pee { background: var(--pee); }
 .big-btn.poo { background: var(--poo); }
-.daily-strip { display: flex; gap: 8px; margin: 0 16px 8px; }
+.daily-strip { display: flex; gap: 10px; margin: 0 0 10px; }
 .daily-chip { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
-  min-height: 40px; border: 0; border-radius: 12px; padding: 6px 8px;
+  min-height: 60px; border: 0; border-radius: 14px; padding: 8px;
   font-size: 14px; font-weight: 700; color: var(--btn-text); cursor: pointer;
   box-shadow: 0 2px 0 rgba(0,0,0,.06); transition: opacity .2s; }
 .daily-chip.vit { background: var(--vitamin); }
 .daily-chip.pro { background: var(--probiotic); }
-.daily-chip .d-ico { font-size: 17px; }
-.daily-chip .d-state { font-size: 11px; opacity: .8; font-weight: 600; }
+.daily-chip .d-ico { font-size: 20px; }
+.daily-chip .d-state { font-size: 12px; opacity: .85; font-weight: 600; }
 .daily-chip.pending { background: var(--pending); color: #fff; box-shadow: 0 2px 0 rgba(180,90,40,.2); }
 .daily-chip.pending .d-state { opacity: .95; }
 .big-btn.disabled { opacity: .35; pointer-events: none; }
@@ -220,13 +220,13 @@ body {
 /* ========== 视觉升级 ========== */
 .diaper-timer { margin-top: 0; padding-top: 0; padding-left: 12px; border-top: 0; border-left: 1px dashed var(--line); }
 .diaper-timer-value { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; background: linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.timer-bar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 9px; }
-.timer-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--accent), #9CC7B4); transition: width .6s ease, background .3s; }
-.timer-card.warn .timer-bar i { background: linear-gradient(90deg, #E6A354, var(--warn)); }
-.timer-card.danger .timer-bar i { background: linear-gradient(90deg, var(--danger), #E8A29C); }
+.timer-bar { height: 5px; border-radius: 3px; background: var(--surface-2); overflow: hidden; margin-top: 7px; }
+.timer-bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #9CC7B4); transition: width .6s ease, background .3s; }
+.timer-block.warn .timer-bar i { background: linear-gradient(90deg, #E6A354, var(--warn)); }
+.timer-block.danger .timer-bar i { background: linear-gradient(90deg, var(--danger), #E8A29C); }
 .timer-value { background: linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.timer-card.warn .timer-value { background: linear-gradient(135deg, var(--warn), #EFC08A); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.timer-card.danger .timer-value { background: linear-gradient(135deg, var(--danger), #E8A29C); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.timer-block.warn .timer-value, .timer-block.warn .diaper-timer-value { background: linear-gradient(135deg, var(--warn), #EFC08A); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.timer-block.danger .timer-value, .timer-block.danger .diaper-timer-value { background: linear-gradient(135deg, var(--danger), #E8A29C); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .big-btn { background-image: linear-gradient(180deg, rgba(255,255,255,.32), rgba(255,255,255,0)); box-shadow: 0 6px 16px rgba(0,0,0,.10), 0 2px 4px rgba(0,0,0,.06); }
 .big-btn:active { box-shadow: 0 2px 6px rgba(0,0,0,.12); }
 .big-btn .ico { display: flex; align-items: center; justify-content: center; }
@@ -282,18 +282,19 @@ body {
     </div>
     <div class="timer-card" id="timerCard">
       <div class="timer-row">
-        <div class="timer-block">
+        <div class="timer-block feed-timer" id="feedTimer">
           <div class="timer-label">距上次喂养已过</div>
           <div class="timer-value" id="timerValue">--小时--分</div>
           <div class="timer-hint" id="timerHint">暂无喂养记录</div>
+          <div class="timer-bar"><i id="timerBar"></i></div>
         </div>
         <div class="timer-block diaper-timer" id="diaperTimer">
           <div class="timer-label">距上次换尿裤已过</div>
           <div class="diaper-timer-value" id="diaperTimerValue">--小时--分</div>
           <div class="timer-hint" id="diaperTimerHint">暂无换尿裤记录</div>
+          <div class="timer-bar"><i id="diaperBar"></i></div>
         </div>
       </div>
-      <div class="timer-bar"><i id="timerBar"></i></div>
     </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-view="today">今日</button>
@@ -637,12 +638,21 @@ function renderTimer() {
   const dRecs = state.records.filter(r => r.type === 'diaper').sort((a, b) => b.ts - a.ts);
   const dv = $('diaperTimerValue'), dh = $('diaperTimerHint');
   if (dv && dh) {
+    const dBlock = $('diaperTimer');
     if (dRecs.length) {
       const ddiff = Date.now() - dRecs[0].ts;
       dv.textContent = `${Math.floor(ddiff / 3600000)}小时${Math.floor(ddiff % 3600000 / 60000)}分`;
       dh.textContent = `上次换尿裤：${fmtDateTime(dRecs[0].ts)}${dRecs[0].diaperType ? '（' + dRecs[0].diaperType + '）' : ''}`;
+      // 换尿裤：满格5小时，≥4h橙、≥5h红
+      if (dBlock) {
+        dBlock.classList.toggle('warn', ddiff >= 4 * 3600000 && ddiff < 5 * 3600000);
+        dBlock.classList.toggle('danger', ddiff >= 5 * 3600000);
+      }
+      updateDiaperBar(ddiff);
     } else {
       dv.textContent = '--小时--分'; dh.textContent = '暂无换尿裤记录';
+      if (dBlock) dBlock.classList.remove('warn', 'danger');
+      updateDiaperBar(0);
     }
   }
   const feeds = state.records.filter(r => FEED_TYPES.includes(r.type)).sort((a, b) => b.ts - a.ts);
@@ -650,12 +660,18 @@ function renderTimer() {
   if (!feeds.length) {
     $('timerValue').textContent = '--小时--分';
     $('timerHint').textContent = '暂无喂养记录';
+    const fb = $('feedTimer'); if (fb) fb.classList.remove('warn', 'danger');
     card.classList.remove('warn', 'danger');
     updateTimerBar(0);
     return;
   }
   const diff = Date.now() - feeds[0].ts; // 以最近一次喂养的结束时间为起点
   $('timerValue').textContent = `${Math.floor(diff / 3600000)}小时${Math.floor(diff % 3600000 / 60000)}分`;
+  const fb = $('feedTimer');
+  if (fb) {
+    fb.classList.toggle('warn', diff >= CONFIG.warnMinutes * 60000 && diff < CONFIG.dangerMinutes * 60000);
+    fb.classList.toggle('danger', diff >= CONFIG.dangerMinutes * 60000);
+  }
   card.classList.toggle('warn', diff >= CONFIG.warnMinutes * 60000 && diff < CONFIG.dangerMinutes * 60000);
   card.classList.toggle('danger', diff >= CONFIG.dangerMinutes * 60000);
   $('timerHint').textContent = activeTimer ? `正在记录${TYPE_META[activeTimer.side].label}…` : `上次喂养：${fmtDateTime(feeds[0].ts)}`;
@@ -843,6 +859,13 @@ function updateTimerBar(diff) {
   const bar = $('timerBar');
   if (!bar) return;
   const total = CONFIG.dangerMinutes * 60000;
+  const pct = Math.max(0, Math.min(100, diff / total * 100));
+  bar.style.width = pct + '%';
+}
+function updateDiaperBar(diff) {
+  const bar = $('diaperBar');
+  if (!bar) return;
+  const total = 5 * 3600000; // 满格5小时
   const pct = Math.max(0, Math.min(100, diff / total * 100));
   bar.style.width = pct + '%';
 }
