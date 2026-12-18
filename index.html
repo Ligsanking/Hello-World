@@ -30,8 +30,11 @@
   --pee: #BBD8E8;
   --poo: #E3C79B;
   --diaper: #C9BEE0;
+  --vitamin: #E8C7DE;
+  --probiotic: #C9D9A8;
   --warn: #D98A2B;
   --danger: #D4564F;
+  --pending: linear-gradient(135deg, #F0A868, #E8874E);
 }
 [data-theme="night"] {
   --bg: #17191D;
@@ -49,8 +52,11 @@
   --pee: #466478;
   --poo: #6D5B3F;
   --diaper: #625878;
+  --vitamin: #6E4A60;
+  --probiotic: #54613E;
   --warn: #E5A354;
   --danger: #E1756E;
+  --pending: linear-gradient(135deg, #A9653C, #8E4F2E);
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -81,17 +87,19 @@ body {
   background: var(--surface); color: var(--text); font-size: 20px;
 }
 .timer-card {
-  margin: 6px 16px 10px; padding: 12px 16px;
-  background: var(--surface); border: 2px solid transparent; border-radius: 18px;
+  margin: 6px 16px 8px; padding: 9px 14px;
+  background: var(--surface); border: 2px solid transparent; border-radius: 16px;
   transition: border-color .2s;
 }
+.timer-row { display: flex; gap: 12px; align-items: stretch; }
+.timer-block { flex: 1; min-width: 0; }
 .timer-card.warn { border-color: var(--warn); }
 .timer-card.danger { border-color: var(--danger); }
 .timer-label { font-size: 13px; color: var(--text-dim); }
-.timer-value { font-size: 30px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .3px; }
+.timer-value { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; }
 .timer-card.warn .timer-value { color: var(--warn); }
 .timer-card.danger .timer-value { color: var(--danger); }
-.timer-hint { font-size: 12px; color: var(--text-dim); }
+.timer-hint { font-size: 11px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tabs { display: flex; gap: 8px; padding: 0 16px 10px; }
 .tab {
   flex: 1; border: 0; border-radius: 12px; padding: 10px 0;
@@ -101,9 +109,9 @@ body {
 
 /* ========== 六个大按钮：三行两列 ========== */
 .content { padding: 0 16px; }
-.action-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); gap: 12px; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, auto); gap: 10px; }
 .mirror { display: inline-block; transform: scaleX(-1); }
-.sum-card.total-card { grid-column: span 2; background: linear-gradient(160deg, #E9F2EC, #DDEBE2); border-color: var(--accent); }
+.sum-card.total-card { background: linear-gradient(160deg, #E9F2EC, #DDEBE2); border-color: var(--accent); }
 [data-theme="night"] .sum-card.total-card { background: linear-gradient(160deg, #2A3B34, #25342E); }
 .big-btn {
   position: relative; min-height: 106px; border: 0; border-radius: 20px;
@@ -123,6 +131,17 @@ body {
 .big-btn.bottle { background: var(--bottle); }
 .big-btn.pee { background: var(--pee); }
 .big-btn.poo { background: var(--poo); }
+.daily-strip { display: flex; gap: 8px; margin: 0 16px 6px; }
+.daily-chip { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; border: 0; border-radius: 12px; padding: 6px 8px;
+  font-size: 14px; font-weight: 700; color: var(--btn-text); cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06); transition: opacity .2s; }
+.daily-chip.vit { background: var(--vitamin); }
+.daily-chip.pro { background: var(--probiotic); }
+.daily-chip .d-ico { font-size: 17px; }
+.daily-chip .d-state { font-size: 11px; opacity: .8; font-weight: 600; }
+.daily-chip.pending { background: var(--pending); color: #fff; box-shadow: 0 2px 0 rgba(180,90,40,.2); }
+.daily-chip.pending .d-state { opacity: .95; }
 .big-btn.disabled { opacity: .35; pointer-events: none; }
 .big-btn.timing { outline: 3px solid var(--accent); outline-offset: 2px; }
 .big-btn.timing .sub { opacity: 1; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; }
@@ -199,6 +218,8 @@ body {
 .switch input:checked + .slider::before { transform: translateX(21px); }
 
 /* ========== 视觉升级 ========== */
+.diaper-timer { margin-top: 0; padding-top: 0; padding-left: 12px; border-top: 0; border-left: 1px dashed var(--line); }
+.diaper-timer-value { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0; white-space: nowrap; background: linear-gradient(135deg, var(--text), var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .timer-bar { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; margin-top: 9px; }
 .timer-bar i { display: block; height: 100%; width: 0; border-radius: 4px; background: linear-gradient(90deg, var(--accent), #9CC7B4); transition: width .6s ease, background .3s; }
 .timer-card.warn .timer-bar i { background: linear-gradient(90deg, #E6A354, var(--warn)); }
@@ -260,10 +281,23 @@ body {
       </div>
     </div>
     <div class="timer-card" id="timerCard">
-      <div class="timer-label">距上次喂养已过</div>
-      <div class="timer-value" id="timerValue">-- 小时 -- 分钟</div>
-      <div class="timer-hint" id="timerHint">暂无喂养记录</div>
+      <div class="timer-row">
+        <div class="timer-block">
+          <div class="timer-label">距上次喂养已过</div>
+          <div class="timer-value" id="timerValue">--小时--分</div>
+          <div class="timer-hint" id="timerHint">暂无喂养记录</div>
+        </div>
+        <div class="timer-block diaper-timer" id="diaperTimer">
+          <div class="timer-label">距上次换尿裤已过</div>
+          <div class="diaper-timer-value" id="diaperTimerValue">--小时--分</div>
+          <div class="timer-hint" id="diaperTimerHint">暂无换尿裤记录</div>
+        </div>
+      </div>
       <div class="timer-bar"><i id="timerBar"></i></div>
+    </div>
+    <div class="daily-strip">
+      <button class="daily-chip vit" id="btnVitamin"><span class="d-ico">💊</span><span class="d-label">维生素AD</span><span class="d-state">已喂</span></button>
+      <button class="daily-chip pro" id="btnProbiotic"><span class="d-ico">🦠</span><span class="d-label">益生菌</span><span class="d-state">已喂</span></button>
     </div>
     <div class="tabs" id="tabs">
       <button class="tab active" data-view="today">今日</button>
@@ -428,7 +462,9 @@ const TYPE_META = {
   right:   { label: '右乳' },
   formula: { label: '配方奶' },
   bottle:  { label: '母乳瓶喂' },
-  diaper:  { label: '换尿裤' }
+  diaper:  { label: '换尿裤' },
+  vitamin: { label: '维生素AD' },
+  probiotic:{ label: '益生菌' }
 };
 const VIEWS = ['today', 'yesterday', 'week'];
 
@@ -594,20 +630,32 @@ function recordsForView() {
 }
 
 /* ---------- 渲染 ---------- */
-function renderAll() { renderTimer(); renderButtons(); renderList(); renderSummary(); updateStoreInfo(); }
+function renderAll() { renderTimer(); renderButtons(); renderDaily(); renderList(); renderSummary(); updateStoreInfo(); }
 
 function renderTimer() {
+  // 距上次换尿裤（独立计算，最近一条 diaper 记录）
+  const dRecs = state.records.filter(r => r.type === 'diaper').sort((a, b) => b.ts - a.ts);
+  const dv = $('diaperTimerValue'), dh = $('diaperTimerHint');
+  if (dv && dh) {
+    if (dRecs.length) {
+      const ddiff = Date.now() - dRecs[0].ts;
+      dv.textContent = `${Math.floor(ddiff / 3600000)}小时${Math.floor(ddiff % 3600000 / 60000)}分`;
+      dh.textContent = `上次换尿裤：${fmtDateTime(dRecs[0].ts)}${dRecs[0].diaperType ? '（' + dRecs[0].diaperType + '）' : ''}`;
+    } else {
+      dv.textContent = '--小时--分'; dh.textContent = '暂无换尿裤记录';
+    }
+  }
   const feeds = state.records.filter(r => FEED_TYPES.includes(r.type)).sort((a, b) => b.ts - a.ts);
   const card = $('timerCard');
   if (!feeds.length) {
-    $('timerValue').textContent = '-- 小时 -- 分钟';
+    $('timerValue').textContent = '--小时--分';
     $('timerHint').textContent = '暂无喂养记录';
     card.classList.remove('warn', 'danger');
     updateTimerBar(0);
     return;
   }
   const diff = Date.now() - feeds[0].ts; // 以最近一次喂养的结束时间为起点
-  $('timerValue').textContent = `${Math.floor(diff / 3600000)} 小时 ${Math.floor(diff % 3600000 / 60000)} 分钟`;
+  $('timerValue').textContent = `${Math.floor(diff / 3600000)}小时${Math.floor(diff % 3600000 / 60000)}分`;
   card.classList.toggle('warn', diff >= CONFIG.warnMinutes * 60000 && diff < CONFIG.dangerMinutes * 60000);
   card.classList.toggle('danger', diff >= CONFIG.dangerMinutes * 60000);
   $('timerHint').textContent = activeTimer ? `正在记录${TYPE_META[activeTimer.side].label}…` : `上次喂养：${fmtDateTime(feeds[0].ts)}`;
@@ -624,6 +672,38 @@ function renderButtons() {
   }
 }
 
+function dailyDone(type) {
+  const key = dateKey(Date.now());
+  return state.records.some(r => r.type === type && dateKey(r.ts) === key);
+}
+function renderDaily() {
+  const map = [['btnVitamin', 'vitamin'], ['btnProbiotic', 'probiotic']];
+  for (const [id, type] of map) {
+    const b = $(id); if (!b) continue;
+    const done = dailyDone(type);
+    b.classList.toggle('pending', !done);
+    const st = b.querySelector('.d-state');
+    if (st) st.textContent = done ? '已喂 ✓' : '未喂';
+  }
+}
+function toggleDaily(type) {
+  const key = dateKey(Date.now());
+  const idx = state.records.findIndex(r => r.type === type && dateKey(r.ts) === key);
+  if (idx >= 0) {
+    const removed = state.records.splice(idx, 1)[0];
+    if (removed) {
+      state.settings.deletedKeys = state.settings.deletedKeys || {};
+      state.settings.deletedKeys[recKey(removed)] = Date.now();
+    }
+    saveState(); renderAll();
+    if (syncEnabled()) syncNow(true, { full: true, force: true });
+    showToast('已取消：' + TYPE_META[type].label);
+  } else {
+    const rec = { type: type, ts: Date.now() };
+    addRecord(rec);
+    showToast('已喂：' + TYPE_META[type].label);
+  }
+}
 function renderList() {
   const recs = recordsForView();
   const titleMap = { today: '今日记录', yesterday: '昨日记录', week: `近${CONFIG.chartDays}天记录` };
@@ -661,15 +741,28 @@ function renderSummary() {
   const ml = recs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0);
   const bottleMl = recs.filter(r => r.type === 'bottle').reduce((s, r) => s + (r.ml || 0), 0);
   const totalMl = ml + bottleMl + (leftMin + rightMin) * 8;  // 亲喂按 8ml/分钟折算
-  const diapers = recs.filter(r => r.type === 'diaper').length;
+  const allDiapers = recs.filter(r => r.type === 'diaper');
+  const peeCount = allDiapers.filter(r => r.diaperType === '小便' || r.diaperType === '混合').length;
+  const pooCount = allDiapers.filter(r => r.diaperType === '大便' || r.diaperType === '混合').length;
 
   // 平均间隔：相邻两次喂养“开始时间”之差的平均数
-  const starts = feeds.map(r => r.startTs || r.ts).sort((a, b) => a - b);
+  const ordered = feeds.map(r => {
+    // 瓶喂/配方奶按 8ml/分钟反推开始时间（记录时刻视为结束）；亲喂用真实 startTs
+    const start = r.startTs || (r.ts - (r.ml || 0) / 8 * 60000);
+    return { start, end: r.ts };
+  }).sort((a, b) => a.start - b.start);
+  // 1小时内不同方式合并为一次；每组记录最早开始时间与最晚结束时间
+  const groups = [];
+  for (const r of ordered) {
+    if (!groups.length || r.start - groups[groups.length - 1].start >= 60 * 60000) groups.push({ start: r.start, end: r.end });
+    else { const g = groups[groups.length - 1]; if (r.end > g.end) g.end = r.end; }
+  }
   let avg = '—';
-  if (starts.length >= 2) {
+  if (groups.length >= 2) {
     let total = 0;
-    for (let i = 1; i < starts.length; i++) total += starts[i] - starts[i - 1];
-    avg = fmtDur(total / (starts.length - 1));
+    // 间隔 = 上一次喂养的结束时间 → 下一次喂养的开始时间
+    for (let i = 1; i < groups.length; i++) total += groups[i].start - groups[i - 1].end;
+    avg = fmtDur(total / (groups.length - 1));
   }
   const DIAPER_MINI = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14h52"/><path d="M10 14c-2 6-1 11 2 16l3 7c1.5 4 5 7 10 7h14c5 0 8.5-3 10-7l3-7c3-5 4-10 2-16" fill="currentColor" fill-opacity=".2"/><path d="M23 44c1-5 4-8 9-8s8 3 9 8"/></svg>';
   const BOTTLE_B = '<svg class="mini" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5h8v5h-8z" fill="currentColor" fill-opacity=".25"/><path d="M25 10h14l2 7H23z" fill="currentColor" fill-opacity=".25"/><rect x="18" y="17" width="28" height="43" rx="8" fill="#fff" fill-opacity=".18"/><path d="M20.5 27H43.5V50A7 7 0 0 1 36.5 57H27.5A7 7 0 0 1 20.5 50Z" fill="#E8B84B" fill-opacity=".92" stroke="none"/><path d="M39 27h4M39 35h4M39 43h4" stroke-width="1.6" opacity=".55"/><rect x="18" y="17" width="28" height="43" rx="8"/></svg>';
@@ -677,8 +770,8 @@ function renderSummary() {
   const MIRROR = '<span class="mirror">🤱</span>';
   const cards = [
     [BOTTLE_B, '母乳瓶喂', `${bottleMl}ml`], ['🤱', '左乳时长', `${leftMin}分`], [MIRROR, '右乳时长', `${rightMin}分`],
-    [BOTTLE_F, '配方奶', `${ml}ml`], ['🔁', '喂养次数', `${feeds.length}次`], [DIAPER_MINI, '换尿裤', `${diapers}次`], ['⏱', '平均间隔', avg],
-    ['📈', '预估总奶量', `${totalMl}ml`]
+    [BOTTLE_F, '配方奶', `${ml}ml`], ['🔁', '喂养次数', `${groups.length}次`], ['⏱', '平均间隔', avg],
+    ['💧', '小便次数', `${peeCount}次`], ['💩', '大便次数', `${pooCount}次`], ['📈', '预估总奶量', `${totalMl}ml`]
   ];
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
   $('summaryTitle').textContent = titleMap[currentView];
@@ -763,16 +856,29 @@ function exportSummaryImage() {
   const ml = recs.filter(r => r.type === 'formula').reduce((s, r) => s + (r.ml || 0), 0);
   const bottleMl = recs.filter(r => r.type === 'bottle').reduce((s, r) => s + (r.ml || 0), 0);
   const totalMl = ml + bottleMl + (leftMin + rightMin) * 8;  // 亲喂按 8ml/分钟折算
-  const diapers = recs.filter(r => r.type === 'diaper').length;
-  const starts = feeds.map(r => r.startTs || r.ts).sort((a, b) => a - b);
+  const allDiapers = recs.filter(r => r.type === 'diaper');
+  const peeCount = allDiapers.filter(r => r.diaperType === '小便' || r.diaperType === '混合').length;
+  const pooCount = allDiapers.filter(r => r.diaperType === '大便' || r.diaperType === '混合').length;
+  const ordered = feeds.map(r => {
+    // 瓶喂/配方奶按 8ml/分钟反推开始时间（记录时刻视为结束）；亲喂用真实 startTs
+    const start = r.startTs || (r.ts - (r.ml || 0) / 8 * 60000);
+    return { start, end: r.ts };
+  }).sort((a, b) => a.start - b.start);
+  // 1小时内不同方式合并为一次；每组记录最早开始时间与最晚结束时间
+  const groups = [];
+  for (const r of ordered) {
+    if (!groups.length || r.start - groups[groups.length - 1].start >= 60 * 60000) groups.push({ start: r.start, end: r.end });
+    else { const g = groups[groups.length - 1]; if (r.end > g.end) g.end = r.end; }
+  }
   let avg = '—';
-  if (starts.length >= 2) {
+  if (groups.length >= 2) {
     let total = 0;
-    for (let i = 1; i < starts.length; i++) total += starts[i] - starts[i - 1];
-    avg = fmtDur(total / (starts.length - 1));
+    // 间隔 = 上一次喂养的结束时间 → 下一次喂养的开始时间
+    for (let i = 1; i < groups.length; i++) total += groups[i].start - groups[i - 1].end;
+    avg = fmtDur(total / (groups.length - 1));
   }
   const titleMap = { today: '今日汇总', yesterday: '昨日汇总', week: `近${CONFIG.chartDays}天汇总` };
-  const W = 750, H = 1200;
+  const W = 750, H = 1344;
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const g = c.getContext('2d');
@@ -796,8 +902,8 @@ function exportSummaryImage() {
   // 七个指标卡
   const items = [
     ['母乳瓶喂', bottleMl + ' ml'], ['左乳时长', leftMin + ' 分钟'], ['右乳时长', rightMin + ' 分钟'],
-    ['配方奶', ml + ' ml'], ['喂养次数', feeds.length + ' 次'], ['换尿裤', diapers + ' 次'],
-    ['平均间隔', avg], ['预估总奶量', totalMl + ' ml']
+    ['配方奶', ml + ' ml'], ['喂养次数', groups.length + ' 次'], ['平均间隔', avg],
+    ['小便次数', peeCount + ' 次'], ['大便次数', pooCount + ' 次'], ['预估总奶量', totalMl + ' ml']
   ];
   const cw = (W - 96 - 24) / 2, ch = 118, gap = 24;
   items.forEach((it, i) => {
@@ -1047,6 +1153,8 @@ function storageWorks() {
 /* ---------- 事件绑定 ---------- */
 $('btnLeft').addEventListener('click', () => toggleTimer('left'));
 $('btnRight').addEventListener('click', () => toggleTimer('right'));
+$('btnVitamin').addEventListener('click', () => toggleDaily('vitamin'));
+$('btnProbiotic').addEventListener('click', () => toggleDaily('probiotic'));
 
 $('btnFormula').addEventListener('click', () => {
   $('formulaInput').value = state.settings.lastFormulaMl || CONFIG.defaultFormulaMl;
