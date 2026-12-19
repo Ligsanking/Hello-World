@@ -192,6 +192,7 @@ body {
 
 /* ========== 弹层 ========== */
 .modal-mask { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
+#pooModal { z-index: 70; }
 .modal {
   width: 100%; max-width: 480px; background: var(--surface);
   border-radius: 22px 22px 0 0; padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
@@ -586,7 +587,17 @@ function confirmBottle() {
   flash($('btnBottle')); vibrate(); renderAll();
 }
 /* ---------- 补记录 ---------- */
-let mkType = 'bottle', mkDia = '';
+let mkType = 'bottle', mkDia = '', mkPoo = '';
+function updateMkDiaLabel() {
+  document.querySelectorAll('.mk-dia').forEach(b => {
+    const base = b.dataset.dia || '只记时间';
+    if ((b.dataset.dia === '大便' || b.dataset.dia === '混合') && mkPoo && b.classList.contains('sel')) {
+      b.textContent = base + '·' + mkPoo;
+    } else {
+      b.textContent = base;
+    }
+  });
+}
 function mkLocalInput(ts) {
   const d = new Date(ts);
   return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
@@ -605,7 +616,9 @@ function openMakeup() {
   const d = currentView === 'yesterday' ? new Date(Date.now() - 86400000) : new Date();
   $('mkTime').value = mkLocalInput(d.getTime());
   mkDia = '';
+  mkPoo = '';
   document.querySelectorAll('.mk-dia').forEach(b => b.classList.toggle('sel', b.dataset.dia === ''));
+  updateMkDiaLabel();
   setMkType('bottle');
   $('makeupModal').classList.remove('hidden');
 }
@@ -618,6 +631,7 @@ function confirmMakeup() {
   const rec = { ts };
   if (mkType === 'diaper') {
     rec.type = 'diaper'; rec.diaperType = mkDia;
+    if (mkPoo) rec.pooAmount = mkPoo;
   } else {
     const n = parseInt($('mkNum').value, 10);
     if (!Number.isFinite(n) || n <= 0) { showToast('请输入有效的数值'); return; }
@@ -645,16 +659,21 @@ function addDiaper(subType, btn, pooAmount) {
   flash(btn || $('btnDiaperPee')); vibrate(); renderAll();
 }
 // 弹大便量选择（选完直接记一条）
-let pooPending = null; // { subType, btn }
-function openPooModal(subType, btn) {
-  pooPending = { subType, btn };
+let pooPending = null; // { subType, btn, mode }
+function openPooModal(subType, btn, mode) {
+  pooPending = { subType, btn, mode: mode || 'normal' };
   $('pooModalTitle').textContent = subType === '混合' ? '混合 · 大便量' : '大便 · 大便量';
   $('pooModal').classList.remove('hidden');
 }
 function confirmPooAmount(amt) {
   if (!pooPending) return;
-  const { subType, btn } = pooPending; pooPending = null;
+  const { subType, btn, mode } = pooPending; pooPending = null;
   $('pooModal').classList.add('hidden');
+  if (mode === 'makeup') {
+    mkPoo = amt;
+    updateMkDiaLabel();
+    return;
+  }
   addDiaper(subType, btn, amt);
 }
 
@@ -1276,7 +1295,18 @@ $('formulaModal').addEventListener('click', e => { if (e.target === $('formulaMo
 // 补记录
 $('makeupBtn').addEventListener('click', openMakeup);
 document.querySelectorAll('#mkTypes .mk-type').forEach(b => b.addEventListener('click', () => setMkType(b.dataset.mk)));
-document.querySelectorAll('.mk-dia').forEach(b => b.addEventListener('click', () => { mkDia = b.dataset.dia; document.querySelectorAll('.mk-dia').forEach(x => x.classList.toggle('sel', x === b)); }));
+document.querySelectorAll('.mk-dia').forEach(b => b.addEventListener('click', () => {
+  mkDia = b.dataset.dia;
+  document.querySelectorAll('.mk-dia').forEach(x => x.classList.toggle('sel', x === b));
+  if (mkDia === '大便' || mkDia === '混合') {
+    mkPoo = '';
+    updateMkDiaLabel();
+    openPooModal(mkDia, null, 'makeup');
+  } else {
+    mkPoo = '';
+    updateMkDiaLabel();
+  }
+}));
 $('mkConfirm').addEventListener('click', confirmMakeup);
 $('makeupModal').addEventListener('click', e => { if (e.target === $('makeupModal')) e.currentTarget.classList.add('hidden'); });
 $('btnBottle').addEventListener('click', () => {
