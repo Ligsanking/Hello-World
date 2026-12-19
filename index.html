@@ -391,6 +391,8 @@ body {
       <button class="mk-type" data-mk="left">左乳</button>
       <button class="mk-type" data-mk="right">右乳</button>
       <button class="mk-type" data-mk="diaper">换尿裤</button>
+      <button class="mk-type" data-mk="vitamin">维生素AD</button>
+      <button class="mk-type" data-mk="probiotic">益生菌</button>
     </div>
     <div class="mk-row"><label>时间</label><input id="mkTime" type="datetime-local"></div>
     <div class="mk-row" id="mkNumRow"><label id="mkNumLabel">奶量</label><input class="big-input" id="mkNum" type="number" inputmode="numeric" min="1" step="1" placeholder="ml" style="flex:1;font-size:28px;padding:10px"></div>
@@ -607,7 +609,8 @@ function setMkType(t) {
   document.querySelectorAll('#mkTypes .mk-type').forEach(b => b.classList.toggle('sel', b.dataset.mk === t));
   const isMl = (t === 'bottle' || t === 'formula');
   const isMin = (t === 'left' || t === 'right');
-  $('mkNumRow').classList.toggle('hidden', t === 'diaper');
+  const isDaily = (t === 'vitamin' || t === 'probiotic');
+  $('mkNumRow').classList.toggle('hidden', t === 'diaper' || isDaily);
   $('mkDiaperRow').classList.toggle('hidden', t !== 'diaper');
   if (isMl) { $('mkNumLabel').textContent = '奶量'; $('mkNum').placeholder = 'ml'; $('mkNum').value = ''; }
   else if (isMin) { $('mkNumLabel').textContent = '时长'; $('mkNum').placeholder = '分钟'; $('mkNum').value = ''; }
@@ -629,7 +632,9 @@ function confirmMakeup() {
   if (!Number.isFinite(ts)) { showToast('时间格式不对'); return; }
   if (ts > Date.now() + 60000) { showToast('不能补未来的记录'); return; }
   const rec = { ts };
-  if (mkType === 'diaper') {
+  if (mkType === 'vitamin' || mkType === 'probiotic') {
+    rec.type = mkType;
+  } else if (mkType === 'diaper') {
     rec.type = 'diaper'; rec.diaperType = mkDia;
     if (mkPoo) rec.pooAmount = mkPoo;
   } else {
