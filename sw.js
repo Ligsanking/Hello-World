@@ -1,5 +1,5 @@
 // 离线缓存：网络优先（总能拿到最新版），断网时回退到缓存
-const CACHE = 'feed-tracker-v13';
+const CACHE = 'feed-tracker-v14';
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./index.html'])).then(() => self.skipWaiting()));
