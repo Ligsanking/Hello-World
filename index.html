@@ -1177,8 +1177,11 @@ async function syncNow(silent,opts){
     const merged=_merge(state.records,state.settings.deletedKeys||{},remote);
     const pushed=await _push(merged.records,merged.tombstones);
     if(pushed.ok){
-      state.records=merged.records;
-      state.settings.deletedKeys=merged.tombstones;
+      // 修复竞态：上传期间用户可能又记了/删了记录，不能用旧快照覆盖本地。
+      // 以「当前实时 state」与「刚推上云端的结果」再合并一次，把这期间的变化合回来。
+      const latest=_merge(state.records,state.settings.deletedKeys||{},pushed.merged);
+      state.records=latest.records;
+      state.settings.deletedKeys=latest.tombstones;
       state.settings.lastSyncAt=Date.now();
       saveState();renderAll();
       if(st)st.textContent=`已同步：本机 ${state.records.length} 条，云端已更新`;
