@@ -182,13 +182,13 @@ body {
 .chart-legend { display: flex; gap: 18px; font-size: 12px; color: var(--text-dim); margin-bottom: 10px; }
 .dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
 .dot.count { background: var(--accent); } .dot.ml { background: var(--formula); }
-.chart-cols { display: flex; align-items: flex-end; justify-content: space-around; gap: 4px; height: 168px; }
+.chart-cols { display: flex; align-items: flex-end; justify-content: space-around; gap: 4px; height: 190px; }
 .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 0; }
 .bars { display: flex; align-items: flex-end; justify-content: center; gap: 3px; height: 112px; width: 100%; }
 .bar { width: 13px; min-height: 3px; border-radius: 5px 5px 0 0; transition: height .3s; }
 .bar.count { background: var(--accent); } .bar.ml { background: var(--formula); }
 .chart-label { font-size: 11px; color: var(--text-dim); margin-top: 6px; }
-.chart-sub { font-size: 10px; color: var(--text-dim); white-space: nowrap; }
+.chart-sub { font-size: 10px; color: var(--text-dim); white-space: nowrap; line-height: 1.4; }
 
 /* ========== 弹层 ========== */
 .modal-mask { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
@@ -930,8 +930,9 @@ function renderChart() { // 纯 CSS 柱状图：每天“喂养次数”和“�
     const b2 = document.createElement('div'); b2.className = 'bar ml'; b2.style.height = `${Math.max(3, d.ml / maxMl * 100)}%`;
     bars.appendChild(b1); bars.appendChild(b2);
     const label = document.createElement('div'); label.className = 'chart-label'; label.textContent = d.key === dayOffsetKey(0) ? '今天' : d.key.slice(5).replace('-', '/');
-    const sub = document.createElement('div'); sub.className = 'chart-sub'; sub.textContent = `${d.count}次/${d.ml}ml`;
-    col.appendChild(bars); col.appendChild(label); col.appendChild(sub); cols.appendChild(col);
+    const subCount = document.createElement('div'); subCount.className = 'chart-sub'; subCount.textContent = `${d.count}次`;
+    const subMl = document.createElement('div'); subMl.className = 'chart-sub'; subMl.textContent = `${d.ml}ml`;
+    col.appendChild(bars); col.appendChild(label); col.appendChild(subCount); col.appendChild(subMl); cols.appendChild(col);
   });
   wrap.appendChild(cols);
 }
